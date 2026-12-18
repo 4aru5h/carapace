@@ -1,0 +1,21 @@
+{
+  "name": "carapace-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Carapace: security audits and fixes for businesses, built on Caliper and Crucible.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --host",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.1"
+  }
+}
