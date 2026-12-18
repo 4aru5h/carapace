@@ -51,5 +51,8 @@ The only finding locally is plain HTTP, which Vercel replaces with HTTPS and HST
 | `src/fx/shell.ts` | The carapace: geometry, findings and the three ways it is drawn |
 | `src/fx/specimen.ts` | The pinned process: measured, sealed, proven, driven by scroll |
 | `src/motion.ts` | Shared helpers: reduced motion, visible-only animation, canvas sizing, colours |
+| `brand/` | The mark: `carapace-mark.svg` (black and blue), `-reversed` (on black), `-mono`, and `-small` (the 4-line cut used for the favicon) |
+| `scripts/mark.mjs` | Draws the mark and writes `brand/` and `public/favicon.svg` |
+| `scripts/raster.mjs` | Renders the PNG icons and `og.png` from the mark with headless Chrome or Edge |
 | `public/` | Favicon, icons, share card (`og.png`), manifest |
 | `scripts/serve.mjs` | A local server that applies `vercel.json`'s headers |

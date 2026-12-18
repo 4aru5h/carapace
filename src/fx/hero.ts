@@ -36,6 +36,13 @@ export function startHero(hero: HTMLElement): { start: () => void } {
   clone.removeAttribute('data-hero-surface');
   clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
   clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+  // one h1 on the page: the outline copy is a plain block that looks the same
+  clone.querySelectorAll('h1').forEach(h => {
+    const d = document.createElement('div');
+    d.className = h.className;
+    d.append(...h.childNodes);
+    h.replaceWith(d);
+  });
   under.append(clone);
 
   if (ticks) {
