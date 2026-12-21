@@ -1,0 +1,25 @@
+{
+  "site": "https://carapace.4aru5h.in",
+  "scanned_at": "2026-12-21T13:49:38Z",
+  "tool": "caliper 1.0.0",
+  "scope": "website only; email and network not included",
+  "posture": {
+    "score": 100,
+    "grade": "A+"
+  },
+  "open_findings": [
+    {
+      "title": "The site publishes 1 email address at 4aru5h.in",
+      "cvss": "informational"
+    }
+  ],
+  "exposed_files": {
+    "found": 0
+  },
+  "tls": "TLSv1.3",
+  "csp": "CSP enforced",
+  "notes": [
+    "One script could not be retrieved and was not examined.",
+    "The host's firewall refused 43 of the requests, which counts as not exposed."
+  ]
+}

@@ -1,0 +1,5 @@
+Contact: mailto:audit@4aru5h.in
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://carapace.4aru5h.in/.well-known/security.txt
+Policy: https://carapace.4aru5h.in/security

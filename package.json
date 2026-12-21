@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --host",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node --experimental-strip-types --no-warnings scripts/serve.mjs"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

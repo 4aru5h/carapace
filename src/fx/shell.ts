@@ -20,15 +20,17 @@ export interface Shell { a: number; b: number; ri: number; s: number; plates: Pl
 export interface Frame { m: number; f: number; r: number; now: number; light: [number, number] }
 
 const CRITICAL: (Finding & { at: [number, number] })[] = [
-  { score: 9.1, label: '/.env served as text', critical: true, sealed: 'blocked at the edge', proof: '404 · was 9.1', side: -1, at: [-0.46, -0.42] },
-  { score: 8.6, label: '/.git/config public', critical: true, sealed: 'blocked at the edge', proof: '403 · was 8.6', side: -1, at: [-0.42, 0.3] },
-  { score: 8.2, label: 'backup.sql downloadable', critical: true, sealed: 'removed, snapshot kept', proof: '404 · was 8.2', side: 1, at: [0.46, -0.18] },
-  { score: 9.8, label: 'plugin, known exploit', critical: true, handoff: true, sealed: 'hand-off: update steps', proof: 'updated · was 9.8', side: 1, at: [0.38, 0.5] },
+  { score: 9.1, label: '/.env served as text', critical: true, sealed: 'blocked at the edge', proof: '403 · was 9.1', side: -1, at: [-0.46, -0.42] },
+  { score: 9.1, label: 'wp-config.php.bak public', critical: true, sealed: 'blocked at the edge', proof: '403 · was 9.1', side: -1, at: [-0.42, 0.3] },
+  { score: 9.1, label: 'server login public', critical: true, sealed: 'blocked at the edge', proof: '403 · was 9.1', side: 1, at: [0.46, -0.18] },
+  { score: 9.8, label: 'File Manager 6.8, KEV', critical: true, sealed: 'updated to 6.9', proof: '6.9 · was 9.8', side: 1, at: [0.38, 0.5] },
 ];
 const OTHERS: Finding[] = [
-  { score: 4.8, label: 'TLS 1.0' }, { score: 6.1, label: 'jQuery 1.12', handoff: true }, { score: 5.3, label: 'HSTS' },
-  { score: 4.3, label: 'DMARC p=none', handoff: true }, { score: 4.7, label: 'framing' }, { score: 7.4, label: 'secret key', handoff: true },
-  { score: 6.5, label: 'HTTP login' }, { score: 3.7, label: 'nosniff' },
+  { score: 4.8, label: 'TLS 1.0' }, { score: 3.1, label: 'cookie without SameSite', handoff: true }, { score: 4.2, label: 'HSTS' },
+  { score: 3.3, label: 'login page cached', handoff: true }, { score: 4.3, label: 'framing' }, { score: 3.1, label: 'unused subdomain', handoff: true },
+  { score: 7.5, label: '/.git/config public' }, { score: 7.5, label: 'backup.sql public' }, { score: 7.5, label: 'Duplicator 1.3.26, KEV' },
+  { score: 5.3, label: 'login names listed' }, { score: 5.4, label: 'no CSP' }, { score: 4.3, label: 'DMARC p=none' },
+  { score: 3.1, label: 'SPF ?all' }, { score: 3.1, label: 'nosniff' },
 ];
 
 export function buildShell(a: number): Shell {
@@ -82,7 +84,7 @@ export function buildShell(a: number): Shell {
   const pool = plates.filter(p => !taken.has(p) && (p.marginal || p.r < 0.86));
   for (let i = 0; i < 20 && pool.length; i += 1) {
     const p = pool.splice(Math.floor(rand() * pool.length), 1)[0];
-    p.f = OTHERS[i] ?? { score: 2 + rand() * 5, label: '' };
+    p.f = OTHERS[i] ?? { score: 0, label: 'informational' };
     taken.add(p);
   }
   // sealing order: out from the spine; the recheck runs top to bottom
@@ -149,7 +151,8 @@ export function drawShell(ctx: CanvasRenderingContext2D, sh: Shell, ox: number, 
     const handoff = !!f?.handoff;
     const proven = rx > 0 && p.cy < sweepY;
     const proveK = clamp((sweepY - p.cy) / (b * 0.25));
-    if (handoff && variant !== 'night') k = rx > 0 ? (proven ? proveK : 0) : 0;
+    // a hand-off stays open: the report lists it, nobody pretends it closed
+    if (handoff && variant !== 'night') k = 0;
     path(p);
     if (k < 1) {
       if (f && measured && !(handoff && fx > sealAt)) {
@@ -169,7 +172,7 @@ export function drawShell(ctx: CanvasRenderingContext2D, sh: Shell, ox: number, 
     // centre marks: a red dot on a finding, a hollow one on a hand-off, a tick once proven
     if (f && measured && variant !== 'night') {
       const d = Math.max(2.2, sh.s * 0.12);
-      if (proven && rx > 0) {
+      if (proven && rx > 0 && !handoff) {
         const t = easeOut(proveK);
         ctx.strokeStyle = `rgba(${C.doneLit},${t.toFixed(3)})`; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(ox + p.cx - d * 1.6, oy + p.cy); ctx.lineTo(ox + p.cx - d * 0.4, oy + p.cy + d * 1.2); ctx.lineTo(ox + p.cx + d * 1.8, oy + p.cy - d * 1.3); ctx.stroke();

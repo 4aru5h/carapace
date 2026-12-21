@@ -2,12 +2,15 @@ import { C, SANS, clamp, fitCanvas, lerp, reduced, smooth, whileVisible } from '
 import { buildShell, drawShell, type Shell } from './shell';
 
 /*
-  Pl. II. The section is several screens tall and its stage sticks while you scroll through it; how far you
-  are decides everything on the stage. A third of the way: Caliper's sweep measures the shell and the
-  findings go red. Then Crucible seals it from the spine outwards, hand-offs left dashed. Last, the recheck
-  runs down the shell and ticks every finding, the hand-offs closed with it. The copy beside it changes
-  act with the drawing. Under reduced motion the acts still change, but each one is shown finished.
+  Pl. II. On a wide screen the section is several screens tall and its stage sticks while you scroll through
+  it; how far you are decides what the stage shows. The measuring sweep starts by itself, from a shell that is
+  already drawn, so arriving here never shows an empty canvas. Then Crucible seals the shell from the spine
+  outwards, and the recheck runs down it and ticks what is fixed. The three hand-offs stay dashed and open.
+  On a narrow screen nothing sticks: the drawing plays as it passes and the three acts follow as panels.
+  Under reduced motion each act is shown finished. The numbers match the sample files in public/samples.
 */
+const FOUND = 24, SEALED = 21, LEFT = FOUND - SEALED;
+const SWEEP_MS = 1800;
 
 export function startSpecimen(section: HTMLElement): void {
   const canvas = section.querySelector<HTMLCanvasElement>('[data-shell]');
@@ -36,7 +39,8 @@ export function startSpecimen(section: HTMLElement): void {
   });
   canvas.addEventListener('pointerleave', () => { target = null; });
 
-  let act = -1;
+  const narrow = matchMedia('(max-width: 959px)');
+  let act = -1, began = 0;
   const setAct = (i: number) => {
     if (i === act) return;
     act = i;
@@ -45,6 +49,10 @@ export function startSpecimen(section: HTMLElement): void {
   };
 
   const progress = () => {
+    if (narrow.matches) {
+      const r = canvas.getBoundingClientRect();
+      return clamp((innerHeight * 0.55 - r.top) / (innerHeight * 0.55));
+    }
     const r = section.getBoundingClientRect();
     return clamp(-r.top / Math.max(1, r.height - innerHeight));
   };
@@ -66,7 +74,7 @@ export function startSpecimen(section: HTMLElement): void {
     ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = `rgba(${exposed > 0 ? C.sig : C.done},1)`;
-    ctx.fillText(`${String(exposed).padStart(2, '0')} exposed`, ox, y);
+    ctx.fillText(`${String(exposed).padStart(2, '0')} open`, ox, y);
   };
 
   const paint = (now: number) => {
@@ -74,20 +82,22 @@ export function startSpecimen(section: HTMLElement): void {
     const p = progress();
     setAct(p < 0.34 ? 0 : p < 0.68 ? 1 : 2);
     rail?.style.setProperty('--p', p.toFixed(4));
-    let m = smooth(0.02, 0.3, p), f = smooth(0.36, 0.64, p), r = smooth(0.7, 0.95, p);
+    // the sweep runs on its own clock, from the first frame the section is really in view
+    if (!began && section.getBoundingClientRect().top < innerHeight * 0.6) began = now;
+    let m = p > 0.34 ? 1 : 0.35 + 0.65 * (began ? smooth(0, 1, (now - began) / SWEEP_MS) : 0), f = smooth(0.36, 0.64, p), r = smooth(0.7, 0.95, p);
     if (reduced()) { m = 1; f = p >= 0.34 ? 1 : 0; r = p >= 0.68 ? 1 : 0; }
     const lt = target ?? [Math.cos(now / 2600) * 0.75, Math.sin(now / 3300) * 0.45 - 0.35];
     light[0] = lerp(light[0], lt[0], 0.08); light[1] = lerp(light[1], lt[1], 0.08);
     ctx.clearRect(0, 0, w, h);
     drawShell(ctx, shell, ox, oy, { m, f, r, now, light }, 'stage', callouts);
-    const found = Math.round(24 * smooth(0.12, 0.92, m));
-    const sealed = Math.round(20 * clamp(f / 0.96));
-    const proven = Math.round(24 * smooth(0.04, 0.9, r));
-    const exposed = f <= 0 ? found : r <= 0 ? 24 - sealed : Math.max(0, 4 - Math.round(4 * smooth(0.3, 0.95, r)));
+    const found = Math.round(FOUND * smooth(0.12, 0.92, m));
+    const sealed = Math.round(SEALED * clamp(f / 0.96));
+    const proven = Math.round(SEALED * smooth(0.04, 0.9, r));
+    const open = f <= 0 ? found : FOUND - sealed;
     const label = 'Fig. 2  harborlane.example, top view';
-    if (r > 0) hud(label, proven >= 24 ? 'Recheck  24/24 proven' : `Recheck  ${String(proven).padStart(2, '0')}/24`, C.done, exposed);
-    else if (f > 0) hud(label, `Sealing  ${String(sealed).padStart(2, '0')}/20, 4 hand-off`, C.ink, exposed);
-    else hud(label, `Measuring  ${String(found).padStart(2, '0')} found`, C.sig, exposed);
+    if (r > 0) hud(label, proven >= SEALED ? `Recheck  ${SEALED} proven, ${LEFT} low left` : `Recheck  ${String(proven).padStart(2, '0')}/${SEALED}`, C.done, open);
+    else if (f > 0) hud(label, `Sealing  ${String(sealed).padStart(2, '0')}/${SEALED}, ${LEFT} hand-off`, C.ink, open);
+    else hud(label, `Measuring  ${String(found).padStart(2, '0')} found`, C.sig, open);
   };
 
   whileVisible(section, paint, '0px');

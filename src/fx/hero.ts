@@ -2,39 +2,42 @@ import { C, MONO, finePointer, fitCanvas, lerp, reduced, rng, whileVisible } fro
 import { buildShell, drawShell, plateAt, type Shell } from './shell';
 
 /*
-  Pl. I. The page is the surface a customer sees. A lens follows the pointer (and roams by itself on a
-  phone, or goes where you touch) and shows what lies under it: the bot's view, a crawl log of a sample
+  Pl. I. The page is the surface a customer sees. A lens follows the pointer and shows what lies under it: the bot's view, a crawl log of a sample
   shop with its findings lit red, the shell they belong to, and the page's own headline as an outline.
   The lens's readout names the finding under it. The under layer is the same markup cloned, so it lines up
   with the surface at every width; it is inert and hidden from screen readers.
+
+  The lens never covers what you need to read or press. It rests in the open space under the headline, and
+  shrinks away over the bar, the lead and the buttons. Touch screens get a switch instead (in the markup).
 */
 
 const PLAIN = [
   'GET / 200', 'GET /robots.txt 200', 'HEAD / 200', 'server: nginx/1.14.0', 'x-powered-by: PHP/5.6.40', 'GET /wp-json/ 200',
-  'GET /sitemap.xml 200', 'tls 1.2 ok', 'mx harborlane.example', 'spf ~all', 'GET /favicon.ico 200', 'GET /admin 302',
+  'GET /sitemap.xml 200', 'tls 1.2 ok', 'mx harborlane.example', 'GET /favicon.ico 200', 'GET /admin 302',
   'set-cookie: PHPSESSID', 'GET /contact 200', 'cert 61 days left', 'GET /login 200', 'GET /api/ 401', 'GET /cart 200',
   'aaaa none', 'GET /feed 200', 'cache-control: none', 'GET /wp-content/ 403', 'dkim selector1',
 ];
 const HOT = [
   'GET /.env 200 text/plain', 'GET /.git/config 200', 'GET /backup.sql 200', 'tls 1.0 accepted', 'dmarc p=none',
-  'jquery 1.12.4', 'hsts missing', 'plugin 4.2.1 known exploit',
+  'spf ?all', 'hsts missing', 'file manager 6.8 known exploit',
 ];
 
-export function startHero(hero: HTMLElement): { start: () => void } {
+export function startHero(hero: HTMLElement): void {
+  if (!finePointer() || innerWidth <= 768) return;
   const surface = hero.querySelector<HTMLElement>('[data-hero-surface]');
   const under = hero.querySelector<HTMLElement>('[data-hero-under]');
   const canvas = hero.querySelector<HTMLCanvasElement>('[data-xray]');
   const lens = hero.querySelector<HTMLElement>('[data-lens]');
   const read = hero.querySelector<HTMLElement>('[data-lens-read]');
   const ticks = hero.querySelector<SVGGElement>('[data-lens-ticks]');
-  const hint = hero.querySelector<HTMLElement>('[data-hint]');
-  if (!surface || !under || !canvas || !lens || !read) return { start: () => {} };
+  if (!surface || !under || !canvas || !lens || !read) return;
 
   // the surface again, as the x-ray outline
   const clone = surface.cloneNode(true) as HTMLElement;
   clone.classList.add('is-xray');
   clone.removeAttribute('data-hero-surface');
   clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  clone.querySelectorAll('[data-book]').forEach(el => el.removeAttribute('data-book'));
   clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
   // one h1 on the page: the outline copy is a plain block that looks the same
   clone.querySelectorAll('h1').forEach(h => {
@@ -56,7 +59,6 @@ export function startHero(hero: HTMLElement): { start: () => void } {
     p.setAttribute('d', d);
     ticks.append(p);
   }
-  if (hint && !finePointer()) hint.textContent = 'Touch the page to move the lens. Underneath is what bots see.';
 
   let w = 0, h = 0, ox = 0, oy = 0, wide = false;
   let shell: Shell = buildShell(100);
@@ -92,34 +94,50 @@ export function startHero(hero: HTMLElement): { start: () => void } {
 
   // the lens
   const pos = { x: 0, y: 0, r: 0 };
+  const rest = { x: 0, y: 0, r: 0 };
   let target: { x: number; y: number } | null = null;
-  let touchUntil = 0, running = false, lastRead = '';
-  const R = () => (finePointer() ? Math.min(200, Math.max(130, w * 0.12)) : Math.min(120, w * 0.27));
-  const roam = (now: number) => ({
-    x: w * (0.5 + 0.32 * Math.sin(now / 2900)),
-    y: h * (0.52 + 0.22 * Math.sin(now / 2100 + 1.3)),
-  });
+  let hushed = false, moved = false, lastRead = '';
+  const R = () => Math.min(200, Math.max(130, w * 0.12));
+  // the open space: under the headline, left of the copy, above the hint
+  const settle = () => {
+    const box = hero.getBoundingClientRect();
+    const head = surface.querySelector('.hero__h')?.getBoundingClientRect();
+    const hint = surface.querySelector('.hero__hint')?.getBoundingClientRect();
+    const copy = surface.querySelector('.hero__copy')?.getBoundingClientRect();
+    if (!head || !hint || !copy) return;
+    const readout = 44;
+    const top = head.bottom - box.top + 8;
+    const left = hint.right - box.left > copy.left - box.left ? hint.left - box.left : hint.right - box.left + 24;
+    const right = copy.left - box.left - 24;
+    const bottom = h - 16 - readout;
+    rest.r = Math.min(R(), (bottom - top) / 2, (right - left) / 2);
+    if (rest.r < 48) rest.r = 0;
+    rest.x = (left + right) / 2;
+    rest.y = Math.min(top + rest.r, bottom - rest.r);
+    if (!moved) { pos.x = rest.x; pos.y = rest.y; }
+  };
+  const clear = [...surface.querySelectorAll<HTMLElement>('[data-lens-clear], .hero__meta')];
   hero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const r = hero.getBoundingClientRect();
+    moved = true;
     target = { x: e.clientX - r.left, y: e.clientY - r.top };
+    const near = R() * 0.6;
+    hushed = e.clientY < 68 + near || !!(e.target as Element).closest('a, button, input, details')
+      || clear.some(el => { const c = el.getBoundingClientRect(); return e.clientX > c.left - near && e.clientX < c.right + near && e.clientY > c.top - near && e.clientY < c.bottom + near; });
   });
-  hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') target = null; });
-  hero.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse') return;
-    const r = hero.getBoundingClientRect();
-    target = { x: e.clientX - r.left, y: e.clientY - r.top };
-    touchUntil = performance.now() + 3500;
-  });
+  hero.addEventListener('pointerleave', () => { target = null; hushed = false; });
+  settle();
+  new ResizeObserver(settle).observe(hero);
+  document.fonts?.ready.then(settle);
 
   const frame = (now: number) => {
     if (!w) return;
-    // where the lens wants to be
-    let t = target;
-    if (!t || (!finePointer() && now > touchUntil)) { t = reduced() ? { x: ox, y: oy } : roam(now); if (!finePointer()) target = null; }
+    const t = target ?? rest;
     const k = reduced() ? 1 : 0.14;
     pos.x = lerp(pos.x, t.x, k); pos.y = lerp(pos.y, t.y, k);
-    if (running) pos.r = lerp(pos.r, R(), reduced() ? 1 : 0.07);
+    pos.r = lerp(pos.r, (target ? R() : rest.r) * (hushed ? 0.85 : 1), reduced() ? 1 : 0.1);
+    hero.classList.toggle('is-hushed', hushed || pos.r < 24);
     under.style.setProperty('--x', `${pos.x.toFixed(1)}px`);
     under.style.setProperty('--y', `${pos.y.toFixed(1)}px`);
     under.style.setProperty('--r', `${pos.r.toFixed(1)}px`);
@@ -143,14 +161,6 @@ export function startHero(hero: HTMLElement): { start: () => void } {
     if (text !== lastRead) { read.textContent = text; read.classList.toggle('is-hot', !!p?.f); lastRead = text; }
   };
 
-  const loop = whileVisible(hero, frame, '0px');
-  return {
-    start: () => {
-      running = true;
-      const r0 = roam(performance.now());
-      pos.x = r0.x; pos.y = r0.y;
-      hero.classList.add('is-live');
-      loop.wake();
-    },
-  };
+  hero.classList.add('is-live', 'is-hushed');
+  whileVisible(hero, frame, '0px');
 }

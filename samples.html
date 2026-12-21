@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- include head title="Sample reports and ledger · Carapace" description="Download a full sample audit: executive and technical PDFs, a monthly page, a verification certificate, SARIF and a hash-linked change ledger." path="/samples" -->
+</head>
+<body class="sub">
+<!-- include header -->
+
+<main id="main">
+  <section class="page wrap">
+    <header class="sec-head"><p class="plate-label">Deliverables</p><h1>The whole file, <em>start to finish.</em></h1></header>
+    <p class="page__lead">One made-up shop, Harbor Lane, taken from 33 (F) to 98 (A+). The scores, PDFs and hashes are what the engines produce. No client data is used anywhere on this site.</p>
+    <!-- include proof -->
+    <div class="page__grid">
+      <h2>Every file</h2>
+      <ul class="files">
+        <li><a href="/samples/carapace-sample-executive.pdf">Executive report</a><span>PDF, for the owner</span></li>
+        <li><a href="/samples/carapace-sample-technical.pdf">Technical report</a><span>PDF, for engineers</span></li>
+        <li><a href="/samples/carapace-sample-certificate.pdf">Verification certificate</a><span>PDF, after the recheck</span></li>
+        <li><a href="/samples/carapace-sample-monthly.pdf">Monthly owner page</a><span>PDF, one page</span></li>
+        <li><a href="/samples/carapace-sample-ledger.json" download>Change ledger</a><span>JSON, two entries</span></li>
+        <li><a href="/samples/carapace-sample.sarif" download>Findings as SARIF</a><span>For code scanning tools</span></li>
+      </ul>
+      <h2>How this sample was made</h2>
+      <div class="prose">
+        <p>The findings describe a fictional site. Caliper's own code scored them and wrote the four PDFs.</p>
+        <p>Ledger entry 1 is a real Crucible run against an offline copy of the Cloudflare API. Entry 2 was written with Crucible's ledger code to show the WordPress step, so its plan and snapshot hashes are placeholders.</p>
+        <p>To check the ledger yourself, blank an entry's <code>hash</code>, write the entry as compact JSON with its keys in the same order, and take its SHA-256. You get the hash back.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- include footer -->
+<!-- include drawer -->
+</body>
+</html>

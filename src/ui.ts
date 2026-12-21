@@ -34,31 +34,27 @@ export function menu(): void {
 export function nav(): void {
   const bar = document.querySelector<HTMLElement>('[data-nav]');
   if (!bar) return;
+  const links = [...bar.querySelectorAll<HTMLAnchorElement>('.nav__links a')];
+  // each section names the link it belongs to; the one under the upper third of the screen is current
+  const spied = [...document.querySelectorAll<HTMLElement>('[data-spy]')];
   const nights = [...document.querySelectorAll<HTMLElement>('[data-theme="night"]')];
   let raf = 0;
   const update = () => {
     raf = 0;
     const y = bar.offsetHeight / 2;
     bar.classList.toggle('is-night', nights.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
-    bar.classList.toggle('is-solid', scrollY > innerHeight * 0.6);
+    bar.classList.toggle('is-solid', scrollY > 8);
+    const at = innerHeight * 0.35;
+    const here = scrollY < 200 ? undefined : spied.find(el => { const r = el.getBoundingClientRect(); return r.top <= at && r.bottom > at; })?.dataset.spy;
+    links.forEach(a => (a.hash === `#${here}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
-  // the current plate in the bar
-  const links = [...bar.querySelectorAll<HTMLAnchorElement>('.nav__links a')];
-  const map = new Map(links.map(a => [a.hash.slice(1), a]));
-  const cur = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const a = map.get(e.target.id);
-      if (a && e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  map.forEach((_, id) => { const el = document.getElementById(id); if (el) cur.observe(el); });
 }
 
-/** Pl. IV: the rule nearest the middle of the screen finishes the sentence. */
+/** Pl. VI: the rule nearest the middle of the screen finishes the sentence. */
 export function terms(): void {
   const items = [...document.querySelectorAll<HTMLElement>('[data-term]')];
   if (!items.length) return;
@@ -68,14 +64,14 @@ export function terms(): void {
   items.forEach(el => io.observe(el));
 }
 
-/** Pl. V: the estimate prints once, the first time it comes on screen. */
+/** Pl. VII: the estimate prints once, as soon as its edge comes on screen or if it was already passed. */
 export function receipt(): void {
   const slot = document.querySelector<HTMLElement>('[data-receipt]');
-  if (!slot) return;
-  if (reduced()) { slot.classList.add('is-printed'); return; }
+  if (!slot || reduced() || !('IntersectionObserver' in window)) return;
+  slot.classList.add('is-waiting');
   const io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { slot.classList.add('is-printed'); io.disconnect(); }
-  }, { threshold: 0.35 });
+    if (e.isIntersecting || e.boundingClientRect.top < innerHeight) { slot.classList.remove('is-waiting'); io.disconnect(); }
+  }, { threshold: [0, 0.05] });
   io.observe(slot);
 }
 

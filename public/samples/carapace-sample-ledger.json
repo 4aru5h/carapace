@@ -1,0 +1,226 @@
+[
+  {
+    "sequence": 1,
+    "timestamp": "2026-12-21T14:02:46.115568600Z",
+    "event": "apply",
+    "approver": "Priya Nair, Owner",
+    "provider": "cloudflare",
+    "zone": "harborlane.example",
+    "zone_id": "0123456789abcdef0123456789abcdef",
+    "host": "harborlane.example",
+    "plan_id": "af1e83b2ed1a8a67",
+    "plan_hash": "af1e83b2ed1a8a67b7deb58cf2dad1e0f01f88e0403296f58a2b2fa4422f5475",
+    "snapshot": "snapshots\\snapshot-harborlane-example-20261221T140246.103Z-af1e83b2.json",
+    "snapshot_hash": "23ec02653ebe54a0f4ecbc5eb854f753b2fc73588f6d6fedc5f656704414bc03",
+    "steps": [
+      {
+        "finding_ids": [
+          "exposure.files#env@https://harborlane.example"
+        ],
+        "target": "harborlane.example WAF custom rule",
+        "change": "block /.env on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "exposure.files#wp-config-backup@https://harborlane.example"
+        ],
+        "target": "harborlane.example WAF custom rule",
+        "change": "block /wp-config.php.bak on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "exposure.files#sftp-config@https://harborlane.example"
+        ],
+        "target": "harborlane.example WAF custom rule",
+        "change": "block /.vscode/sftp.json on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "exposure.files#git@https://harborlane.example"
+        ],
+        "target": "harborlane.example WAF custom rule",
+        "change": "block /.git /.git/ on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "exposure.files#backup@https://harborlane.example"
+        ],
+        "target": "harborlane.example WAF custom rule",
+        "change": "block /backup.sql on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.server-disclosure@https://harborlane.example"
+        ],
+        "target": "harborlane.example response headers X-Powered-By, X-AspNet-Version, X-AspNetMvc-Version",
+        "change": "remove X-Powered-By, X-AspNet-Version, X-AspNetMvc-Version on harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.hsts-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header Strict-Transport-Security",
+        "change": "set Strict-Transport-Security on harborlane.example: max-age=31536000",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.clickjacking-protection-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header X-Frame-Options",
+        "change": "set X-Frame-Options on harborlane.example: SAMEORIGIN",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.xcto-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header X-Content-Type-Options",
+        "change": "set X-Content-Type-Options on harborlane.example: nosniff",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.referrer-policy-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header Referrer-Policy",
+        "change": "set Referrer-Policy on harborlane.example: strict-origin-when-cross-origin",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.permissions-policy-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header Permissions-Policy",
+        "change": "set Permissions-Policy on harborlane.example: camera=(), microphone=(), geolocation=()",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.coop-missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header Cross-Origin-Opener-Policy",
+        "change": "set Cross-Origin-Opener-Policy on harborlane.example: same-origin",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "headers.csp#missing@https://harborlane.example"
+        ],
+        "target": "harborlane.example response header Content-Security-Policy",
+        "change": "set Content-Security-Policy on harborlane.example: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "tls.posture#legacy-protocol@https://harborlane.example"
+        ],
+        "target": "zone harborlane.example setting min_tls_version",
+        "change": "set min_tls_version to 1.2",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "dns.tlsrpt#missing@dns:harborlane.example"
+        ],
+        "target": "_smtp._tls.harborlane.example TXT",
+        "change": "add _smtp._tls.harborlane.example TXT v=TLSRPTv1; rua=mailto:tls@harborlane.example",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "email.spf#neutral@dns:harborlane.example"
+        ],
+        "target": "harborlane.example TXT",
+        "change": "change harborlane.example TXT to v=spf1 include:_spf.mail.example ~all",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "email.dmarc#monitor-only@dns:harborlane.example"
+        ],
+        "target": "_dmarc.harborlane.example TXT",
+        "change": "change _dmarc.harborlane.example TXT to v=DMARC1; p=quarantine; pct=10",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "dns.caa@dns:harborlane.example"
+        ],
+        "target": "harborlane.example CAA letsencrypt.org",
+        "change": "add harborlane.example CAA 0 issue \"letsencrypt.org\"",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "dns.caa@dns:harborlane.example"
+        ],
+        "target": "harborlane.example CAA pki.goog",
+        "change": "add harborlane.example CAA 0 issue \"pki.goog\"",
+        "status": "done"
+      }
+    ],
+    "outcome": "applied",
+    "verification": {
+      "status": "not_requested"
+    },
+    "client": "Harbor Lane (fictional sample)",
+    "crucible_version": "0.2.0",
+    "previous_hash": "genesis",
+    "hash": "f00ed5243b2d5024d31a11ecb714bad6c0d4b4f51cb3720b12b4ba1e4023952b"
+  },
+  {
+    "sequence": 2,
+    "timestamp": "2026-12-21T14:02:46.182585100Z",
+    "event": "apply",
+    "approver": "Priya Nair, Owner",
+    "provider": "wordpress",
+    "zone": "harborlane.example",
+    "zone_id": "/srv/www/harborlane",
+    "host": "harborlane.example",
+    "plan_id": "9c6cb467478f61bb",
+    "plan_hash": "9c6cb467478f61bbfc32a16425cabbf008b63e6b3a9626b11d15946393b7d380",
+    "snapshot": "snapshots/snapshot-harborlane.example-wordpress-9c6cb467.json",
+    "snapshot_hash": "a5f6924e29f8671dc620c476a8210eb861ac9c703c939575411e7b558c45265b",
+    "steps": [
+      {
+        "finding_ids": [
+          "wordpress.vulnerable#plugin-wp-file-manager@https://harborlane.example"
+        ],
+        "target": "plugin wp-file-manager",
+        "change": "update 6.8 to 6.9",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "wordpress.vulnerable#plugin-duplicator@https://harborlane.example"
+        ],
+        "target": "plugin duplicator",
+        "change": "update 1.3.26 to 1.3.28",
+        "status": "done"
+      },
+      {
+        "finding_ids": [
+          "wordpress.user-list@https://harborlane.example"
+        ],
+        "target": "Crucible MU-plugin",
+        "change": "hide the user list from visitors who aren't logged in",
+        "status": "done"
+      }
+    ],
+    "outcome": "applied",
+    "verification": {
+      "status": "not_requested"
+    },
+    "client": "Harbor Lane (fictional sample)",
+    "crucible_version": "0.2.0",
+    "previous_hash": "f00ed5243b2d5024d31a11ecb714bad6c0d4b4f51cb3720b12b4ba1e4023952b",
+    "hash": "700a37059758f03fe291b93f3a8aaad609ba5008fb77c36faf20b47f14719717"
+  }
+]

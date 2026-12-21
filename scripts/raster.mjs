@@ -1,4 +1,4 @@
-// Renders the PNG icons and the share card from the brand mark with headless Chrome (or Edge).
+// Renders the PNG icons, the share card and the authorization template with headless Chrome (or Edge).
 //   node scripts/raster.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -37,7 +37,8 @@ shoot('apple-touch-icon.png', 180, 180, icon(180, 104));
 
 const blue = '#1f3bff';
 shoot('og.png', 1200, 630, `
-<div style="position:absolute;inset:56px 72px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="position:absolute;inset:0;border:1px solid #0a0a0a"></div>
+<div style="position:absolute;inset:48px 64px 40px;display:flex;flex-direction:column;justify-content:space-between">
   <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:3px solid #0a0a0a;font-size:22px;font-weight:500">
     <span style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:650;letter-spacing:-0.045em"><span style="width:34px;height:34px;display:block">${mark.replace('<svg ', '<svg width="100%" height="100%" ')}</span>Carapace</span>
     <span>Security audits and fixes for businesses</span>
@@ -46,4 +47,10 @@ shoot('og.png', 1200, 630, `
     <p style="font-size:132px;line-height:0.86;font-weight:650;letter-spacing:-0.06em">Bots already<br>audited <span style="color:${blue}">you.</span></p>
     <div style="width:230px;height:230px;flex:none;margin-bottom:6px">${mark.replace('<svg ', '<svg width="100%" height="100%" ')}</div>
   </div>
+  <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:500"><span>Measure · Fix · Prove</span><span>carapace.4aru5h.in</span></div>
 </div>`);
+
+const doc = join(dir, 'authorization.html');
+writeFileSync(doc, readFileSync('scripts/docs/authorization.html', 'utf8').replace('<style>', `<style>@font-face{font-family:H;src:url(${font}) format("woff2");font-weight:300 800}`));
+execFileSync(browser, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${resolve('public/carapace-authorization-template.pdf')}`, pathToFileURL(doc).href], { stdio: 'ignore' });
+console.log('public/carapace-authorization-template.pdf');

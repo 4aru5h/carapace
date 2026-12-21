@@ -1,0 +1,1288 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/.env"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The site serves its `.env` file, which applications use for their settings. It usually holds database passwords, API keys and the secret that signs logins."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "exposure.files#env@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "source": "automated"
+          },
+          "ruleId": "exposure.files#env@https://harborlane.example",
+          "ruleIndex": 0,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/wp-config.php.bak"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "An editor or a backup left a copy of `wp-config.php` with a different file ending, so the server sends it as text instead of running it. It holds the database password and the keys that sign logins."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "exposure.files#wp-config-backup@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "source": "automated"
+          },
+          "ruleId": "exposure.files#wp-config-backup@https://harborlane.example",
+          "ruleIndex": 1,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/.vscode/sftp.json"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "An editor's deployment settings, such as `.vscode/sftp.json`, are served. They usually hold the login to the web server."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "exposure.files#sftp-config@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "source": "automated"
+          },
+          "ruleId": "exposure.files#sftp-config@https://harborlane.example",
+          "ruleIndex": 2,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The site runs File Manager 6.8, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-25213 (CVSS 9.8): File Manager <= 6.8 - Arbitrary File Upload/Remote Code Execution"
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "wordpress.vulnerable#plugin-wp-file-manager@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "automated"
+          },
+          "ruleId": "wordpress.vulnerable#plugin-wp-file-manager@https://harborlane.example",
+          "ruleIndex": 3,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The site runs Duplicator 1.3.26, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-11738 (CVSS 7.5): Duplicator < 1.3.28 - Directory Traversal"
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "wordpress.vulnerable#plugin-duplicator@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "source": "automated"
+          },
+          "ruleId": "wordpress.vulnerable#plugin-duplicator@https://harborlane.example",
+          "ruleIndex": 4,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/.git/config"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The `.git` folder is served. With standard tools anyone can download the site's source code and its whole history, including passwords that were ever committed and later removed."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "exposure.files#git@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "source": "automated"
+          },
+          "ruleId": "exposure.files#git@https://harborlane.example",
+          "ruleIndex": 5,
+          "suppressions": []
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/backup.sql"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A backup archive or database dump is served at a predictable address. Such files usually hold the site's source code, its configuration and customers' data."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "exposure.files#backup@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "source": "automated"
+          },
+          "ruleId": "exposure.files#backup@https://harborlane.example",
+          "ruleIndex": 6,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/wp-json/wp/v2/users"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The REST API's users endpoint lists the accounts that have published content. Their names are usually also their login names, so an attacker needs only to guess the passwords."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "wordpress.user-list@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "source": "automated"
+          },
+          "ruleId": "wordpress.user-list@https://harborlane.example",
+          "ruleIndex": 7,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Response headers name the software behind the site and its version, which helps an attacker pick known weaknesses for it."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.server-disclosure@https://harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "headers.server-disclosure@https://harborlane.example",
+          "ruleIndex": 8,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The server still accepts TLSv1.0, which are deprecated (RFC 8996) and open to known downgrade and padding-oracle attacks. Browsers stopped using them in 2020, so they serve only old or automated clients, and compliance standards such as PCI DSS forbid them."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "tls.posture#legacy-protocol@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "tls.posture#legacy-protocol@https://harborlane.example",
+          "ruleIndex": 9,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "HTTPS responses do not include a Strict-Transport-Security header, leaving returning visitors vulnerable to SSL-stripping downgrade attacks."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.hsts-missing@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "headers.hsts-missing@https://harborlane.example",
+          "ruleIndex": 10,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Responses do not define a Content-Security-Policy header. Without CSP, the browser has no defense-in-depth restriction against injected scripts or data exfiltration."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.csp#missing@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "headers.csp#missing@https://harborlane.example",
+          "ruleIndex": 11,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Pages can be embedded inside third-party `<iframe>` elements, enabling UI redressing (clickjacking) attacks against authenticated users."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.clickjacking-protection-missing@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "headers.clickjacking-protection-missing@https://harborlane.example",
+          "ruleIndex": 12,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Responses omit `X-Content-Type-Options: nosniff`, allowing browsers to MIME-sniff content types and potentially interpret non-executable files as scripts."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.xcto-missing@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "headers.xcto-missing@https://harborlane.example",
+          "ruleIndex": 13,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Responses do not specify a `Referrer-Policy` header. Sensitive path or query parameters may leak to third-party origins via the `Referer` header."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.referrer-policy-missing@https://harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "headers.referrer-policy-missing@https://harborlane.example",
+          "ruleIndex": 14,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Responses do not include a `Permissions-Policy` header to restrict powerful browser APIs such as geolocation, camera, microphone, or payment."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.permissions-policy-missing@https://harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "headers.permissions-policy-missing@https://harborlane.example",
+          "ruleIndex": 15,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/menu"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/order"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/contact"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Responses do not set `Cross-Origin-Opener-Policy`, leaving the browsing context group shared with cross-origin tabs that open or are opened by this site."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.coop-missing@https://harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "headers.coop-missing@https://harborlane.example",
+          "ruleIndex": 16,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Pages containing password fields do not send `Cache-Control: no-store`, allowing browsers or shared proxies to store sensitive responses on disk."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "headers.cache-control-sensitive@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "source": "automated"
+          },
+          "ruleId": "headers.cache-control-sensitive@https://harborlane.example",
+          "ruleIndex": 17,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://harborlane.example/my-account"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Cookies omit an explicit `SameSite` attribute (`Lax` or `Strict`), weakening defense-in-depth against cross-site request forgery (CSRF)."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "cookies.flags#missing-samesite@https://harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "cookies.flags#missing-samesite@https://harborlane.example",
+          "ruleIndex": 18,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns:harborlane.example?type=TXT"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The SPF record has no `all` rule, or ends in `?all`, so it says nothing about servers that aren't on the list."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "email.spf#neutral@dns:harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "email.spf#neutral@dns:harborlane.example",
+          "ruleIndex": 19,
+          "suppressions": []
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns:_dmarc.harborlane.example?type=TXT"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The DMARC policy is `none`, or applies to none of the email (`pct=0`), so mail servers deliver email that fails the checks as if nothing were wrong."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "email.dmarc#monitor-only@dns:harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "email.dmarc#monitor-only@dns:harborlane.example",
+          "ruleIndex": 20,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns:harborlane.example?type=CAA"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The domain has no CAA record, so any certificate authority may issue a certificate for it."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "dns.caa@dns:harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "dns.caa@dns:harborlane.example",
+          "ruleIndex": 21,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns:_smtp._tls.harborlane.example?type=TXT"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Other mail servers have no address to report failed encrypted deliveries to, so problems with the mail server's encryption go unnoticed."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "dns.tlsrpt#missing@dns:harborlane.example"
+          },
+          "properties": {
+            "source": "automated"
+          },
+          "ruleId": "dns.tlsrpt#missing@dns:harborlane.example",
+          "ruleIndex": 22,
+          "suppressions": []
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns:promo.harborlane.example?type=CNAME"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The subdomain promo.harborlane.example of harborlane.example is an alias for an address at Azure App Service, but nothing is served there any more. Azure App Service checks who owns a domain before serving it, so a takeover is unlikely, but the stale record shows a forgotten service and would become a risk if that check ever changes."
+          },
+          "partialFingerprints": {
+            "caliperFindingId/v1": "dns.dangling#promo.harborlane.example@dns:harborlane.example"
+          },
+          "properties": {
+            "cvssV3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "source": "automated"
+          },
+          "ruleId": "dns.dangling#promo.harborlane.example@dns:harborlane.example",
+          "ruleIndex": 23,
+          "suppressions": []
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Caliper",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "The site serves its `.env` file, which applications use for their settings. It usually holds database passwords, API keys and the secret that signs logins."
+              },
+              "help": {
+                "text": "The site serves its `.env` file, which applications use for their settings. It usually holds database passwords, API keys and the secret that signs logins."
+              },
+              "id": "exposure.files#env@https://harborlane.example",
+              "properties": {
+                "security-severity": "9.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-538"
+                ]
+              },
+              "shortDescription": {
+                "text": "Environment file with the site's settings is public"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "An editor or a backup left a copy of `wp-config.php` with a different file ending, so the server sends it as text instead of running it. It holds the database password and the keys that sign logins."
+              },
+              "help": {
+                "text": "An editor or a backup left a copy of `wp-config.php` with a different file ending, so the server sends it as text instead of running it. It holds the database password and the keys that sign logins."
+              },
+              "id": "exposure.files#wp-config-backup@https://harborlane.example",
+              "properties": {
+                "security-severity": "9.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-538"
+                ]
+              },
+              "shortDescription": {
+                "text": "A copy of the WordPress configuration is public"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "An editor's deployment settings, such as `.vscode/sftp.json`, are served. They usually hold the login to the web server."
+              },
+              "help": {
+                "text": "An editor's deployment settings, such as `.vscode/sftp.json`, are served. They usually hold the login to the web server."
+              },
+              "id": "exposure.files#sftp-config@https://harborlane.example",
+              "properties": {
+                "security-severity": "9.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-538"
+                ]
+              },
+              "shortDescription": {
+                "text": "A deployment configuration with server logins is public"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The site runs File Manager 6.8, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-25213 (CVSS 9.8): File Manager <= 6.8 - Arbitrary File Upload/Remote Code Execution"
+              },
+              "help": {
+                "text": "The site runs File Manager 6.8, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-25213 (CVSS 9.8): File Manager <= 6.8 - Arbitrary File Upload/Remote Code Execution"
+              },
+              "helpUri": "https://nvd.nist.gov/vuln/detail/CVE-2020-25213",
+              "id": "wordpress.vulnerable#plugin-wp-file-manager@https://harborlane.example",
+              "properties": {
+                "security-severity": "9.8",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1395"
+                ]
+              },
+              "shortDescription": {
+                "text": "File Manager 6.8 has known vulnerabilities"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The site runs Duplicator 1.3.26, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-11738 (CVSS 7.5): Duplicator < 1.3.28 - Directory Traversal"
+              },
+              "help": {
+                "text": "The site runs Duplicator 1.3.26, which has 1 published vulnerability. Attackers scan the internet for sites running vulnerable plugins, often within days of a disclosure. The score is that of the most severe one.\n\nCVE-2020-11738 (CVSS 7.5): Duplicator < 1.3.28 - Directory Traversal"
+              },
+              "helpUri": "https://nvd.nist.gov/vuln/detail/CVE-2020-11738",
+              "id": "wordpress.vulnerable#plugin-duplicator@https://harborlane.example",
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1395"
+                ]
+              },
+              "shortDescription": {
+                "text": "Duplicator 1.3.26 has known vulnerabilities"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The `.git` folder is served. With standard tools anyone can download the site's source code and its whole history, including passwords that were ever committed and later removed."
+              },
+              "help": {
+                "text": "The `.git` folder is served. With standard tools anyone can download the site's source code and its whole history, including passwords that were ever committed and later removed."
+              },
+              "id": "exposure.files#git@https://harborlane.example",
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-527"
+                ]
+              },
+              "shortDescription": {
+                "text": "The site's Git repository is public"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A backup archive or database dump is served at a predictable address. Such files usually hold the site's source code, its configuration and customers' data."
+              },
+              "help": {
+                "text": "A backup archive or database dump is served at a predictable address. Such files usually hold the site's source code, its configuration and customers' data."
+              },
+              "id": "exposure.files#backup@https://harborlane.example",
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-527"
+                ]
+              },
+              "shortDescription": {
+                "text": "A backup or database dump can be downloaded"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The REST API's users endpoint lists the accounts that have published content. Their names are usually also their login names, so an attacker needs only to guess the passwords."
+              },
+              "help": {
+                "text": "The REST API's users endpoint lists the accounts that have published content. Their names are usually also their login names, so an attacker needs only to guess the passwords."
+              },
+              "id": "wordpress.user-list@https://harborlane.example",
+              "properties": {
+                "security-severity": "5.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-200"
+                ]
+              },
+              "shortDescription": {
+                "text": "WordPress lists the site's user names publicly"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Response headers name the software behind the site and its version, which helps an attacker pick known weaknesses for it."
+              },
+              "help": {
+                "text": "Response headers name the software behind the site and its version, which helps an attacker pick known weaknesses for it."
+              },
+              "id": "headers.server-disclosure@https://harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-200"
+                ]
+              },
+              "shortDescription": {
+                "text": "Server Software Version Disclosure"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The server still accepts TLSv1.0, which are deprecated (RFC 8996) and open to known downgrade and padding-oracle attacks. Browsers stopped using them in 2020, so they serve only old or automated clients, and compliance standards such as PCI DSS forbid them."
+              },
+              "help": {
+                "text": "The server still accepts TLSv1.0, which are deprecated (RFC 8996) and open to known downgrade and padding-oracle attacks. Browsers stopped using them in 2020, so they serve only old or automated clients, and compliance standards such as PCI DSS forbid them."
+              },
+              "id": "tls.posture#legacy-protocol@https://harborlane.example",
+              "properties": {
+                "security-severity": "4.8",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-327"
+                ]
+              },
+              "shortDescription": {
+                "text": "Deprecated TLS Protocol Version Accepted"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "HTTPS responses do not include a Strict-Transport-Security header, leaving returning visitors vulnerable to SSL-stripping downgrade attacks."
+              },
+              "help": {
+                "text": "HTTPS responses do not include a Strict-Transport-Security header, leaving returning visitors vulnerable to SSL-stripping downgrade attacks."
+              },
+              "id": "headers.hsts-missing@https://harborlane.example",
+              "properties": {
+                "security-severity": "4.2",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-523"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing HTTP Strict-Transport-Security (HSTS) Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Responses do not define a Content-Security-Policy header. Without CSP, the browser has no defense-in-depth restriction against injected scripts or data exfiltration."
+              },
+              "help": {
+                "text": "Responses do not define a Content-Security-Policy header. Without CSP, the browser has no defense-in-depth restriction against injected scripts or data exfiltration."
+              },
+              "id": "headers.csp#missing@https://harborlane.example",
+              "properties": {
+                "security-severity": "5.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing Content-Security-Policy (CSP) Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Pages can be embedded inside third-party `<iframe>` elements, enabling UI redressing (clickjacking) attacks against authenticated users."
+              },
+              "help": {
+                "text": "Pages can be embedded inside third-party `<iframe>` elements, enabling UI redressing (clickjacking) attacks against authenticated users."
+              },
+              "id": "headers.clickjacking-protection-missing@https://harborlane.example",
+              "properties": {
+                "security-severity": "4.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1021"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing Clickjacking Protection (X-Frame-Options / frame-ancestors)"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Responses omit `X-Content-Type-Options: nosniff`, allowing browsers to MIME-sniff content types and potentially interpret non-executable files as scripts."
+              },
+              "help": {
+                "text": "Responses omit `X-Content-Type-Options: nosniff`, allowing browsers to MIME-sniff content types and potentially interpret non-executable files as scripts."
+              },
+              "id": "headers.xcto-missing@https://harborlane.example",
+              "properties": {
+                "security-severity": "3.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing X-Content-Type-Options: nosniff Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Responses do not specify a `Referrer-Policy` header. Sensitive path or query parameters may leak to third-party origins via the `Referer` header."
+              },
+              "help": {
+                "text": "Responses do not specify a `Referrer-Policy` header. Sensitive path or query parameters may leak to third-party origins via the `Referer` header."
+              },
+              "id": "headers.referrer-policy-missing@https://harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-200"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing Referrer-Policy Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Responses do not include a `Permissions-Policy` header to restrict powerful browser APIs such as geolocation, camera, microphone, or payment."
+              },
+              "help": {
+                "text": "Responses do not include a `Permissions-Policy` header to restrict powerful browser APIs such as geolocation, camera, microphone, or payment."
+              },
+              "id": "headers.permissions-policy-missing@https://harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing Permissions-Policy Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Responses do not set `Cross-Origin-Opener-Policy`, leaving the browsing context group shared with cross-origin tabs that open or are opened by this site."
+              },
+              "help": {
+                "text": "Responses do not set `Cross-Origin-Opener-Policy`, leaving the browsing context group shared with cross-origin tabs that open or are opened by this site."
+              },
+              "id": "headers.coop-missing@https://harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Missing Cross-Origin-Opener-Policy (COOP) Header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Pages containing password fields do not send `Cache-Control: no-store`, allowing browsers or shared proxies to store sensitive responses on disk."
+              },
+              "help": {
+                "text": "Pages containing password fields do not send `Cache-Control: no-store`, allowing browsers or shared proxies to store sensitive responses on disk."
+              },
+              "id": "headers.cache-control-sensitive@https://harborlane.example",
+              "properties": {
+                "security-severity": "3.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-525"
+                ]
+              },
+              "shortDescription": {
+                "text": "Login or Password Page Missing Cache-Control: no-store"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Cookies omit an explicit `SameSite` attribute (`Lax` or `Strict`), weakening defense-in-depth against cross-site request forgery (CSRF)."
+              },
+              "help": {
+                "text": "Cookies omit an explicit `SameSite` attribute (`Lax` or `Strict`), weakening defense-in-depth against cross-site request forgery (CSRF)."
+              },
+              "id": "cookies.flags#missing-samesite@https://harborlane.example",
+              "properties": {
+                "security-severity": "3.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1275"
+                ]
+              },
+              "shortDescription": {
+                "text": "Cookies Set Without SameSite Attribute"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The SPF record has no `all` rule, or ends in `?all`, so it says nothing about servers that aren't on the list."
+              },
+              "help": {
+                "text": "The SPF record has no `all` rule, or ends in `?all`, so it says nothing about servers that aren't on the list."
+              },
+              "id": "email.spf#neutral@dns:harborlane.example",
+              "properties": {
+                "security-severity": "3.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-290"
+                ]
+              },
+              "shortDescription": {
+                "text": "SPF Record Takes No Position on Other Servers"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The DMARC policy is `none`, or applies to none of the email (`pct=0`), so mail servers deliver email that fails the checks as if nothing were wrong."
+              },
+              "help": {
+                "text": "The DMARC policy is `none`, or applies to none of the email (`pct=0`), so mail servers deliver email that fails the checks as if nothing were wrong."
+              },
+              "id": "email.dmarc#monitor-only@dns:harborlane.example",
+              "properties": {
+                "security-severity": "4.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-290"
+                ]
+              },
+              "shortDescription": {
+                "text": "DMARC Policy Doesn't Block Fake Email"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The domain has no CAA record, so any certificate authority may issue a certificate for it."
+              },
+              "help": {
+                "text": "The domain has no CAA record, so any certificate authority may issue a certificate for it."
+              },
+              "id": "dns.caa@dns:harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-295"
+                ]
+              },
+              "shortDescription": {
+                "text": "No CAA Record"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Other mail servers have no address to report failed encrypted deliveries to, so problems with the mail server's encryption go unnoticed."
+              },
+              "help": {
+                "text": "Other mail servers have no address to report failed encrypted deliveries to, so problems with the mail server's encryption go unnoticed."
+              },
+              "id": "dns.tlsrpt#missing@dns:harborlane.example",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "No SMTP TLS-RPT Record"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "The subdomain promo.harborlane.example of harborlane.example is an alias for an address at Azure App Service, but nothing is served there any more. Azure App Service checks who owns a domain before serving it, so a takeover is unlikely, but the stale record shows a forgotten service and would become a risk if that check ever changes."
+              },
+              "help": {
+                "text": "The subdomain promo.harborlane.example of harborlane.example is an alias for an address at Azure App Service, but nothing is served there any more. Azure App Service checks who owns a domain before serving it, so a takeover is unlikely, but the stale record shows a forgotten service and would become a risk if that check ever changes."
+              },
+              "id": "dns.dangling#promo.harborlane.example@dns:harborlane.example",
+              "properties": {
+                "security-severity": "3.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-350"
+                ]
+              },
+              "shortDescription": {
+                "text": "promo.harborlane.example points to an address nobody holds at Azure App Service"
+              }
+            }
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
