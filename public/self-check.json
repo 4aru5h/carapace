@@ -1,13 +1,17 @@
 {
   "site": "https://carapace.4aru5h.in",
-  "scanned_at": "2026-12-21T13:49:38Z",
+  "scanned_at": "2026-12-21T14:40:08Z",
   "tool": "caliper 1.0.0",
   "scope": "website only; email and network not included",
   "posture": {
-    "score": 100,
-    "grade": "A+"
+    "score": 97,
+    "grade": "A"
   },
   "open_findings": [
+    {
+      "title": "POST Form Without Visible Anti-CSRF Token",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    },
     {
       "title": "The site publishes 1 email address at 4aru5h.in",
       "cvss": "informational"
@@ -20,6 +24,6 @@
   "csp": "CSP enforced",
   "notes": [
     "One script could not be retrieved and was not examined.",
-    "The host's firewall refused 43 of the requests, which counts as not exposed."
+    "The host's firewall refused 44 of the requests, which counts as not exposed."
   ]
 }
