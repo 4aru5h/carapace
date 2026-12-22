@@ -3,22 +3,21 @@ import './styles.css';
 import { booking } from './booking';
 import { proof } from './proof';
 import { fake } from './fake';
-import { caliper, dock, printer } from './ui';
+import { sides } from './sides';
+import { caliper, dock, printer, stub } from './ui';
 import { voice } from './voice';
 import { startWorld } from './world';
 
 document.documentElement.classList.add('js');
-// the pinned scenes take their full height at once, so a reload or a link lands where it should
-if (document.querySelector('[data-shell]')) document.documentElement.classList.add('is-gl');
 dock();
 voice();
 fake();
+sides();
 caliper();
 printer();
+stub();
 booking();
 proof();
 
 // the words paint first; the shell is built once they are on screen
-requestAnimationFrame(() => setTimeout(() => {
-  startWorld();
-}));
+requestAnimationFrame(() => setTimeout(startWorld));

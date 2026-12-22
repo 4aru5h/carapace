@@ -1,5 +1,5 @@
 /*
-  POST /api/book: sends an audit request to audit@4aru5h.in through Brevo.
+  POST /api/book: sends an audit request to audit@carapacesystems.com through Brevo.
 
   Set BREVO_API_KEY in the Vercel project. BOOKING_FROM is optional: a bare address on a domain authenticated in
   Brevo. Without a key the answer is 503 and the form offers email instead, so no request is lost silently.
@@ -7,7 +7,7 @@
 */
 declare const process: { env: Record<string, string | undefined> };
 
-const TO = 'audit@4aru5h.in';
+const TO = 'audit@carapacesystems.com';
 const MANAGERS = ['I do', 'Someone on my team', 'An agency or freelancer', 'Not sure'];
 const MAX_BYTES = 10_000;
 

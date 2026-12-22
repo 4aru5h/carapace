@@ -1,5 +1,5 @@
 // Turns a Caliper scan of this site into public/self-check.json, which the hero quotes and links to.
-//   caliper scan https://carapace.4aru5h.in --authorized-by "<your name>" --auth-ref "Own site" -o self.caliper.json --nerd
+//   caliper scan https://www.carapacesystems.com --authorized-by "<your name>" --auth-ref "Own site" -o self.caliper.json --nerd
 //   node scripts/self-check.mjs self.caliper.json <path to caliper>
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ const [file, caliper = 'caliper'] = process.argv.slice(2);
 if (!file) throw new Error('usage: node scripts/self-check.mjs <project.caliper.json> [caliper]');
 const project = JSON.parse(readFileSync(file, 'utf8'));
 const site = project.websites[0], { scan } = site;
-if (!site.target.base_url.startsWith('https://carapace.4aru5h.in')) throw new Error('That is not a scan of carapace.4aru5h.in');
+if (!site.target.base_url.startsWith('https://www.carapacesystems.com')) throw new Error('That is not a scan of www.carapacesystems.com');
 const shown = execFileSync(caliper, ['show', file], { encoding: 'utf8' });
 const posture = shown.match(/(\d+)\/100\s+(A\+|[A-F])/);
 if (!posture) throw new Error('No score in the output of caliper show');
@@ -18,7 +18,7 @@ const page = scan.pages.find(p => p.url === site.target.base_url);
 const header = name => page?.headers.some(h => h.name.toLowerCase() === name) ?? false;
 const refused = scan.pages.filter(p => p.status === 403).length;
 const out = {
-  site: 'https://carapace.4aru5h.in',
+  site: 'https://www.carapacesystems.com',
   scanned_at: scan.finished_at.slice(0, 19) + 'Z',
   tool: execFileSync(caliper, ['--version'], { encoding: 'utf8' }).trim(),
   scope: 'website only; email and network not included',

@@ -1,4 +1,4 @@
-import { clamp, rng } from './motion';
+import { rng } from './motion';
 
 /*
   The carapace in 3D: a domed field of hexagonal plates inside a ring of long ones, over a blue core. Raw WebGL2,
@@ -8,7 +8,6 @@ import { clamp, rng } from './motion';
   Two looks share the geometry, split at one height on the screen (the blue line):
     lacquer  what a customer sees: black, glossy, closed.
     x-ray    what a bot sees: outlines, with every finding lit blue.
-  A second, flat field of plates is the shutter behind "We never".
 */
 
 export interface Plate { x: number; y: number; z: number; label: string; score: number; type: number }
@@ -41,18 +40,18 @@ export const PLAIN: Record<string, string> = {
   '/.env served as text': 'Passwords are public',
   'wp-config.php.bak public': 'Database login is public',
   'server login public': 'Server login is public',
-  'File Manager 6.8, KEV': 'Old plugin, known hole',
+  'File Manager 6.8, KEV': 'Old add-on, known weakness',
   'TLS 1.0': 'Old encryption',
-  'cookie without SameSite': 'Loose cookie rule',
+  'cookie without SameSite': 'Loose cookie setting',
   'HSTS': 'Secure link not enforced',
   'login page cached': 'Login page left in browsers',
-  'framing': 'Fake pages can frame it',
-  'unused subdomain': 'Forgotten subdomain',
+  'framing': 'Can be shown inside a fake page',
+  'unused subdomain': 'Forgotten web address',
   '/.git/config public': 'Source code is public',
   'backup.sql public': 'Site backup is public',
-  'Duplicator 1.3.26, KEV': 'Another old plugin',
+  'Duplicator 1.3.26, KEV': 'Another old add-on',
   'login names listed': 'Login names are listed',
-  'no CSP': 'Any script can run',
+  'no CSP': 'Extra code not blocked',
   'DMARC p=none': 'Fake email gets through',
   'SPF ?all': 'Email senders not checked',
   'nosniff': 'Files can be misread',
@@ -67,7 +66,7 @@ layout(location=2) in vec4 a0; // centre, seal order
 layout(location=3) in vec4 a1; // normal, turn
 layout(location=4) in vec4 a2; // size x, size y, type, seed
 uniform vec2 uRes; uniform vec3 uPose; uniform mat3 uRot;
-uniform float uTime, uExplode, uSeal, uUnder, uWall, uIris;
+uniform float uTime, uExplode, uSeal, uUnder;
 uniform vec3 uTouch; uniform vec4 uLine;
 out vec3 vN; out vec2 vP; out float vE; out float vG;
 flat out vec3 vI;
@@ -75,13 +74,7 @@ vec3 project(vec3 v){ v = uRot * v; float w = max(1. - v.z / ${DEPTH.toFixed(1)}
 void main(){
   vec3 c = a0.xyz, N = a1.xyz; float type = a2.z, seed = a2.w, k, g = 0., lift = 0., thick = .05;
   vec2 size = a2.xy; vec2 tilt = vec2(0.);
-  if (uWall > .5) {
-    // the shutter: ring by ring from the outside in, each plate turning shut
-    k = clamp(uIris * 8.2 - a0.w - seed * .7, 0., 1.);
-    float o = 1. - k; o = o * o;
-    c.xy *= 1. + o * .5; lift = o * 1.1; tilt = vec2(seed - .5, .5 - fract(seed * 7.)) * o * 7.; size *= 1. - o; thick = .03;
-  } else {
-    k = clamp((uSeal - a0.w * .78) / .2, 0., 1.);
+  k = clamp((uSeal - a0.w * .78) / .2, 0., 1.);
     float open = 1. - k, bump = sin(k * 3.14159);
     float ex = uExplode * open;
     g = exp(-dot(c.xy - uTouch.xy, c.xy - uTouch.xy) / .075) * uTouch.z;
@@ -92,7 +85,6 @@ void main(){
     tilt = (c.xy - uTouch.xy) * g * 1.7 + vec2(seed - .5, fract(seed * 9.) - .5) * (ex * 1.5 + bump * .7);
     c.xy *= 1. + ex * .42;
     if (uUnder > .5) { lift = -.075; tilt = vec2(0.); c = a0.xyz * .985; size *= .99; thick = .02; }
-  }
   vec3 T = vec3(cos(a1.w), sin(a1.w), 0.); T = normalize(T - N * dot(T, N)); vec3 B = cross(N, T);
   vec3 M = normalize(N + vec3(tilt, 0.));
   T = normalize(T - M * dot(T, M)); B = cross(M, T);
@@ -107,7 +99,7 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec3 vN; in vec2 vP; in float vE; in float vG; flat in vec3 vI;
 uniform vec2 uRes; uniform vec4 uLine; uniform vec4 uBg; uniform vec2 uLight;
-uniform float uDpr, uUnder, uWall, uTime, uGlow;
+uniform float uDpr, uUnder, uTime, uGlow;
 out vec4 o;
 const vec3 BLUE = vec3(.1216, .2314, 1.), LIT = vec3(.4392, .5137, 1.), NIGHT = vec3(.0392);
 float seg(vec2 p, vec2 a, vec2 b){ vec2 d = b - a; return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0., 1.)); }
@@ -127,7 +119,6 @@ void main(){
   bool above = y < uLine.x;
   float xr = (above ? uLine.y : uLine.z) * (1. - k), bg = above ? uBg.x : uBg.y;
   float line = smoothstep(1. - fwidth(vE) * 1.6, 1. - fwidth(vE) * .4, vE) + smoothstep(.02, .0, abs(vE - .86)) * .25;
-  if (uWall > .5) { vec3 c = lacquer(N); o = vec4(min(c * .42, vec3(.3)), 1.); return; }
   if (uUnder > .5) {
     vec3 c = BLUE * (.5 + .55 * max(N.z, 0.)) * uGlow;
     c = mix(c, BLUE * .2, xr); c = mix(c, vec3(.03), k);
@@ -263,26 +254,12 @@ function build(): { hexes: Instance[]; ring: Instance[]; plates: Plate[] } {
   };
 }
 
-/** Flat plates in rings around the centre, enough to cover any screen: ring 7 is the outermost, and shuts first. */
-function shutter(): Instance[] {
-  const rand = rng(4), out: Instance[] = [], s = 0.155, hw = Math.sqrt(3) * s;
-  for (let q = -7; q <= 7; q += 1) for (let r = -7; r <= 7; r += 1) {
-    const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
-    if (ring > 7) continue;
-    const bend = (rand() - 0.5) * 0.12, lean = (rand() - 0.5) * 0.12, l = Math.hypot(bend, lean, 1);
-    out.push([hw * (q + r / 2), 1.5 * s * r, 0, 7 - ring, bend / l, lean / l, 1 / l, 0, s * 0.985, s * 0.985, 0, rand()]);
-  }
-  return out;
-}
-/** Screen pixels per shell unit at which the shutter's rings reach the corners. */
-export const shutterUnit = (w: number, h: number): number => (Math.hypot(w, h) / 2) / 1.52;
-
 export class ShellGL {
   readonly plates: Plate[];
   w = 0; h = 0; dpr = 1;
   private gl: WebGL2RenderingContext;
   private u: Record<string, WebGLUniformLocation | null> = {};
-  private sets: Record<'hexes' | 'ring' | 'wall', { vao: WebGLVertexArrayObject; verts: number; count: number }>;
+  private sets: Record<'hexes' | 'ring', { vao: WebGLVertexArrayObject; verts: number; count: number }>;
   private rot = new Float32Array(9);
   private prog: WebGLProgram;
   private linked = false;
@@ -315,7 +292,7 @@ export class ShellGL {
     const slab = prism([[-0.9, -1], [0.9, -1], [1, 1], [-1, 1]]);
     const shell = build();
     this.plates = shell.plates;
-    this.sets = { hexes: this.load(hex, shell.hexes), ring: this.load(slab, shell.ring), wall: this.load(hex, shutter()) };
+    this.sets = { hexes: this.load(hex, shell.hexes), ring: this.load(slab, shell.ring) };
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0, 0, 0, 0);
   }
@@ -336,7 +313,7 @@ export class ShellGL {
       gl.uniform3fv(gl.getUniformLocation(swarm.prog, 'uAim'), new Float32Array(Array.from({ length: AIMS }, (_, i) => weak[i % 12]).flatMap(p => [p.x, p.y, p.z + 0.04])));
     } else console.warn('Swarm not drawn:', gl.getProgramInfoLog(swarm.prog));
     gl.useProgram(prog);
-    for (const n of ['uRes', 'uPose', 'uRot', 'uTime', 'uExplode', 'uSeal', 'uUnder', 'uWall', 'uIris', 'uTouch', 'uLine', 'uBg', 'uLight', 'uDpr', 'uGlow']) this.u[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uRes', 'uPose', 'uRot', 'uTime', 'uExplode', 'uSeal', 'uUnder', 'uTouch', 'uLine', 'uBg', 'uLight', 'uDpr', 'uGlow']) this.u[n] = gl.getUniformLocation(prog, n);
     this.linked = true;
     return true;
   }
@@ -390,7 +367,7 @@ export class ShellGL {
     return [x, y];
   }
 
-  draw(time: number, p: Pose, look: Look, touch: Touch, light: [number, number], iris: number | null, bots = 0, burst = 0): void {
+  draw(time: number, p: Pose, look: Look, touch: Touch, light: [number, number], bots = 0, burst = 0): void {
     const { gl, u, swarm } = this;
     gl.useProgram(this.prog);
     this.setPose(p);
@@ -407,15 +384,12 @@ export class ShellGL {
     gl.uniform4f(u.uLine, look.line, look.xAbove, look.xBelow, look.lineOn);
     gl.uniform4f(u.uBg, look.bgAbove, look.bgBelow, p.seal > 0.01 ? 1 : 0, look.tick);
     gl.uniform2f(u.uLight, light[0], light[1]);
-    gl.uniform1f(u.uWall, iris === null ? 0 : 1);
-    gl.uniform1f(u.uIris, clamp(iris ?? 0));
-    const pass = (name: 'hexes' | 'ring' | 'wall', under: number) => {
+    const pass = (name: 'hexes' | 'ring', under: number) => {
       const s = this.sets[name];
       gl.uniform1f(u.uUnder, under);
       gl.bindVertexArray(s.vao);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, s.verts, s.count);
     };
-    if (iris !== null) { pass('wall', 0); return; }
     pass('hexes', 0); pass('ring', 0); pass('hexes', 1); pass('ring', 1);
     if (bots <= 0 || !swarm.ok) return;
     const s = swarm.u;

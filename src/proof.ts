@@ -1,45 +1,11 @@
-import { reduced, tick } from './motion';
-
 /*
-  The sample deliverables: a deck that scrolls sideways under the thumb, with an index above it, and a ledger
-  check that runs here in the browser. Without scripts the deck still scrolls and every report is in the page.
+  The sample ledger, checked here in the browser: each entry's hash is worked out again and compared.
 */
 const LEDGER = `${import.meta.env.BASE_URL}samples/carapace-sample-ledger.json`;
 interface Entry { sequence: number; hash: string; previous_hash: string; steps: { change: string }[] }
 
 export function proof(): void {
-  document.querySelectorAll<HTMLElement>('[data-proof]').forEach(root => { deck(root); ledger(root); });
-}
-
-function deck(root: HTMLElement): void {
-  const track = root.querySelector<HTMLElement>('[data-deck]'), index = root.querySelector<HTMLElement>('[data-deck-index]');
-  const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
-  if (!track || !index) return;
-  const buttons = [...index.querySelectorAll('button')];
-  let at = 0;
-  const mark = (i: number) => {
-    if (i === at) return;
-    at = i;
-    buttons.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-    tick();
-  };
-  const go = (i: number) => {
-    const s = slides[Math.min(slides.length - 1, Math.max(0, i))];
-    track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduced() ? 'auto' : 'smooth' });
-  };
-  index.hidden = false;
-  buttons.forEach((b, i) => b.addEventListener('click', () => { go(i); mark(i); }));
-  track.addEventListener('keydown', e => {
-    if (e.target !== track || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1));
-  });
-  // the slide nearest the middle of the track is the current one, or the ends when the track rests there
-  track.addEventListener('scroll', () => {
-    const room = track.scrollWidth - track.clientWidth, mid = track.scrollLeft + track.clientWidth * (room > 0 ? track.scrollLeft / room : 0);
-    let best = 0, d = Infinity;
-    slides.forEach((s, i) => { const c = s.offsetLeft - track.offsetLeft + s.offsetWidth / 2, e = Math.abs(c - mid); if (e < d) { d = e; best = i; } });
-    mark(best);
-  }, { passive: true });
+  document.querySelectorAll<HTMLElement>('[data-proof]').forEach(ledger);
 }
 
 /** An entry's hash is the SHA-256 of its compact JSON with `hash` left blank, as Crucible writes it. */

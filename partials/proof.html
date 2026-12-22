@@ -1,52 +1,48 @@
 <div class="proof" data-proof>
-  <nav class="deck__index" aria-label="Sample deliverables" data-deck-index hidden>
-    <button type="button" aria-current="true">Executive</button><button type="button">Certificate</button><button type="button">Technical</button><button type="button">Ledger</button>
-  </nav>
-
-  <div class="deck" tabindex="0" role="group" aria-label="Four sample reports, scroll sideways" data-deck>
-  <section class="slide" id="proof-executive" aria-labelledby="slide-executive" data-slide>
+  <div class="deck">
+  <section class="slide" id="proof-executive" aria-labelledby="slide-executive">
     <h3 id="slide-executive">The report for you</h3>
-    <div class="paper">
+    <div class="paper tilt">
       <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
-      <div class="grade"><b>F</b><p><strong>33</strong>/100<small>Two holes attackers already use, and three public files with passwords</small></p></div>
+      <div class="grade"><b>F</b><p><strong>33</strong>/100<small>Two weak spots attackers already use, and three files of passwords anyone can open</small></p></div>
       <table class="pillars">
         <caption class="sr">Score by area</caption>
         <tbody>
-          <tr><th scope="row">Transport and TLS</th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="82" height="4"/></svg></td><td>82</td></tr>
-          <tr><th scope="row">Application hardening</th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="79" height="4"/></svg></td><td>79</td></tr>
-          <tr class="is-bad"><th scope="row">Secrets and exposure</th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="3" height="4"/></svg></td><td>3</td></tr>
-          <tr><th scope="row">Email and brand</th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="85" height="4"/></svg></td><td>85</td></tr>
-          <tr class="is-bad"><th scope="row">Software and supply chain</th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="12" height="4"/></svg></td><td>12</td></tr>
+          <tr><th scope="row"><span class="o">Secure connection</span><span class="d">Transport and TLS</span></th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="82" height="4"/></svg></td><td>82</td></tr>
+          <tr><th scope="row"><span class="o">Website protection</span><span class="d">Application hardening</span></th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="79" height="4"/></svg></td><td>79</td></tr>
+          <tr class="is-bad"><th scope="row"><span class="o">Private files left open</span><span class="d">Secrets and exposure</span></th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="3" height="4"/></svg></td><td>3</td></tr>
+          <tr><th scope="row"><span class="o">Protection from fake emails</span><span class="d">Email and brand</span></th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="85" height="4"/></svg></td><td>85</td></tr>
+          <tr class="is-bad"><th scope="row"><span class="o">Up-to-date software</span><span class="d">Software and supply chain</span></th><td><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="on" width="12" height="4"/></svg></td><td>12</td></tr>
         </tbody>
       </table>
-      <div class="ready"><p>Readiness</p><ul><li>OWASP Top 10 <b>At risk</b></li><li>India DPDP Act <b>At risk</b></li><li>CERT-In guidelines <b>At risk</b></li><li>PCI DSS v4.0 <b>At risk</b></li><li>ISO/IEC 27001 <b>At risk</b></li></ul></div>
+      <div class="ready deep"><p>Readiness</p><ul><li>OWASP Top 10 <b>At risk</b></li><li>India DPDP Act <b>At risk</b></li><li>CERT-In guidelines <b>At risk</b></li><li>PCI DSS v4.0 <b>At risk</b></li><li>ISO/IEC 27001 <b>At risk</b></li></ul></div>
     </div>
     <div class="slide__copy">
-      <p>Written for the owner. One score, a grade in five areas, and what each problem could cost the business, in plain English.</p>
-      <p>It also shows readiness against five frameworks. That is an indicator from outside checks, not a certification.</p>
-      <a class="link" href="/samples/carapace-sample-executive.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
-      <a class="link" href="/samples/carapace-sample-monthly.pdf">One-page monthly version <span aria-hidden="true">↗</span></a>
+      <p>One score out of 100, marks in five areas, and what each problem could cost your business, in simple words.</p>
+      <p>It also shows how you stand against India's data protection law (DPDP). That is an early indication from outside checks, not a legal certificate.</p>
+      <a class="link" href="/samples/carapace-sample-executive.pdf">Open the full report (PDF) <span aria-hidden="true">↗</span></a>
+      <a class="link" href="/samples/carapace-sample-monthly.pdf">Open the one-page monthly version (PDF) <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
-  <section class="slide" id="proof-certificate" aria-labelledby="slide-certificate" data-slide>
-    <h3 id="slide-certificate">Your certificate</h3>
-    <div class="paper">
+  <section class="slide" id="proof-certificate" aria-labelledby="slide-certificate">
+    <h3 id="slide-certificate">The proof after fixing</h3>
+    <div class="paper tilt">
       <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
-      <div class="ba"><div class="grade"><b>F</b><p><strong>33</strong>/100<small>Before</small></p></div><span aria-hidden="true">→</span><div class="grade grade--ok"><b>A+</b><p><strong>98</strong>/100<small>After the recheck</small></p></div></div>
+      <div class="ba"><div class="grade"><b>F</b><p><strong>33</strong>/100<small>Before</small></p></div><span aria-hidden="true">→</span><div class="grade grade--ok"><b>A+</b><p><strong>98</strong>/100<small>After the second check</small></p></div></div>
       <dl class="tally"><div><dt>Verified fixed</dt><dd>21</dd></div><div><dt>Still open, all low</dt><dd>3</dd></div><div><dt>Critical left</dt><dd>0</dd></div></dl>
-      <p class="digest"><small>proof_digest, SHA-256</small>19ed498ddbfc242dde4a6eaff73c687ef5ada7bde66afc9641b7ddeec40615cb</p>
+      <p class="digest deep"><small>proof_digest, SHA-256</small>19ed498ddbfc242dde4a6eaff73c687ef5ada7bde66afc9641b7ddeec40615cb</p>
     </div>
     <div class="slide__copy">
-      <p>Issued after the recheck. It lists each finding a later scan no longer found, with dates, and names what is still open.</p>
-      <p>The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
-      <a class="link" href="/samples/carapace-sample-certificate.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
+      <p>After the fixes I check everything again. This certificate lists what is now closed, with dates, and says plainly what is still open.</p>
+      <p class="deep">The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
+      <a class="link" href="/samples/carapace-sample-certificate.pdf">Open the certificate (PDF) <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
-  <section class="slide" id="proof-technical" aria-labelledby="slide-technical" data-slide>
+  <section class="slide deep" id="proof-technical" aria-labelledby="slide-technical">
     <h3 id="slide-technical">The report for your developer</h3>
-    <div class="paper">
+    <div class="paper tilt">
       <p class="paper__top"><span>F-01</span><span>Critical, exploited in the wild</span></p>
       <p class="paper__h">File Manager 6.8 has known vulnerabilities <b>9.8</b></p>
       <dl class="facts">
@@ -68,9 +64,9 @@
     </div>
   </section>
 
-  <section class="slide" id="proof-ledger" aria-labelledby="slide-ledger" data-slide>
+  <section class="slide deep" id="proof-ledger" aria-labelledby="slide-ledger">
     <h3 id="slide-ledger">The record of every change</h3>
-    <div class="paper">
+    <div class="paper tilt">
       <p class="paper__top"><span>Plan af1e83b2ed1a8a67</span><span>19 edge changes, 4 shown</span></p>
       <div class="diff" role="group" aria-label="Part of the approved plan">
         <p>/.env</p><del>served, 200</del><ins>blocked at the edge, 403</ins>

@@ -17,7 +17,7 @@ function apply(v: Voice): void {
   listeners.forEach(fn => fn());
 }
 
-/** Swap without a sweep: for a link that lands inside the technical section. */
+/** Swap without a sweep: for a link to the developer's version. */
 export function setVoice(v: Voice): void { if (root.dataset.voice !== v) apply(v); }
 
 export async function sweepTo(v: Voice, land?: string): Promise<void> {
@@ -41,7 +41,7 @@ export async function sweepTo(v: Voice, land?: string): Promise<void> {
 }
 
 export function voice(): void {
-  const byHash = () => { if (/^#(technical|instruments)$/.test(location.hash)) { setVoice('dev'); document.getElementById(location.hash.slice(1))?.scrollIntoView(); } };
+  const byHash = () => { if (/^#(technical|instruments)$/.test(location.hash)) { setVoice('dev'); document.getElementById('tools')?.scrollIntoView(); } };
   root.dataset.voice = 'owner';
   document.querySelectorAll<HTMLElement>('[data-voice-switch], .back[data-voice-set]').forEach(el => { el.hidden = false; });
   document.querySelectorAll<HTMLButtonElement>('[data-voice-set]').forEach(b => b.addEventListener('click', () => void sweepTo(b.dataset.voiceSet as Voice, b.dataset.voiceTo)));

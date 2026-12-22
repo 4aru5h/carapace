@@ -47,7 +47,7 @@ shoot('og.png', 1200, 630, `
     <p style="font-size:132px;line-height:0.86;font-weight:650;letter-spacing:-0.06em">Bots already<br>audited <span style="color:${blue}">you.</span></p>
     <div style="width:230px;height:230px;flex:none;margin-bottom:6px">${mark.replace('<svg ', '<svg width="100%" height="100%" ')}</div>
   </div>
-  <div style="display:flex;justify-content:space-between;font-size:26px;font-weight:600;letter-spacing:-0.02em"><span>I find the gaps scammers look for, then fix them. First check free.</span><span>carapace.4aru5h.in</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:26px;font-weight:600;letter-spacing:-0.02em"><span>I find the gaps scammers use, then fix them. First check free.</span><span>www.carapacesystems.com</span></div>
 </div>`);
 
 const doc = join(dir, 'authorization.html');

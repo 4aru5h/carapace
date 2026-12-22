@@ -6,14 +6,16 @@ The website for **Carapace**: security audits and fixes for businesses, built on
 A static site: Vite and plain TypeScript, no framework and no 3D library, one self-hosted family (Host Grotesk)
 plus the system monospace for real terminal output. White, black and one electric blue. Written for a phone first.
 
-One idea runs through it: the blue line in the mark is the scanner. Scrolling drives it down the page, and what it
-passes changes sides, from the customer's view to the bot's, and later from open to proven. Behind the page stands
-the shell, drawn live in WebGL2: touch it and its plates lift. The mark is also the menu: press it and its seven
-bars become the seven places; press and slide to pick one in a single movement. Bots dive at its weak plates as
-blue streaks, and bounce off once it is sealed.
+It is written for a business owner with no technical knowledge. **Nothing is ever pinned while the page scrolls**: a
+visitor who thinks the page has stopped thinks it has ended, and leaves. Effects run on their own clock, in blocks
+that scroll normally, and the first block ends short of the screen so the next one shows.
 
-Two voices share the page. `class="o"` is written for an owner, `class="d"` for a developer, and the switch in the hero
-sweeps the blue line down to swap them. Keep every claim true in both. Everything is HTML and CSS
+The blue line in the mark is the scanner: it crosses the sample shop from the customer's view to the scammer's. The
+shell is drawn live in WebGL2 in three places: touch it in the hero and its plates lift, watch it seal in the before and
+after, and see it whole at the foot. The mark is also the menu: press it and its seven bars become the seven places.
+
+Two voices share the page. `class="o"` is written for an owner, `class="d"` for a developer (`deep` is detail only a
+developer gets), and the switch in the hero sweeps the blue line down to swap them. Keep every claim true in both. Everything is HTML and CSS
 underneath, so every page reads in full with scripts off, and under reduced motion each scene is a still.
 
 ## Run it
@@ -28,12 +30,12 @@ npm run serve      # serves dist/ on http://127.0.0.1:4174 with vercel.json's he
 ## Deploy on Vercel
 
 Import the repository in Vercel. `vercel.json` sets the framework (Vite), the build command and `dist/`,
-so there is nothing to configure. For the custom domain, add `carapace.4aru5h.in` to the project and point
+so there is nothing to configure. For the custom domain, add `www.carapacesystems.com` to the project and point
 a `CNAME` for `carapace` at `cname.vercel-dns.com`.
 
 ### Booking email
 
-`/api/book` sends each request to `audit@4aru5h.in` through [Brevo](https://www.brevo.com). Set these in the Vercel
+`/api/book` sends each request to `audit@carapacesystems.com` through [Brevo](https://www.brevo.com). Set these in the Vercel
 project, under Environment Variables:
 
 | Variable | What |
@@ -56,10 +58,10 @@ Permissions-Policy, COOP and CORP, and a year-long immutable cache for hashed as
 caliper scan http://127.0.0.1:4174 --authorized-by "<your name>" --auth-ref "Own site"
 ```
 
-The hero quotes `public/self-check.json`, which comes from a scan of the live site. Refresh it after a deploy:
+The page quotes `public/self-check.json`, which comes from a scan of the live site. Refresh it after a deploy:
 
 ```sh
-caliper scan https://carapace.4aru5h.in --authorized-by "<your name>" --auth-ref "Own site" -o self.caliper.json
+caliper scan https://www.carapacesystems.com --authorized-by "<your name>" --auth-ref "Own site" -o self.caliper.json
 node scripts/self-check.mjs self.caliper.json <path to caliper>
 ```
 
@@ -72,13 +74,14 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | `vite.config.ts` | Fills the partials, and builds the JSON-LD from the questions on the page |
 | `api/book.ts` | The booking function |
 | `src/styles.css` | Tokens, the grid, every section; reduced-motion rules at the end |
-| `src/ui.ts` | The dock and the menu, the caliper's jaw, the printing estimate and its tear-off stub |
-| `src/voice.ts` | The owner and developer voices, and the sweep between them. `/#technical` opens the developer's |
+| `src/ui.ts` | The dock and the menu, the caliper's jaw |
+| `src/sides.ts` | Blocks with two sides and a pair of buttons: they turn over once by themselves, then wait |
+| `src/voice.ts` | The owner and developer voices, and the sweep between them. `/#technical` opens the developer's at the toolkit |
 | `src/fake.ts` | The fake invoice that takes the visitor's business name; nothing typed there leaves the page |
 | `src/booking.ts` | The booking sheet, sending the form, the email fallback |
-| `src/proof.ts` | The sample deck and the ledger check that runs in the browser |
-| `src/shell.ts` | The shell in WebGL2: its plates and findings (and their plain-English names), the shaders, the swarm of bots, and the shutter behind "We never" |
-| `src/world.ts` | One loop that turns the scroll position into the blue line, the shell's pose and the labels |
+| `src/proof.ts` | The ledger check that runs in the browser |
+| `src/shell.ts` | The shell in WebGL2: its plates and findings (and their plain-English names), the shaders and the swarm of bots |
+| `src/world.ts` | Moves the one canvas to the scene on screen, and draws the shell and its labels there |
 | `scripts/preview.mjs` | Packs the home page into one file in `preview/`, to try on a phone before deploying |
 | `src/motion.ts` | Shared helpers: reduced motion, easing, the seeded random, the tick under the thumb |
 | `brand/` | The mark: `carapace-mark.svg` (black and blue), `-reversed` (on black), `-mono`, and `-small` (the 4-line cut used for the favicon) |

@@ -2,7 +2,7 @@
   Booking. Every "Book a free check" link goes to /book; with scripts on it opens the same form in a drawer.
   The form posts to /api/book. If that fails, what was typed stays put and goes into an email draft instead.
 */
-const TO = 'audit@4aru5h.in';
+const TO = 'audit@carapacesystems.com';
 
 export function booking(): void {
   drawer();

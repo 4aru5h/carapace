@@ -1,5 +1,4 @@
 import { clamp, reduced, tick } from './motion';
-import { setVoice } from './voice';
 
 const q = <T extends Element>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const all = <T extends Element>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -21,7 +20,6 @@ export function dock(): void {
     here = n;
     bars.forEach((b, i) => b.classList.toggle('is-here', i === n));
     links.forEach((a, i) => (i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    if (where && !open) where.textContent = n < 0 ? 'Menu' : links[n].dataset.place ?? '';
   };
   if (sections.length) {
     let raf = 0;
@@ -55,7 +53,7 @@ export function dock(): void {
     open = false;
     btn.setAttribute('aria-expanded', 'false');
     if (label) label.textContent = 'Open menu';
-    if (where) where.textContent = here < 0 ? 'Menu' : links[here].dataset.place ?? '';
+    if (where) where.textContent = 'Menu';
     document.documentElement.classList.remove('is-locked');
     panel.classList.remove('is-scrub');
     if (focus) btn.focus();
@@ -68,7 +66,6 @@ export function dock(): void {
     const target = a.pathname === location.pathname ? document.getElementById(a.hash.slice(1)) : null;
     if (!target) { location.href = a.href; return; }
     document.documentElement.classList.remove('is-locked');
-    if (a.dataset.dev !== undefined) setVoice('dev');
     scrollTo({ top: a.hash === '#top' ? 0 : target.getBoundingClientRect().top + scrollY, behavior: 'instant' });
     try { history.replaceState(null, '', a.hash); } catch { /* a framed page may not */ }
     target.tabIndex = -1; target.focus({ preventScroll: true }); target.style.outline = 'none';
@@ -124,23 +121,18 @@ export function caliper(): void {
   update();
 }
 
-/** The estimate comes out of the slot as you scroll. Swiping the stub tears it off and opens the booking. */
+/** The estimate comes out of its slot once, when it is first seen. It never waits for the scroll. */
 export function printer(): void {
-  const root = q<HTMLElement>('[data-printer]'), paper = root && q<HTMLElement>('[data-receipt]', root), stub = root && q<HTMLElement>('[data-stub]', root);
-  if (!root || !paper || !stub) return;
-  if (!reduced()) {
-    let raf = 0, near = false, shown = 0;
-    const update = () => {
-      raf = 0;
-      const r = root.getBoundingClientRect(), p = clamp((innerHeight * 0.94 - r.top) / (innerHeight * 0.66));
-      // it only ever comes out, line by line
-      shown = Math.max(shown, p >= 1 ? 1 : Math.floor(p * 26) / 26);
-      paper.style.transform = shown >= 1 ? '' : `translateY(${((shown - 1) * 100).toFixed(2)}%)`;
-    };
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) update(); }).observe(root);
-    addEventListener('scroll', () => { if (near && !raf) raf = requestAnimationFrame(update); }, { passive: true });
-    update();
-  }
+  const root = q<HTMLElement>('[data-printer]');
+  if (!root || reduced() || root.getBoundingClientRect().top < innerHeight * 0.8) return;
+  root.classList.add('is-waiting');
+  new IntersectionObserver(([e], self) => { if (e.isIntersecting) { self.disconnect(); root.classList.remove('is-waiting'); tick(10); } }, { rootMargin: '0px 0px -25% 0px' }).observe(root);
+}
+
+/** The estimate's stub: a tap books, and so does swiping it until it tears off. */
+export function stub(): void {
+  const stub = q<HTMLElement>('[data-stub]');
+  if (!stub) return;
   let x0: number | null = null, dx = 0, moved = false;
   stub.addEventListener('pointerdown', e => { if (e.button) return; x0 = e.clientX; dx = 0; moved = false; stub.classList.remove('is-loose'); });
   stub.addEventListener('pointermove', e => {

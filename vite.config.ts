@@ -28,12 +28,12 @@ function structured(html: string): string {
   const text = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
   const faq = [...html.matchAll(/<details[^>]*><summary>(?:<span>.*?<\/span>)?(.*?)<\/summary><p>(.*?)<\/p>/g)]
     .map(m => ({ '@type': 'Question', name: text(m[1]), acceptedAnswer: { '@type': 'Answer', text: text(m[2]) } }));
-  const site = 'https://carapace.4aru5h.in/';
+  const site = 'https://www.carapacesystems.com/';
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${site}#org`, name: 'Carapace', url: site, logo: `${site}icon-512.png`, email: 'audit@4aru5h.in', founder: { '@type': 'Person', name: 'Aarush Sharma', url: 'https://4aru5h.in' }, sameAs: ['https://github.com/4aru5h/caliper'] },
-      { '@type': 'ProfessionalService', '@id': `${site}#service`, name: 'Carapace', telephone: '+91-9942246362', url: site, image: `${site}og.png`, email: 'audit@4aru5h.in', parentOrganization: { '@id': `${site}#org` }, address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, areaServed: 'IN', description: 'Security checks and fixes for websites, email domains and office networks.' },
+      { '@type': 'Organization', '@id': `${site}#org`, name: 'Carapace', url: site, logo: `${site}icon-512.png`, email: 'audit@carapacesystems.com', founder: { '@type': 'Person', name: 'Aarush Sharma', url: 'https://4aru5h.in' }, sameAs: ['https://github.com/4aru5h/caliper'] },
+      { '@type': 'ProfessionalService', '@id': `${site}#service`, name: 'Carapace', telephone: '+91-9942246362', url: site, image: `${site}og.png`, email: 'audit@carapacesystems.com', parentOrganization: { '@id': `${site}#org` }, address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, areaServed: 'IN', description: 'Security checks and fixes for websites, email domains and office networks.' },
       { '@type': 'FAQPage', '@id': `${site}#faq`, mainEntity: faq },
     ],
   };

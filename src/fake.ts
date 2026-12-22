@@ -32,7 +32,7 @@ export function fake(): void {
     button.setAttribute('aria-pressed', String(on));
     button.textContent = on ? 'Turn it off again' : 'Turn protection on';
     policy.textContent = on ? 'reject' : 'none';
-    out.textContent = on ? 'Refused. Your domain now tells inboxes to reject fakes, and the big email providers listen.' : 'An example. What you type stays on this page.';
+    out.textContent = on ? 'Refused. Your email now tells inboxes to reject fakes, and the big providers such as Gmail follow it.' : 'This is only an example. What you type stays on this page.';
     if (on) tick(30);
   });
   if (!reduced()) new IntersectionObserver(([e]) => root.classList.toggle('is-live', e.isIntersecting)).observe(root);
