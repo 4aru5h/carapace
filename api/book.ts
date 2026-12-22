@@ -1,8 +1,8 @@
 /*
-  POST /api/book: sends an audit request to audit@4aru5h.in through Resend.
+  POST /api/book: sends an audit request to audit@4aru5h.in through Brevo.
 
-  Set RESEND_API_KEY in the Vercel project. BOOKING_FROM is optional and must be on a domain verified in
-  Resend. Without a key the answer is 503 and the form offers email instead, so no request is lost silently.
+  Set BREVO_API_KEY in the Vercel project. BOOKING_FROM is optional: a bare address on a domain authenticated in
+  Brevo. Without a key the answer is 503 and the form offers email instead, so no request is lost silently.
   Nothing a visitor writes is logged or stored here.
 */
 declare const process: { env: Record<string, string | undefined> };
@@ -32,23 +32,32 @@ export function parse(input: Record<string, unknown>): Booking | string {
   return { name, website: url.origin + (url.pathname === '/' ? '' : url.pathname), email, phone, manager: MANAGERS.includes(manager) ? manager : '', notes };
 }
 
+const escape = (s: string) => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
 async function send(b: Booking): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) { console.error('booking: RESEND_API_KEY is not set'); return false; }
+  const key = process.env.BREVO_API_KEY?.trim();
+  if (!key) { console.error('booking: BREVO_API_KEY is not set'); return false; }
+  const text = `Name: ${b.name}\nWebsite: ${b.website}\nEmail: ${b.email}\nPhone: ${b.phone || 'not given'}\nWebsite looked after by: ${b.manager || 'not given'}\n\nTime or notes:\n${b.notes || 'none'}\n\nNot an authorization to scan. Send the authorization page first.\n`;
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
-        from: process.env.BOOKING_FROM || 'Carapace website <website@4aru5h.in>',
-        to: [TO],
-        reply_to: b.email,
+        sender: { name: 'Carapace website', email: process.env.BOOKING_FROM?.trim() || 'website@4aru5h.in' },
+        to: [{ email: TO }],
+        replyTo: { email: b.email, name: b.name.slice(0, 70) },
         subject: `Check request: ${new URL(b.website).hostname}`,
-        text: `Name: ${b.name}\nWebsite: ${b.website}\nEmail: ${b.email}\nPhone: ${b.phone || 'not given'}\nWebsite looked after by: ${b.manager || 'not given'}\n\nTime or notes:\n${b.notes || 'none'}\n\nNot an authorization to scan. Send the authorization page first.\n`,
+        // Brevo asks for an HTML body; what a visitor typed goes into it escaped
+        htmlContent: `<html><body><pre style="font:16px/1.5 sans-serif;white-space:pre-wrap">${escape(text)}</pre></body></html>`,
+        textContent: text,
       }),
     });
-    if (!res.ok) console.error(`booking: Resend answered ${res.status}`);
+    if (!res.ok) {
+      // the short code only: Brevo's message can repeat what was typed
+      const code = await res.json().then((e: { code?: unknown }) => String(e?.code ?? '').slice(0, 40), () => '');
+      console.error(`booking: Brevo answered ${res.status} ${code}`);
+    }
     return res.ok;
   } catch (e) {
     console.error(`booking: ${e instanceof Error ? e.name : 'failed'}`);

@@ -33,13 +33,13 @@ a `CNAME` for `carapace` at `cname.vercel-dns.com`.
 
 ### Booking email
 
-`/api/book` sends each request to `audit@4aru5h.in` through [Resend](https://resend.com). Set these in the Vercel
+`/api/book` sends each request to `audit@4aru5h.in` through [Brevo](https://www.brevo.com). Set these in the Vercel
 project, under Environment Variables:
 
 | Variable | What |
 |---|---|
-| `RESEND_API_KEY` | Required. Without it the form says it couldn't send and offers email instead |
-| `BOOKING_FROM` | Optional. Defaults to `Carapace website <website@4aru5h.in>`; the domain must be verified in Resend |
+| `BREVO_API_KEY` | Required. Without it the form says it couldn't send and offers email instead |
+| `BOOKING_FROM` | Optional. A bare address, `website@4aru5h.in` by default; the domain must be authenticated in Brevo |
 
 The function checks the origin, caps the size and has a hidden field for bots. It has no rate limit of its own:
 add a Vercel firewall rule on `/api/book` if it gets abused.
