@@ -1,5 +1,5 @@
 /*
-  Booking. Every "Book a free audit" link goes to /book; with scripts on it opens the same form in a drawer.
+  Booking. Every "Book a free check" link goes to /book; with scripts on it opens the same form in a drawer.
   The form posts to /api/book. If that fails, what was typed stays put and goes into an email draft instead.
 */
 const TO = 'audit@4aru5h.in';
@@ -17,7 +17,7 @@ function toForm(site: string): boolean {
   if (!form || !field) return false;
   if (site) field.value = site;
   form.scrollIntoView({ block: 'center' });
-  (field.value ? form.querySelector<HTMLInputElement>('[name="email"]') : field)?.focus({ preventScroll: true });
+  form.querySelector<HTMLInputElement>('[name="name"]')?.focus({ preventScroll: true });
   return true;
 }
 
@@ -66,7 +66,7 @@ function quick(): void {
     site.value = typed;
     dialog.showModal();
     document.documentElement.classList.add('is-locked');
-    (site.value ? dialog.querySelector<HTMLInputElement>('[name="email"]') : site)?.focus();
+    dialog.querySelector<HTMLInputElement>('[name="name"]')?.focus();
   }));
 }
 
@@ -103,8 +103,8 @@ function form(el: HTMLFormElement): void {
       return;
     }
     if (problem !== 'down') { status.textContent = problem; return; }
-    const text = `Website: ${data.website}\nStack: ${data.stack || 'not sure'}\n\n${data.notes ?? ''}`;
-    const href = `mailto:${TO}?subject=${encodeURIComponent('Free security audit')}&body=${encodeURIComponent(text)}`;
+    const text = `Name: ${data.name}\nWebsite: ${data.website}\nPhone: ${data.phone || 'not given'}\nWebsite looked after by: ${data.manager || 'not given'}\n\n${data.notes ?? ''}`;
+    const href = `mailto:${TO}?subject=${encodeURIComponent('Free security check')}&body=${encodeURIComponent(text)}`;
     if (mail) mail.href = href;
     const link = document.createElement('a');
     link.href = href;

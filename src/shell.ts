@@ -36,6 +36,29 @@ const OTHERS: [number, string, boolean?][] = [
   [5.3, 'login names listed'], [5.4, 'no CSP'], [4.3, 'DMARC p=none'], [3.1, 'SPF ?all'], [3.1, 'nosniff'],
 ];
 
+/** The same findings in an owner's words, as the sample executive report puts them. */
+export const PLAIN: Record<string, string> = {
+  '/.env served as text': 'Passwords are public',
+  'wp-config.php.bak public': 'Database login is public',
+  'server login public': 'Server login is public',
+  'File Manager 6.8, KEV': 'Old plugin, known hole',
+  'TLS 1.0': 'Old encryption',
+  'cookie without SameSite': 'Loose cookie rule',
+  'HSTS': 'Secure link not enforced',
+  'login page cached': 'Login page left in browsers',
+  'framing': 'Fake pages can frame it',
+  'unused subdomain': 'Forgotten subdomain',
+  '/.git/config public': 'Source code is public',
+  'backup.sql public': 'Site backup is public',
+  'Duplicator 1.3.26, KEV': 'Another old plugin',
+  'login names listed': 'Login names are listed',
+  'no CSP': 'Any script can run',
+  'DMARC p=none': 'Fake email gets through',
+  'SPF ?all': 'Email senders not checked',
+  'nosniff': 'Files can be misread',
+  informational: 'Small note',
+};
+
 const VERT = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 p;
@@ -130,6 +153,53 @@ void main(){
   o = vec4(c, 1.);
 }`;
 
+/*
+  The bots: streaks that dive at the weak plates. While the shell is open they go in; once it is sealed they bounce.
+  Nothing is stored per streak: its number and the time give its place, so the whole swarm is one draw call.
+*/
+const SWARM = 460, AIMS = 18;
+const SWARM_VERT = `#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform vec3 uPose; uniform mat3 uRot; uniform vec3 uAim[${AIMS}];
+uniform float uTime, uSeal, uAmount, uBurst;
+out float vA; out float vX;
+float h(float n){ return fract(sin(n * 12.9898 + 4.1) * 43758.5453); }
+vec3 project(vec3 v){ v = uRot * v; float w = max(1. - v.z / ${DEPTH.toFixed(1)}, .2); return vec3(uPose.xy + vec2(v.x, -v.y) * uPose.z / w, w); }
+vec3 path(float id, vec3 goal, float t){
+  float a = h(id) * 6.28318, r = 2.3 + 1.6 * h(id + 31.);
+  vec3 from = vec3(cos(a) * r, sin(a) * r, mix(-.2, 1.9, h(id + 57.))), dir = normalize(goal - from);
+  vec3 side = normalize(cross(dir, vec3(0., 0., 1.)));
+  float u = min(t / .74, 1.), v = max(t - .74, 0.) / .26;
+  vec3 p = mix(from, goal, u * u * (1.5 - .5 * u)) + side * sin(u * 3.14159) * (h(id + 83.) - .5) * 1.7 + vec3(0., 0., sin(u * 3.14159) * .3);
+  vec3 n = normalize(goal * vec3(1., .7, 3.));
+  vec3 in_ = goal * (1. - v * .7), out_ = goal + reflect(dir, n) * v * 1.5;
+  p = v > 0. ? mix(in_, out_, step(.5, uSeal)) : p;
+  return p * (1. + uBurst * (.5 + h(id + 11.)));
+}
+void main(){
+  float id = float(gl_VertexID / 6); int c = gl_VertexID % 6;
+  float end = (c == 1 || c == 2 || c == 4) ? 1. : 0., side = (c == 2 || c == 4 || c == 5) ? 1. : -1.;
+  vec3 goal = uAim[int(mod(id, ${AIMS}.))] + (vec3(h(id + 5.), h(id + 7.), .5) - .5) * .1;
+  float t = fract(uTime * (.09 + .1 * h(id + 3.)) + h(id + 19.));
+  vec3 p1 = path(id, goal, t), p0 = path(id, goal, max(0., t - .03 - .035 * h(id + 23.)));
+  vec3 s1 = project(p1), s0 = project(p0), s = mix(s0, s1, end);
+  vec2 d = s1.xy - s0.xy; d = length(d) > .01 ? normalize(d) : vec2(1., 0.);
+  s.xy += vec2(-d.y, d.x) * side * (.8 + 1.5 * h(id + 41.)) / s.z * mix(.35, 1., end);
+  float z = -(uRot * mix(p0, p1, end)).z * .16;
+  gl_Position = id < uAmount * ${SWARM}. ? vec4((s.xy / uRes * 2. - 1.) * vec2(1., -1.) * s.z, z * s.z, s.z) : vec4(2., 2., 2., 1.);
+  vX = end; vA = smoothstep(0., .12, t) * (1. - smoothstep(.8, 1., t));
+}`;
+const SWARM_FRAG = `#version 300 es
+precision highp float;
+in float vA; in float vX;
+uniform vec2 uRes; uniform vec4 uLine; uniform vec4 uBg; uniform float uDpr;
+out vec4 o;
+void main(){
+  float y = uRes.y - gl_FragCoord.y / uDpr, bg = y < uLine.x ? uBg.x : uBg.y;
+  float a = vA * vX * vX;
+  o = vec4(mix(vec3(.5, .57, 1.), vec3(.1216, .2314, 1.), bg) * a, a);
+}`;
+
 /** A bevelled prism: position, normal, and how far out from the centre (0 to 1) for the outline. */
 function prism(corners: [number, number][]): Float32Array {
   const out: number[] = [];
@@ -216,6 +286,7 @@ export class ShellGL {
   private rot = new Float32Array(9);
   private prog: WebGLProgram;
   private linked = false;
+  private swarm: { prog: WebGLProgram; vao: WebGLVertexArrayObject; u: Record<string, WebGLUniformLocation | null>; ok: boolean };
   private parallel: { COMPLETION_STATUS_KHR: number } | null;
 
   static create(canvas: HTMLCanvasElement): ShellGL | null {
@@ -228,14 +299,18 @@ export class ShellGL {
     this.gl = gl;
     // the driver compiles on its own thread where it can; ready() asks without waiting
     this.parallel = gl.getExtension('KHR_parallel_shader_compile');
-    const prog = gl.createProgram();
-    this.prog = prog;
-    for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
-      const sh = gl.createShader(type);
-      if (!sh) throw new Error('no shader');
-      gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
-    }
-    gl.linkProgram(prog);
+    const program = (vert: string, frag: string) => {
+      const prog = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]] as const) {
+        const sh = gl.createShader(type);
+        if (!sh) throw new Error('no shader');
+        gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+      }
+      gl.linkProgram(prog);
+      return prog;
+    };
+    this.prog = program(VERT, FRAG);
+    this.swarm = { prog: program(SWARM_VERT, SWARM_FRAG), vao: gl.createVertexArray(), u: {}, ok: false };
     const hex = prism(Array.from({ length: 6 }, (_, k) => { const t = (Math.PI / 3) * k + Math.PI / 6; return [Math.cos(t), Math.sin(t)] as [number, number]; }));
     const slab = prism([[-0.9, -1], [0.9, -1], [1, 1], [-1, 1]]);
     const shell = build();
@@ -249,8 +324,17 @@ export class ShellGL {
   ready(): boolean {
     if (this.linked) return true;
     const { gl, prog } = this;
-    if (gl.isContextLost() || (this.parallel && !gl.getProgramParameter(prog, this.parallel.COMPLETION_STATUS_KHR))) return false;
+    if (gl.isContextLost() || (this.parallel && [prog, this.swarm.prog].some(p => !gl.getProgramParameter(p, this.parallel!.COMPLETION_STATUS_KHR)))) return false;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('Shell not drawn:', gl.getProgramInfoLog(prog)); return false; }
+    const { swarm } = this;
+    swarm.ok = !!gl.getProgramParameter(swarm.prog, gl.LINK_STATUS);
+    if (swarm.ok) {
+      gl.useProgram(swarm.prog);
+      for (const n of ['uRes', 'uPose', 'uRot', 'uTime', 'uSeal', 'uAmount', 'uBurst', 'uLine', 'uBg', 'uDpr']) swarm.u[n] = gl.getUniformLocation(swarm.prog, n);
+      // the worst findings draw the most bots
+      const weak = [...this.plates].sort((a, b) => b.score - a.score);
+      gl.uniform3fv(gl.getUniformLocation(swarm.prog, 'uAim'), new Float32Array(Array.from({ length: AIMS }, (_, i) => weak[i % 12]).flatMap(p => [p.x, p.y, p.z + 0.04])));
+    } else console.warn('Swarm not drawn:', gl.getProgramInfoLog(swarm.prog));
     gl.useProgram(prog);
     for (const n of ['uRes', 'uPose', 'uRot', 'uTime', 'uExplode', 'uSeal', 'uUnder', 'uWall', 'uIris', 'uTouch', 'uLine', 'uBg', 'uLight', 'uDpr', 'uGlow']) this.u[n] = gl.getUniformLocation(prog, n);
     this.linked = true;
@@ -306,8 +390,9 @@ export class ShellGL {
     return [x, y];
   }
 
-  draw(time: number, p: Pose, look: Look, touch: Touch, light: [number, number], iris: number | null): void {
-    const { gl, u } = this;
+  draw(time: number, p: Pose, look: Look, touch: Touch, light: [number, number], iris: number | null, bots = 0, burst = 0): void {
+    const { gl, u, swarm } = this;
+    gl.useProgram(this.prog);
     this.setPose(p);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(u.uRes, this.w, this.h);
@@ -332,5 +417,16 @@ export class ShellGL {
     };
     if (iris !== null) { pass('wall', 0); return; }
     pass('hexes', 0); pass('ring', 0); pass('hexes', 1); pass('ring', 1);
+    if (bots <= 0 || !swarm.ok) return;
+    const s = swarm.u;
+    gl.useProgram(swarm.prog);
+    gl.uniform2f(s.uRes, this.w, this.h); gl.uniform1f(s.uDpr, this.dpr);
+    gl.uniform3f(s.uPose, p.x, p.y, p.unit); gl.uniformMatrix3fv(s.uRot, false, this.rot);
+    gl.uniform1f(s.uTime, time); gl.uniform1f(s.uSeal, p.seal); gl.uniform1f(s.uAmount, bots); gl.uniform1f(s.uBurst, burst);
+    gl.uniform4f(s.uLine, look.line, 0, 0, 0); gl.uniform4f(s.uBg, look.bgAbove, look.bgBelow, 0, 0);
+    gl.bindVertexArray(swarm.vao);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES, 0, SWARM * 6);
+    gl.depthMask(true); gl.disable(gl.BLEND);
   }
 }

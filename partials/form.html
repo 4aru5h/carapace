@@ -1,38 +1,44 @@
 <form class="book" action="/api/book" method="post" data-booking>
   <p class="field">
+    <label for="{{id}}-name">Your name</label>
+    <input id="{{id}}-name" name="name" type="text" autocomplete="name" required maxlength="100">
+  </p>
+  <p class="field">
     <label for="{{id}}-site">Website address</label>
     <input id="{{id}}-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.in" required maxlength="200" pattern="\s*(https?:\/\/)?[^\s\/@]+\.[^\s\/@]{2,}(\/\S*)?\s*" title="A website address, such as yourcompany.in">
   </p>
   <p class="field">
-    <label for="{{id}}-email">Work email</label>
+    <label for="{{id}}-email">Email</label>
     <input id="{{id}}-email" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.in" required maxlength="200">
   </p>
   <p class="field">
-    <label for="{{id}}-stack">Stack or hosting <small>optional</small></label>
-    <select id="{{id}}-stack" name="stack">
+    <label for="{{id}}-phone">Phone or WhatsApp <small>optional</small></label>
+    <input id="{{id}}-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+  </p>
+  <p class="field">
+    <label for="{{id}}-manager">Who looks after your website? <small>optional</small></label>
+    <select id="{{id}}-manager" name="manager">
       <option value="">Choose one</option>
-      <option>Cloudflare</option>
-      <option>WordPress</option>
-      <option>AWS / Cloud</option>
-      <option>Vercel / Netlify</option>
-      <option>cPanel / Plesk</option>
-      <option>Custom / Not sure</option>
+      <option>I do</option>
+      <option>Someone on my team</option>
+      <option>An agency or freelancer</option>
+      <option>Not sure</option>
     </select>
   </p>
   <p class="field">
-    <label for="{{id}}-notes">Preferred time or notes <small>optional</small></label>
-    <textarea id="{{id}}-notes" name="notes" rows="3" maxlength="1500" placeholder="Weekdays after 4 pm IST"></textarea>
+    <label for="{{id}}-notes">Best time, or anything else <small>optional</small></label>
+    <textarea id="{{id}}-notes" name="notes" rows="2" maxlength="1500" placeholder="Weekdays after 4 pm"></textarea>
   </p>
   <p class="field field--trap" aria-hidden="true">
     <label for="{{id}}-fax">Leave this empty</label>
     <input id="{{id}}-fax" name="fax" type="text" tabindex="-1" autocomplete="off">
   </p>
-  <p class="book__note">We send a 1-page written authorization confirmation before a single scan request is sent.</p>
-  <button class="btn btn--ink" type="submit"><b data-submit-label>Request the free audit</b> <span aria-hidden="true">→</span></button>
+  <p class="book__note">I send a one-page permission form first. Nothing is checked until you sign it.</p>
+  <button class="btn btn--ink" type="submit"><b data-submit-label>Send my request</b> <span aria-hidden="true">→</span></button>
   <p class="book__status" role="status" data-status></p>
 </form>
 <div class="book__done" data-done tabindex="-1" hidden>
   <h3>Request received.</h3>
-  <p>We reply by email from <b>audit@4aru5h.in</b> with a time and the authorization page to sign. Nothing is scanned before you sign it.</p>
+  <p>I reply from <b>audit@4aru5h.in</b> with a time and the permission form. Nothing is checked before you sign it.</p>
 </div>
-<p class="book__mail">Prefer email? <a href="mailto:audit@4aru5h.in?subject=Free%20security%20audit" data-mailto>audit@4aru5h.in</a> <button class="copy" type="button" data-copy="audit@4aru5h.in">Copy email</button></p>
+<p class="book__mail">Rather talk? <a href="<!-- include wa-href -->">WhatsApp me</a> or email <a href="mailto:audit@4aru5h.in?subject=Free%20security%20check" data-mailto>audit@4aru5h.in</a> <button class="copy" type="button" data-copy="audit@4aru5h.in">Copy email</button></p>

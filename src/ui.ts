@@ -1,4 +1,5 @@
 import { clamp, reduced, tick } from './motion';
+import { setVoice } from './voice';
 
 const q = <T extends Element>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const all = <T extends Element>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -67,6 +68,7 @@ export function dock(): void {
     const target = a.pathname === location.pathname ? document.getElementById(a.hash.slice(1)) : null;
     if (!target) { location.href = a.href; return; }
     document.documentElement.classList.remove('is-locked');
+    if (a.dataset.dev !== undefined) setVoice('dev');
     scrollTo({ top: a.hash === '#top' ? 0 : target.getBoundingClientRect().top + scrollY, behavior: 'instant' });
     try { history.replaceState(null, '', a.hash); } catch { /* a framed page may not */ }
     target.tabIndex = -1; target.focus({ preventScroll: true }); target.style.outline = 'none';
@@ -113,36 +115,13 @@ export function caliper(): void {
   const update = () => {
     raf = 0;
     const y = innerHeight * 0.46 + 26, first = items[0].getBoundingClientRect(), last = items[items.length - 1].getBoundingClientRect();
+    if (!root.offsetHeight) return;
     read.textContent = (9.1 * clamp((y - first.top) / (last.bottom - first.top))).toFixed(1);
     items.forEach(li => { const r = li.getBoundingClientRect(); li.classList.toggle('is-on', r.top - 28 <= y && r.bottom + 28 > y); });
   };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }).observe(root);
   addEventListener('scroll', () => { if (near && !raf) raf = requestAnimationFrame(update); }, { passive: true });
   update();
-}
-
-/** Same input, same answer. The left column lands differently every run; the right one hashes the same. */
-export function versus(): void {
-  const root = q<HTMLElement>('[data-versus]'), bar = root && q<HTMLElement>('[data-rerun]', root), out = root && q('[data-run-out]', root);
-  if (!root || !bar || !out) return;
-  const left = all<HTMLElement>('tbody td:nth-child(2)', root), right = all<HTMLElement>('tbody td:nth-child(3)', root);
-  bar.hidden = false;
-  const words = left.flatMap(td => {
-    const spans = (td.textContent ?? '').split(' ').map(t => { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s; });
-    td.replaceChildren(...spans.flatMap((s, i) => (i ? [' ', s] : [s])));
-    return spans;
-  });
-  let runs = 0;
-  q('[data-run]', root)?.addEventListener('click', async () => {
-    runs += 1; tick(10);
-    if (!reduced()) words.forEach(w => { w.style.transform = `translate(${(Math.random() * 14 - 7).toFixed(1)}px,${(Math.random() * 12 - 6).toFixed(1)}px) rotate(${(Math.random() * 22 - 11).toFixed(1)}deg)`; });
-    let hash = '';
-    try {
-      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(right.map(t => t.textContent).join('\n')));
-      hash = [...new Uint8Array(b)].slice(0, 4).map(v => v.toString(16).padStart(2, '0')).join('');
-    } catch { /* no hashing on this connection */ }
-    out.textContent = `Run ${runs}. The left side moved again. The right side is unchanged${hash ? `, SHA-256 ${hash}…` : ''}. An illustration, computed in your browser.`;
-  });
 }
 
 /** The estimate comes out of the slot as you scroll. Swiping the stub tears it off and opens the booking. */

@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- include head title="Carapace · Security audits and fixes for businesses" description="Carapace measures what bots can reach on your website, email domain and office network, fixes it with a snapshot before every change, and rechecks until each fix is proven. The first audit is free." path="/" -->
+<!-- include head title="Carapace · Security checks and fixes for businesses" description="I find the gaps in your website and email that scammers look for, explain them in plain English, and fix them for one fixed price. The first check is free." path="/" -->
 </head>
 <body class="home">
 <!-- include header -->
 
 <!-- The world behind the page: two fields of colour split by the blue line, and the shell in front of them.
-     Headlines sit between the two, so the shell passes over them. All of it is decoration; the page reads without it. -->
+     Headlines sit between the two, so the shell passes over them. All of it is decoration; the page reads without it.
+
+     Two voices share the page. class="o" is written for an owner, class="d" for a developer; the switch in the hero
+     sweeps the blue line down and swaps them (src/voice.ts). Without scripts the owner's words show, then the
+     technical section in full. -->
 <div class="world" aria-hidden="true" data-world>
   <div class="tone" data-field="below"></div>
   <div class="tone" data-field="above"></div>
@@ -16,26 +20,57 @@
 <svg class="leads" aria-hidden="true" data-leads></svg>
 <div class="chips" aria-hidden="true" data-chips></div>
 <div class="scanline" aria-hidden="true" data-line></div>
+<div class="sweep" aria-hidden="true"></div>
 
 <main id="main">
 
-  <!-- The surface. Touch the shell and its plates lift -->
+  <!-- The surface. Touch the shell and its plates lift; tap it and it bursts -->
   <section class="hero" id="top" aria-labelledby="hero-h" data-chapter="0">
     <div class="hero__stage" data-touch>
       <h1 class="hero__h" id="hero-h"><span>Bots</span> <span>already</span> <span>audited</span> <em>you.</em></h1>
-      <p class="hero__eyebrow">Security audits &amp; fixes for businesses, Mumbai</p>
-      <p class="hero__hint" aria-hidden="true"><i></i><span>Touch the shell. Underneath is what bots see.</span></p>
+      <p class="hero__say">I find the gaps in your website and email that scammers look for, then fix them. <b>The first check is free.</b></p>
+      <div class="voice" role="group" aria-label="Who is reading" data-voice-switch hidden>
+        <button type="button" aria-pressed="true" data-voice-set="owner">Owner</button><button type="button" aria-pressed="false" data-voice-set="dev">Developer</button>
+      </div>
+      <p class="hero__hint" aria-hidden="true"><i></i><span>Tap the shell to see inside.</span></p>
     </div>
     <div class="hero__sheet solid">
       <div class="wrap">
-        <p class="hero__lead">You should see the report too. Carapace measures what bots can reach on your website, email domain and office network, fixes it with a snapshot before every change, and rechecks until each fix is proven.</p>
+        <p class="hero__lead">I'm Aarush. I check what scammers and bots can reach on your website, email and office network, explain it in plain English, and fix it for one fixed price.</p>
         <div class="hero__side">
           <div class="actions">
-            <a class="btn btn--ink" href="/book" data-book>Book a free audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn--line" href="/samples">See sample reports</a>
+            <a class="btn btn--ink" href="/book" data-book>Book a free check <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="<!-- include wa-href -->"><!-- include wa -->WhatsApp me</a>
           </div>
-          <p class="fine">Built for SaaS startups, D2C brands, WordPress and agency sites, clinics, and B2B teams that want risks closed, not another PDF.</p>
-          <p class="self"><a href="/self-check.json">Self-audit: Grade {{grade}} · {{exposed}} exposed · {{tls}} · {{csp}}</a></p>
+          <p class="fine">If you take orders, bookings or customer details online, this is for you.</p>
+          <p class="self"><a href="/self-check.json">I check my own site too: grade {{grade}}, {{score}} out of 100. Website only, {{checked}}.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The scam an owner knows. Type a name and it is on the invoice; turn protection on and the pile is refused -->
+  <section class="fake" id="fake" aria-labelledby="fake-h" data-fake data-chapter="0">
+    <div class="wrap fake__grid">
+      <div class="fake__copy">
+        <h2 id="fake-h">Your client gets this invoice. <em>You never sent it.</em></h2>
+        <p class="fake__lead">Scammers can put your company's name and address on an email. If your domain isn't set up to refuse fakes, yours can land in a client's inbox like any other.</p>
+        <div class="fake__try" data-fake-try hidden>
+          <label for="fake-name">Try it with your business name</label>
+          <input id="fake-name" type="text" maxlength="26" autocomplete="organization" spellcheck="false" placeholder="Sharma Traders" data-fake-name>
+          <button class="btn btn--paper" type="button" aria-pressed="false" data-fake-switch>Turn protection on</button>
+        </div>
+        <p class="fake__out" role="status" data-fake-out>An example. What you type stays on this page.</p>
+      </div>
+      <div class="fake__scene">
+        <div class="storm" aria-hidden="true" data-storm></div>
+        <div class="mail" data-mail>
+          <p class="mail__from"><b data-who>Your Business</b><span>accounts@<span data-dom>yourbusiness.in</span></span></p>
+          <p class="mail__subject">Our bank details have changed</p>
+          <p>Hello, please pay the pending invoice to our new account today.</p>
+          <p class="mail__sum"><span>Amount due</span><b>₹4,80,000</b></p>
+          <p class="mail__record d">_dmarc TXT "v=DMARC1; p=<b data-policy>none</b>"</p>
+          <p class="mail__stamp" aria-hidden="true">Refused</p>
         </div>
       </div>
     </div>
@@ -46,20 +81,20 @@
     <h2 class="sr" id="view-h">What bots see</h2>
     <div class="view__stage">
       <div class="wipe" data-wipe="below"><div class="wipe__in view__human wrap">
-        <p class="view__tag"><b>Human view</b><span>harborlane.example, a made-up shop</span></p>
+        <p class="view__tag"><b>What your customer sees</b><span>Harbor Lane, a made-up shop</span></p>
         <p class="view__shop">Harbor Lane</p>
         <p class="view__line">Fresh bread, baked every morning.</p>
         <p class="view__nav">Menu · Order online · My account</p>
       </div></div>
       <div class="wipe" data-wipe="above"><div class="wipe__in view__bot wrap">
-        <p class="view__tag"><b>Bot view</b><span>harborlane.example, a made-up shop</span></p>
+        <p class="view__tag"><b>What a bot sees</b><span>Harbor Lane, a made-up shop</span></p>
         <ol class="view__log">
-          <li><b>9.1</b><span>GET /.env</span><i>200</i></li>
-          <li><b>9.8</b><span>File Manager 6.8</span><i>KEV</i></li>
-          <li><b>7.5</b><span>GET /backup.sql</span><i>200</i></li>
-          <li><b>3.1</b><span>SPF</span><i>?all</i></li>
+          <li><b>9.8</b><span><span class="o">Old plugin with a known hole</span><span class="d">File Manager 6.8</span></span><i><span class="o">Open</span><span class="d">KEV</span></i></li>
+          <li><b>9.1</b><span><span class="o">A file full of passwords</span><span class="d">GET /.env</span></span><i><span class="o">Public</span><span class="d">200</span></i></li>
+          <li><b>7.5</b><span><span class="o">A copy of the whole site</span><span class="d">GET /backup.sql</span></span><i><span class="o">Public</span><span class="d">200</span></i></li>
+          <li><b>4.3</b><span><span class="o">Fake email in its name</span><span class="d">DMARC</span></span><i><span class="o">Allowed</span><span class="d">p=none</span></i></li>
         </ol>
-        <p class="view__unit">CVSS score, request, answer</p>
+        <p class="view__unit"><span class="o">Danger score out of 10</span><span class="d">CVSS 3.1 score, request, answer</span></p>
       </div></div>
     </div>
   </section>
@@ -68,41 +103,44 @@
   <section class="specimen" id="specimen" aria-labelledby="specimen-h" data-specimen data-chapter="1">
     <div class="stage" data-stage>
       <h2 class="stage__h" id="specimen-h">
-        <span class="wipe" data-wipe="below"><span class="wipe__in"><span class="word is-on" data-word="0">Measured.</span> <span class="word" data-word="1">Sealed.</span></span></span>
+        <span class="wipe" data-wipe="below"><span class="wipe__in"><span class="word is-on" data-word="0">Checked.</span> <span class="word" data-word="1">Fixed.</span></span></span>
         <span class="wipe" data-wipe="above"><span class="wipe__in"><span class="word is-on word--done">Proven.</span></span></span>
       </h2>
-      <div class="wipe" data-wipe="below" aria-hidden="true"><div class="wipe__in"><p class="stage__label">harborlane.example (made up)</p><p class="score"><b data-score>33</b><span data-score-note>F</span></p></div></div>
-      <div class="wipe wipe--done" data-wipe="above" aria-hidden="true"><div class="wipe__in"><p class="stage__label">harborlane.example (made up)</p><p class="score score--done"><b>98</b><span>A+</span></p></div></div>
+      <div class="wipe" data-wipe="below" aria-hidden="true"><div class="wipe__in"><p class="stage__label">Harbor Lane (made up)</p><p class="score"><b data-score>33</b><span data-score-note>F</span></p></div></div>
+      <div class="wipe wipe--done" data-wipe="above" aria-hidden="true"><div class="wipe__in"><p class="stage__label">Harbor Lane (made up)</p><p class="score score--done"><b>98</b><span>A+</span></p></div></div>
     </div>
     <ol class="acts">
       <li class="act" data-act="0"><div class="card">
-        <h3>Caliper measures</h3>
-        <p>Caliper sends the same ordinary, low-volume requests bots send. Every finding gets a CVSS 3.1 score and the proof behind it.</p>
-        <ol class="term" aria-label="Sample Caliper output">
+        <h3><span class="o">First I look</span><span class="d">Caliper measures</span></h3>
+        <p class="o">I look at what anyone on the internet can already see, without breaking in or changing a thing. You get a score, and proof of every problem.</p>
+        <p class="d">Caliper sends the same ordinary, low-volume requests bots send. Every finding gets a CVSS 3.1 score and the proof behind it.</p>
+        <ol class="term d" aria-label="Sample Caliper output">
           <li><b>$</b> caliper audit harborlane.example</li>
           <li class="bad">9.8 &nbsp;File Manager 6.8, exploited (CISA KEV)</li>
           <li class="bad">9.1 &nbsp;/.env served as text</li>
           <li class="dim">24 findings · 4 critical · 2 CISA KEV</li>
           <li class="bad">Posture score 33/100 (F)</li>
         </ol>
-        <dl class="tally"><div><dt>Score</dt><dd class="is-hot">33 F</dd></div><div><dt>Found</dt><dd>24</dd></div><div><dt>Critical</dt><dd>4</dd></div></dl>
+        <dl class="tally"><div><dt>Score</dt><dd class="is-hot">33 F</dd></div><div><dt>Problems</dt><dd>24</dd></div><div><dt>Critical</dt><dd>4</dd></div></dl>
       </div></li>
       <li class="act" data-act="1"><div class="card">
-        <h3>Crucible seals</h3>
-        <p>You approve one sealed plan. Crucible saves a snapshot, then makes only the changes the plan lists. What it can't reach arrives as written steps.</p>
-        <ol class="term" aria-label="Sample Crucible output">
+        <h3><span class="o">Then I fix</span><span class="d">Crucible seals</span></h3>
+        <p class="o">You see the exact list of changes and approve it. I save a copy of your settings first, then make those changes and nothing else. Anything that needs your hands comes as written steps.</p>
+        <p class="d">You approve one sealed plan. Crucible saves a snapshot, then makes only the changes the plan lists. What it can't reach arrives as written steps.</p>
+        <ol class="term d" aria-label="Sample Crucible output">
           <li><b>$</b> crucible apply plan.json --approved-by "Priya Nair"</li>
           <li class="ok">plan sealed, sha256 af1e83b2…</li>
           <li class="ok">snapshot saved before any change</li>
           <li class="ok">21 fixed · 3 hand-off</li>
           <li class="ok">ledger appended</li>
         </ol>
-        <dl class="tally"><div><dt>Fixed</dt><dd>21</dd></div><div><dt>Hand-off</dt><dd>3</dd></div><div><dt>Rollback</dt><dd>1 cmd</dd></div></dl>
+        <dl class="tally"><div><dt>Fixed</dt><dd>21</dd></div><div><dt>Left with steps</dt><dd>3</dd></div></dl>
       </div></li>
       <li class="act" data-act="2"><div class="card card--night">
-        <h3>The recheck proves</h3>
-        <p>Caliper visits every finding again. One counts as fixed only when the site's own answer proves it. Here, three low ones stay open and the report says so.</p>
-        <ol class="term" aria-label="Sample recheck output">
+        <h3><span class="o">Then I prove it</span><span class="d">The recheck proves</span></h3>
+        <p class="o">I check every problem again from the outside. It counts as fixed only when your own website shows it is. Here three small ones stay open, and the report says so.</p>
+        <p class="d">Caliper visits every finding again. One counts as fixed only when the site's own answer proves it. Here, three low ones stay open and the report says so.</p>
+        <ol class="term d" aria-label="Sample recheck output">
           <li><b>$</b> caliper recheck harborlane.caliper.json</li>
           <li class="ok">/.env &nbsp;403 · was 9.1</li>
           <li class="ok">21 of 24 proven fixed · 0 critical</li>
@@ -114,12 +152,105 @@
     </ol>
   </section>
 
-  <!-- The two engines: a caliper you slide with your thumb, then the melt -->
-  <section class="instruments" id="instruments" aria-labelledby="instruments-h" data-chapter="2">
+  <!-- What you are handed: four reports, one thumb. The two for owners come first -->
+  <section class="deliverables solid" id="deliverables" aria-labelledby="deliverables-h" data-chapter="2">
+    <header class="wrap head">
+      <h2 id="deliverables-h">Read the reports <em>before you book.</em></h2>
+      <p class="head__note">Sample data, real output</p>
+      <p class="head__lead">Harbor Lane is made up. The reports are the same ones you get.</p>
+    </header>
+    <!-- include proof -->
+  </section>
+
+  <!-- The rules. Each one shuts more of the shutter -->
+  <section class="terms" id="terms" aria-labelledby="terms-h" data-terms data-chapter="3">
+    <div class="terms__stage">
+      <p class="terms__label">My rules</p>
+      <h2 id="terms-h" class="terms__h">I never</h2>
+      <ol class="terms__list">
+        <li data-term>check anything without your written permission.</li>
+        <li data-term>attack your site or guess a password.</li>
+        <li data-term>run an automated fix without saving a way back.</li>
+        <li data-term>keep your access keys on disk.</li>
+      </ol>
+      <p class="terms__count" aria-hidden="true"><b data-term-n>1</b> of 4</p>
+    </div>
+  </section>
+
+  <!-- Who does the work -->
+  <section class="who solid" id="who" aria-labelledby="who-h" data-chapter="3">
+    <div class="wrap">
+      <p class="who__label">Who you'll talk to</p>
+      <h2 id="who-h" class="giant who__h"><span>Aarush</span> <span>Sharma</span></h2>
+      <div class="who__copy">
+        <div>
+          <p>I built Carapace, and I run every check myself. You talk to the person who reads your results and makes the changes. No call centre, no sales team.</p>
+          <p>Not sure if you need this? Send me your website on WhatsApp and ask.</p>
+        </div>
+        <ul class="reach">
+          <li><a href="<!-- include wa-href -->"><span>WhatsApp</span><b>+91 99422 46362</b></a></li>
+          <li><a href="tel:+919942246362"><span>Call</span><b>+91 99422 46362</b></a></li>
+          <li><a href="mailto:audit@4aru5h.in"><span>Email</span><b>audit@4aru5h.in</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing: the estimate prints as you scroll, and its stub tears off into a booking -->
+  <section class="estimate solid" id="estimate" aria-labelledby="estimate-h" data-chapter="4">
+    <div class="wrap estimate__grid">
+      <header class="head">
+        <h2 id="estimate-h">Free to find out. <em>Fixed price to fix.</em></h2>
+        <p class="head__lead">Every website is different, so I look first. You get the full check free, then one fixed quote before I touch anything. No hourly billing and no add-ons.</p>
+      </header>
+      <div class="printer" data-printer>
+        <div class="printer__slot" aria-hidden="true"></div>
+        <div class="printer__out"><div class="receipt" data-receipt>
+          <p class="receipt__top"><span>Carapace</span><span>Estimate</span></p>
+          <p class="receipt__for">For: your business</p>
+          <ol class="receipt__items">
+            <li><span>First check<small>With a 15-minute call</small></span><b>Free</b></li>
+            <li><span>Fixing what it finds<small>Quoted after the check</small></span><b>Fixed price</b></li>
+            <li><span>Second check and certificate<small>Proof of what was fixed</small></span><b>Included</b></li>
+            <li><span>Monthly check<small>Quoted if you want it</small></span><b>Optional</b></li>
+          </ol>
+          <p class="receipt__due"><span>Due today</span><b>₹0</b></p>
+          <a class="stub" href="/book" data-book data-stub draggable="false"><span>Book a free check <span aria-hidden="true">→</span></span><small aria-hidden="true">Swipe to tear it off</small></a>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions. The build copies these into the FAQ data for search engines -->
+  <section class="notes solid" id="notes" aria-labelledby="notes-h" data-chapter="5">
+    <header class="wrap head"><h2 id="notes-h">Before you <em>say yes.</em></h2></header>
+    <div class="notes__list">
+        <details name="faq" open><summary>Will the check slow down or break my website?</summary><p>No. It sends ordinary requests at a gentle pace. It doesn't attack anything, guess passwords or submit forms.</p></details>
+        <details name="faq"><summary>Do you need my passwords?</summary><p>Not for the free check. It looks only at what anyone on the internet can already see, once you give written permission. For fixes I ask for the smallest access that does the job, and you switch it off afterwards.</p></details>
+        <details name="faq"><summary>I already have a web developer. Can you work with them?</summary><p>Yes. The technical report is written for them, with the evidence for each problem. They can make the fixes, or I can, with your approval.</p></details>
+        <details name="faq"><summary>How much does fixing cost?</summary><p>I don't guess before I've looked. After the free check I walk you through what I found and send one fixed quote. Nothing starts until you approve both the changes and the price.</p></details>
+        <details name="faq"><summary>What if a fix breaks something?</summary><p>I save a copy of your current settings before any automated change, so it can be put back. Changes that can't be reversed, such as replacing a leaked key, I do with you, one step at a time.</p></details>
+        <details name="faq"><summary>Who sees my results?</summary><p>You do, and nobody else. I can sign an NDA before the check. I never publish a client's name or results without written permission.</p></details>
+        <details name="faq"><summary>Is this one time, or every month?</summary><p>One time by default: check, fix, second check, certificate. If you want to know when something changes, I can check again each month and send you one page on what is new, fixed and still open.</p></details>
+      </div>
+  </section>
+
+
+  <!-- The depth: hidden from owners until they ask, or their developer does -->
+  <div class="technical" id="technical" data-chapter="6">
+    <section class="flip solid o" aria-labelledby="flip-h">
+      <div class="wrap">
+        <h2 id="flip-h">Now hand this <em>to your developer.</em></h2>
+        <p class="head__lead">Everything above is the simple version. Switch, and this page shows the scores, commands, evidence and tools behind it.</p>
+        <button class="btn btn--ink" type="button" data-voice-set="dev" data-voice-to="technical">Switch to the developer view</button>
+      </div>
+    </section>
+  <section class="instruments tech" id="instruments" aria-labelledby="instruments-h">
     <div class="solid engine engine--caliper" data-caliper>
       <header class="wrap head">
         <h2 id="instruments-h">A caliper to measure. <em>A crucible to fix.</em></h2>
         <p class="head__note">Both built in safe Rust</p>
+        <button class="btn btn--line back" type="button" data-voice-set="owner" data-voice-to="top" hidden>Back to plain English</button>
       </header>
       <div class="beam">
         <div class="beam__rule" aria-hidden="true"><div class="jaw"><b data-reading>0.0</b></div></div>
@@ -138,7 +269,7 @@
             <div><dt>Gives you</dt><dd>Executive PDF, technical PDF, monthly owner page and verification certificate, plus SARIF.</dd></div>
             <div><dt>Mapped to</dt><dd>OWASP, India DPDP, CERT-In, PCI DSS and ISO 27001 readiness.</dd></div>
           </dl>
-          <p class="links-row"><a class="link" href="https://github.com/4aru5h/caliper">Read the source on GitHub <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/4aru5h/caliper/releases">Releases <span aria-hidden="true">↗</span></a></p>
+          <p class="links-row"><a class="link" href="https://github.com/4aru5h/caliper">Read the source on GitHub <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </div>
@@ -151,130 +282,20 @@
           <li><b>Sealed plan</b> hashed with SHA-256, so an edited plan is refused</li>
           <li><b>Snapshot first</b> written to disk before the first change</li>
           <li><b>Health-checked</b> can roll back by itself if the site stops answering</li>
-          <li><b>One command back</b> and it refuses if someone changed things since</li>
+          <li><b>One command back</b> for every change Crucible makes itself; it refuses if someone changed things since</li>
         </ol>
         <dl class="spec spec--tags">
-            <div><dt>Edge and DNS</dt><dd><span>Cloudflare</span><span>AWS CloudFront</span><span>AWS Route 53</span></dd></div>
-            <div><dt>Servers and CMS</dt><dd><span>WordPress over SSH</span><span>cPanel</span><span>Plesk</span><span>Apache &amp; LiteSpeed</span><span>Nginx</span><span>IIS</span><span>Caddy</span><span>Vercel</span><span>Netlify</span><span>Cloudflare Pages</span></dd></div>
-            <div><dt>Cloud</dt><dd><span>AWS S3</span><span>Google Cloud Storage</span><span>Azure Blob</span><span>Firebase</span></dd></div>
-            <div><dt>Key rotation</dt><dd><span>Stripe</span><span>Razorpay</span><span>AWS</span><span>Supabase</span></dd></div>
+            <div><dt>Run on a live account</dt><dd><span>Cloudflare: reading settings, minimum TLS version</span></dd></div>
+            <div><dt>Built, tested offline</dt><dd class="is-quiet"><span>Cloudflare rules and DNS</span><span>AWS CloudFront</span><span>AWS Route 53</span><span>AWS S3</span><span>Google Cloud Storage</span><span>Azure Blob</span><span>Firebase</span><span>WordPress over SSH</span><span>cPanel</span><span>Plesk</span><span>IIS</span><span>Caddy</span></dd></div>
+            <div><dt>Config files, for your deploy</dt><dd class="is-quiet"><span>Apache &amp; LiteSpeed</span><span>Nginx</span><span>Vercel</span><span>Netlify</span><span>Cloudflare Pages</span></dd></div>
+            <div><dt>Leaked keys</dt><dd class="is-text">You replace the key from a checklist, then Crucible checks that the old one is dead. Stripe, Razorpay, AWS and Supabase.</dd></div>
           </dl>
-        <p class="engine__note">Every run is written to a hash-linked ledger. Your access tokens are never written to disk.</p>
+        <p class="engine__note">If your platform is in the second group, I confirm it works on your setup before I quote. Every run is written to a hash-linked ledger. Your access tokens are never written to disk.</p>
       </div></div>
     </div>
   </section>
 
-  <!-- What you are handed: four reports, one thumb -->
-  <section class="deliverables solid" id="deliverables" aria-labelledby="deliverables-h" data-chapter="3">
-    <header class="wrap head">
-      <h2 id="deliverables-h">Read the reports <em>before you book.</em></h2>
-      <p class="head__note">Sample data, real output</p>
-      <p class="head__lead">Harbor Lane is made up. The scores, PDFs and hashes come from the engines you would be hiring.</p>
-    </header>
-    <!-- include proof -->
-  </section>
-
-  <!-- The difference, shown: run both, and only one side changes -->
-  <section class="versus solid" id="versus" aria-labelledby="versus-h" data-chapter="3" data-versus>
-    <div class="wrap">
-      <header class="head"><h2 id="versus-h">Same input, <em>same answer.</em></h2></header>
-      <div class="rerun" data-rerun hidden>
-        <button class="btn btn--ink" type="button" data-run>Run both again</button>
-        <p role="status" data-run-out>An illustration: only one side changes.</p>
-      </div>
-      <table class="matrix">
-        <caption class="sr">Typical AI and scanner wrappers compared with Carapace</caption>
-        <thead><tr><td></td><th scope="col">Typical AI and scanner wrappers</th><th scope="col">Carapace</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Engine</th><td>Language model loops and scripts, different each run</td><td>Deterministic safe Rust, no AI in the scan or the fix</td></tr>
-          <tr><th scope="row">Production safety</th><td>May fire active exploit payloads at live systems</td><td>Non-destructive audit, and a snapshot before every fix</td></tr>
-          <tr><th scope="row">False positives</th><td>Guesses that someone has to triage by hand</td><td>Each finding shows its HTTP, TLS or DNS evidence</td></tr>
-          <tr><th scope="row">After the report</th><td>A PDF and a backlog</td><td>Fixes, one-command rollback and a recheck</td></tr>
-          <tr><th scope="row">Audit trail</th><td>Logs that disappear with the session</td><td>Hash-linked ledger and a verification certificate</td></tr>
-          <tr><th scope="row">Compliance readiness</th><td>Generic US frameworks</td><td>OWASP, India DPDP, CERT-In, PCI DSS and ISO 27001</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- The rules. Each one shuts a ring of the shutter -->
-  <section class="terms" id="terms" aria-labelledby="terms-h" data-terms data-chapter="4">
-    <div class="terms__stage">
-      <p class="terms__label">Terms of engagement</p>
-      <h2 id="terms-h" class="terms__h">We never</h2>
-      <ol class="terms__list">
-        <li data-term>scan anything without written permission.</li>
-        <li data-term>send an exploit payload.</li>
-        <li data-term>guess a password, not even the defaults.</li>
-        <li data-term>change anything without a snapshot first.</li>
-        <li data-term>make a change one command can't undo.</li>
-        <li data-term>save your access tokens to disk.</li>
-      </ol>
-      <p class="terms__count" aria-hidden="true"><b data-term-n>1</b> of 6</p>
-    </div>
-  </section>
-
-  <!-- Pricing: the estimate prints as you scroll, and its stub tears off into a booking -->
-  <section class="estimate solid" id="estimate" aria-labelledby="estimate-h" data-chapter="5">
-    <div class="wrap estimate__grid">
-      <header class="head">
-        <h2 id="estimate-h">Free to find out. <em>Fixed price to fix.</em></h2>
-        <p class="head__lead">Every stack and finding count is different. You get the full audit free first, then one fixed quote before we touch anything. No hourly billing, no surprise add-ons.</p>
-      </header>
-      <div class="printer" data-printer>
-        <div class="printer__slot" aria-hidden="true"></div>
-        <div class="printer__out"><div class="receipt" data-receipt>
-          <p class="receipt__top"><span>Carapace</span><span>Estimate</span></p>
-          <p class="receipt__for">For: your business</p>
-          <ol class="receipt__items">
-            <li><span>Initial audit<small>15 minutes</small></span><b>Free</b></li>
-            <li><span>Remediation<small>Quoted after the audit</small></span><b>Fixed price</b></li>
-            <li><span>Recheck and proof certificate<small>Finding by finding</small></span><b>Included</b></li>
-            <li><span>Monthly recheck diff<small>Quoted if needed</small></span><b>Optional</b></li>
-          </ol>
-          <p class="receipt__due"><span>Due today</span><b>0.00</b></p>
-          <a class="stub" href="/book" data-book data-stub draggable="false"><span>Book a free audit <span aria-hidden="true">→</span></span><small aria-hidden="true">Swipe to tear it off</small></a>
-        </div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Questions. The build copies these into the FAQ data for search engines -->
-  <section class="notes solid" id="notes" aria-labelledby="notes-h" data-chapter="6">
-    <header class="wrap head"><h2 id="notes-h">Asked before <em>every first audit.</em></h2></header>
-    <div class="notes__list">
-        <details name="faq" open><summary><span>a.</span>Will the audit slow down or break our site?</summary><p>No. Caliper sends ordinary, low-volume requests: no attack payloads, no password guessing and no form submissions.</p></details>
-        <details name="faq"><summary><span>b.</span>Does the free audit need our passwords?</summary><p>No. It checks only what anyone on the internet can already see, once you give written permission.</p></details>
-        <details name="faq"><summary><span>c.</span>How is remediation priced?</summary><p>We don't guess before seeing your stack. The initial audit is free. After walking you through every finding, we send one fixed quote based on what actually needs fixing. Nothing starts until you approve both the plan and the price.</p></details>
-        <details name="faq"><summary><span>d.</span>What access does Crucible need?</summary><p>The narrowest that works, such as a Cloudflare token for one zone or one config file. Tokens are never saved to disk.</p></details>
-        <details name="faq"><summary><span>e.</span>What if a fix breaks something?</summary><p>Crucible saves a snapshot before any change, and one command restores it. Nothing changes that your approved plan does not list.</p></details>
-        <details name="faq"><summary><span>f.</span>How do you handle confidentiality and NDAs?</summary><p>Your findings go to you and nobody else. An NDA is available before the audit if you want one. We don't publish client names or results.</p></details>
-        <details name="faq"><summary><span>g.</span>Is this a one-time fix or ongoing protection?</summary><p>One-time by default: audit, fixes, recheck, certificate. If you want to know when something changes, we can run a monthly recheck and send a one-page report of what is new, fixed and still open. It is optional and quoted separately.</p></details>
-        <details name="faq"><summary><span>h.</span>Why is Caliper public on GitHub?</summary><p>So you can read every check before it runs against your business. It is source-available under PolyForm Noncommercial 1.0.0.</p></details>
-      </div>
-  </section>
-
-  <!-- Who does the work -->
-  <section class="who solid" id="who" aria-labelledby="who-h" data-chapter="6">
-    <div class="wrap">
-      <p class="who__label">Who runs your audit</p>
-      <h2 id="who-h" class="giant who__h"><span>Aarush</span> <span>Sharma</span></h2>
-      <div class="who__copy">
-        <div>
-          <p>I wrote Caliper and Crucible, and I run every audit myself. You talk to the person reading your findings and making the changes.</p>
-          <p>I'm based in Mumbai. You don't have to take my word for the engine: Caliper's Rust source is on GitHub.</p>
-        </div>
-        <div>
-          <dl class="spec">
-            <div><dt>Before any scan</dt><dd>Written authorization, always</dd></div>
-            <div><dt>Confidentiality</dt><dd>NDA available</dd></div>
-            <div><dt>Direct line</dt><dd><a href="mailto:audit@4aru5h.in">audit@4aru5h.in</a></dd></div>
-          </dl>
-          <p class="links-row"><a class="link" href="https://github.com/4aru5h/caliper">Caliper on GitHub <span aria-hidden="true">↗</span></a><a class="link" href="https://4aru5h.in">4aru5h.in <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <!-- include footer -->

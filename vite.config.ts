@@ -33,7 +33,7 @@ function structured(html: string): string {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${site}#org`, name: 'Carapace', url: site, logo: `${site}icon-512.png`, email: 'audit@4aru5h.in', founder: { '@type': 'Person', name: 'Aarush Sharma', url: 'https://4aru5h.in' }, sameAs: ['https://github.com/4aru5h/caliper'] },
-      { '@type': 'ProfessionalService', '@id': `${site}#service`, name: 'Carapace', url: site, image: `${site}og.png`, email: 'audit@4aru5h.in', parentOrganization: { '@id': `${site}#org` }, address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, areaServed: 'IN', description: 'Security audits and fixes for websites, email domains and office networks.' },
+      { '@type': 'ProfessionalService', '@id': `${site}#service`, name: 'Carapace', telephone: '+91-9942246362', url: site, image: `${site}og.png`, email: 'audit@4aru5h.in', parentOrganization: { '@id': `${site}#org` }, address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, areaServed: 'IN', description: 'Security checks and fixes for websites, email domains and office networks.' },
       { '@type': 'FAQPage', '@id': `${site}#faq`, mainEntity: faq },
     ],
   };
@@ -48,7 +48,7 @@ function pages(): Plugin {
       handler(html, ctx) {
         // the hero quotes the last Caliper run on this site, so the two can't disagree
         const self = JSON.parse(read('public/self-check.json'));
-        const out = include(html, { grade: self.posture.grade, exposed: String(self.exposed_files.found), tls: self.tls.replace('TLSv', 'TLS '), csp: self.csp });
+        const out = include(html, { grade: self.posture.grade, score: String(self.posture.score), checked: new Date(self.scanned_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }), exposed: String(self.exposed_files.found), tls: self.tls.replace('TLSv', 'TLS '), csp: self.csp });
         return ctx.path === '/index.html' ? structured(out) : out;
       },
     },

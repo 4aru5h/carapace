@@ -1,11 +1,11 @@
 <div class="proof" data-proof>
   <nav class="deck__index" aria-label="Sample deliverables" data-deck-index hidden>
-    <button type="button" aria-current="true">Executive</button><button type="button">Technical</button><button type="button">Ledger</button><button type="button">Certificate</button>
+    <button type="button" aria-current="true">Executive</button><button type="button">Certificate</button><button type="button">Technical</button><button type="button">Ledger</button>
   </nav>
 
   <div class="deck" tabindex="0" role="group" aria-label="Four sample reports, scroll sideways" data-deck>
   <section class="slide" id="proof-executive" aria-labelledby="slide-executive" data-slide>
-    <h3 id="slide-executive">Executive report</h3>
+    <h3 id="slide-executive">The report for you</h3>
     <div class="paper">
       <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
       <div class="grade"><b>F</b><p><strong>33</strong>/100<small>Two holes attackers already use, and three public files with passwords</small></p></div>
@@ -29,8 +29,23 @@
     </div>
   </section>
 
+  <section class="slide" id="proof-certificate" aria-labelledby="slide-certificate" data-slide>
+    <h3 id="slide-certificate">Your certificate</h3>
+    <div class="paper">
+      <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
+      <div class="ba"><div class="grade"><b>F</b><p><strong>33</strong>/100<small>Before</small></p></div><span aria-hidden="true">→</span><div class="grade grade--ok"><b>A+</b><p><strong>98</strong>/100<small>After the recheck</small></p></div></div>
+      <dl class="tally"><div><dt>Verified fixed</dt><dd>21</dd></div><div><dt>Still open, all low</dt><dd>3</dd></div><div><dt>Critical left</dt><dd>0</dd></div></dl>
+      <p class="digest"><small>proof_digest, SHA-256</small>19ed498ddbfc242dde4a6eaff73c687ef5ada7bde66afc9641b7ddeec40615cb</p>
+    </div>
+    <div class="slide__copy">
+      <p>Issued after the recheck. It lists each finding a later scan no longer found, with dates, and names what is still open.</p>
+      <p>The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
+      <a class="link" href="/samples/carapace-sample-certificate.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <section class="slide" id="proof-technical" aria-labelledby="slide-technical" data-slide>
-    <h3 id="slide-technical">Technical report</h3>
+    <h3 id="slide-technical">The report for your developer</h3>
     <div class="paper">
       <p class="paper__top"><span>F-01</span><span>Critical, exploited in the wild</span></p>
       <p class="paper__h">File Manager 6.8 has known vulnerabilities <b>9.8</b></p>
@@ -54,7 +69,7 @@
   </section>
 
   <section class="slide" id="proof-ledger" aria-labelledby="slide-ledger" data-slide>
-    <h3 id="slide-ledger">Crucible diff and ledger</h3>
+    <h3 id="slide-ledger">The record of every change</h3>
     <div class="paper">
       <p class="paper__top"><span>Plan af1e83b2ed1a8a67</span><span>19 edge changes, 4 shown</span></p>
       <div class="diff" role="group" aria-label="Part of the approved plan">
@@ -75,21 +90,6 @@
       <div class="actions"><button class="btn btn--ink" type="button" data-verify>Verify the chain</button><button class="btn btn--line" type="button" data-tamper>Edit one entry, then verify</button></div>
       <p class="verify" role="status" data-verify-out></p>
       <a class="link" href="/samples/carapace-sample-ledger.json" download>Download ledger JSON <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section class="slide" id="proof-certificate" aria-labelledby="slide-certificate" data-slide>
-    <h3 id="slide-certificate">Verification certificate</h3>
-    <div class="paper">
-      <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
-      <div class="ba"><div class="grade"><b>F</b><p><strong>33</strong>/100<small>Before</small></p></div><span aria-hidden="true">→</span><div class="grade grade--ok"><b>A+</b><p><strong>98</strong>/100<small>After the recheck</small></p></div></div>
-      <dl class="tally"><div><dt>Verified fixed</dt><dd>21</dd></div><div><dt>Still open, all low</dt><dd>3</dd></div><div><dt>Critical left</dt><dd>0</dd></div></dl>
-      <p class="digest"><small>proof_digest, SHA-256</small>19ed498ddbfc242dde4a6eaff73c687ef5ada7bde66afc9641b7ddeec40615cb</p>
-    </div>
-    <div class="slide__copy">
-      <p>Issued after the recheck. It lists each finding a later scan no longer found, with dates, and names what is still open.</p>
-      <p>The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
-      <a class="link" href="/samples/carapace-sample-certificate.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   </div>

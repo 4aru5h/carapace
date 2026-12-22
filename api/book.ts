@@ -8,24 +8,28 @@
 declare const process: { env: Record<string, string | undefined> };
 
 const TO = 'audit@4aru5h.in';
-const STACKS = ['Cloudflare', 'WordPress', 'AWS / Cloud', 'Vercel / Netlify', 'cPanel / Plesk', 'Custom / Not sure'];
+const MANAGERS = ['I do', 'Someone on my team', 'An agency or freelancer', 'Not sure'];
 const MAX_BYTES = 10_000;
 
-interface Booking { website: string; email: string; stack: string; notes: string }
+interface Booking { name: string; website: string; email: string; phone: string; manager: string; notes: string }
 
 /** One line of text: no control characters, so nothing can break out of a mail header. */
 const line = (v: unknown, max: number) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim().slice(0, max);
 
 export function parse(input: Record<string, unknown>): Booking | string {
+  const name = line(input.name, 100);
+  if (!name) return 'Enter your name.';
   const typed = line(input.website, 200);
   let url: URL;
   try { url = new URL(/^https?:\/\//i.test(typed) ? typed : `https://${typed}`); } catch { return 'Enter a website address, such as yourcompany.in.'; }
   if (!/^[^\s.]+(\.[^\s.]+)+$/.test(url.hostname) || url.username) return 'Enter a website address, such as yourcompany.in.';
   const email = line(input.email, 200);
-  if (!/^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/.test(email)) return 'Enter an email address we can reply to.';
-  const stack = line(input.stack, 40);
+  if (!/^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/.test(email)) return 'Enter an email address I can reply to.';
+  const phone = line(input.phone, 30);
+  if (phone && !/^[+\d][\d\s().-]{6,}$/.test(phone)) return 'Check the phone number, or leave it empty.';
+  const manager = line(input.manager, 40);
   const notes = (typeof input.notes === 'string' ? input.notes : '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 1500);
-  return { website: url.origin + (url.pathname === '/' ? '' : url.pathname), email, stack: STACKS.includes(stack) ? stack : '', notes };
+  return { name, website: url.origin + (url.pathname === '/' ? '' : url.pathname), email, phone, manager: MANAGERS.includes(manager) ? manager : '', notes };
 }
 
 async function send(b: Booking): Promise<boolean> {
@@ -40,8 +44,8 @@ async function send(b: Booking): Promise<boolean> {
         from: process.env.BOOKING_FROM || 'Carapace website <website@4aru5h.in>',
         to: [TO],
         reply_to: b.email,
-        subject: `Audit request: ${new URL(b.website).hostname}`,
-        text: `Website: ${b.website}\nEmail: ${b.email}\nStack: ${b.stack || 'not given'}\n\nTime or notes:\n${b.notes || 'none'}\n\nNot an authorization to scan. Send the authorization page first.\n`,
+        subject: `Check request: ${new URL(b.website).hostname}`,
+        text: `Name: ${b.name}\nWebsite: ${b.website}\nEmail: ${b.email}\nPhone: ${b.phone || 'not given'}\nWebsite looked after by: ${b.manager || 'not given'}\n\nTime or notes:\n${b.notes || 'none'}\n\nNot an authorization to scan. Send the authorization page first.\n`,
       }),
     });
     if (!res.ok) console.error(`booking: Resend answered ${res.status}`);

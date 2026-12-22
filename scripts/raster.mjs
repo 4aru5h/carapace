@@ -41,13 +41,13 @@ shoot('og.png', 1200, 630, `
 <div style="position:absolute;inset:48px 64px 40px;display:flex;flex-direction:column;justify-content:space-between">
   <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:3px solid #0a0a0a;font-size:22px;font-weight:500">
     <span style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:650;letter-spacing:-0.045em"><span style="width:34px;height:34px;display:block">${mark.replace('<svg ', '<svg width="100%" height="100%" ')}</span>Carapace</span>
-    <span>Security audits and fixes for businesses</span>
+    <span>Security checks and fixes for businesses</span>
   </div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
     <p style="font-size:132px;line-height:0.86;font-weight:650;letter-spacing:-0.06em">Bots already<br>audited <span style="color:${blue}">you.</span></p>
     <div style="width:230px;height:230px;flex:none;margin-bottom:6px">${mark.replace('<svg ', '<svg width="100%" height="100%" ')}</div>
   </div>
-  <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:500"><span>Measure · Fix · Prove</span><span>carapace.4aru5h.in</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:26px;font-weight:600;letter-spacing:-0.02em"><span>I find the gaps scammers look for, then fix them. First check free.</span><span>carapace.4aru5h.in</span></div>
 </div>`);
 
 const doc = join(dir, 'authorization.html');

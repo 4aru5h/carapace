@@ -1,5 +1,6 @@
 import { clamp, lerp, reduced, smooth, tick } from './motion';
-import { ShellGL, shutterUnit, type Look, type Pose, type Touch } from './shell';
+import { PLAIN, ShellGL, shutterUnit, type Look, type Pose, type Touch } from './shell';
+import { isDev, onVoice } from './voice';
 
 /*
   Scroll drives everything here. One loop reads the scroll position once, works out where the blue line is and how
@@ -21,6 +22,10 @@ const FIXES: Record<string, [string, string]> = {
   'server login public': ['blocked at the edge', '403 · was 9.1'],
   'File Manager 6.8, KEV': ['updated to 6.9', '6.9 · was 9.8'],
 };
+const FIXES_PLAIN: Record<string, [string, string]> = Object.fromEntries(Object.entries(FIXES).map(([k, [a, b]]) => [k, [a.startsWith('updated') ? 'Now updated' : 'Now blocked', `${a.startsWith('updated') ? 'Updated' : 'Blocked'} · ${b.split(' · ')[1]}`]]));
+/** A finding in the words of whoever is reading. */
+const label = (text: string) => (isDev() ? text : PLAIN[text] ?? text);
+const fixed = (text: string) => (isDev() ? FIXES : FIXES_PLAIN)[text];
 type Box = { top: number; bottom: number };
 type Key = [at: number, pose: Pose];
 
@@ -61,7 +66,7 @@ export function startWorld(): void {
     return { p, c: chip(), l };
   });
 
-  let W = 0, H = 0, S = 0, wide = false, clearY = 0;
+  let W = 0, H = 0, S = 0, wide = false, clearY = 0, wordsEnd = 0;
   let box: Record<'hero' | 'view' | 'spec' | 'terms' | 'close', Box>;
   let actTop: number[] = [], keys: Key[] = [], closePose: Pose;
   const rect = (el: Element): Box => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY }; };
@@ -69,12 +74,14 @@ export function startWorld(): void {
   const pose = (x: number, y: number, unit: number, rx: number, ry: number, rz: number, explode = 0, seal = 0, glow = 1): Pose => ({ x, y, unit, rx, ry, rz, explode, seal, glow });
   const measure = () => {
     W = root.clientWidth; H = canvas.clientHeight || innerHeight; S = stage.clientHeight; wide = W >= 960 || (S <= 520 && W > S * 1.4);
-    const head = 68 + 3.16 * Math.min(W * 0.282, S * 0.142); // where the phone headline ends
-    clearY = wide ? S * 0.16 : head + 122;
+    const lead = q<HTMLElement>('.hero__say', hero);
+    const head = lead ? lead.offsetTop + lead.offsetHeight : S * 0.6; // where the phone's words end
+    wordsEnd = wide ? 0 : head + 10;
+    clearY = wide ? S * 0.16 : head + 66;
     box = { hero: rect(hero), view: rect(view), spec: rect(spec), terms: rect(terms), close: rect(close) };
     actTop = acts.map(a => rect(a).top);
     const m = Math.min(W, S * 0.62);
-    const heroPose = wide ? pose(W * 0.745, S * 0.5, Math.min(W * 0.235, S * 0.41), -0.72, 0.1, 0.5) : pose(W * 0.63, head + m * 0.52, m * 0.6, -0.86, 0.12, 0.5);
+    const heroPose = wide ? pose(W * 0.745, S * 0.5, Math.min(W * 0.235, S * 0.41), -0.72, 0.1, 0.5) : pose(W * 0.56, head + m * 0.5, m * 0.62, -0.9, 0.12, 0.5);
     const viewPose = wide ? pose(W * 0.73, S * 0.5, Math.min(W * 0.19, S * 0.34), -0.35, -0.3, 0.12) : pose(W * 0.5, S * 0.665, Math.min(W * 0.39, S * 0.2), -0.4, 0, 0.1);
     const cx = wide ? W * 0.67 : W * 0.5, cy = wide ? S * 0.5 : S * 0.44, u = wide ? Math.min(W * 0.17, S * 0.31) : Math.min(W * 0.36, S * 0.2);
     const [a0, a1, a2] = actTop;
@@ -94,8 +101,8 @@ export function startWorld(): void {
     shell?.resize(W, H, dpr);
     leads.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // every label's width up front, so nothing is measured while scrolling
-    if (!widths.size) for (const p of plates) if (p.score) say(finger, p.score.toFixed(1), p.label);
-    if (widths.size < 40) critical.forEach(({ p, c }) => { const f = FIXES[p.label]; say(c, '✓', f[1]); say(c, p.score.toFixed(1), f[0]); say(c, p.score.toFixed(1), p.label); });
+    for (const p of plates) if (p.score) say(finger, p.score.toFixed(1), label(p.label));
+    critical.forEach(({ p, c }) => { const f = fixed(p.label); say(c, '✓', f[1]); say(c, p.score.toFixed(1), f[0]); say(c, p.score.toFixed(1), label(p.label)); });
     wake();
   };
 
@@ -112,6 +119,10 @@ export function startWorld(): void {
     held = p; heldUntil = e.pointerType === 'mouse' && !e.buttons ? performance.now() + 2500 : Infinity;
     wake();
   });
+  // a tap bursts the shell open; it pulls itself together again
+  let burstAt = -1e9, down = { x: 0, y: 0 };
+  hero.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  hero.addEventListener('pointerup', e => { if (!reduced() && !(e.target as Element).closest('button, a') && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 9) { burstAt = performance.now(); tick(22); } });
   const release = () => { heldUntil = performance.now() + 900; };
   for (const t of ['pointerup', 'pointercancel', 'pointerleave'] as const) hero.addEventListener(t, release);
   const light: [number, number] = [-0.5, 0.6], aim: [number, number] = [-0.5, 0.6];
@@ -143,6 +154,8 @@ export function startWorld(): void {
     // the canvas stays put when a solid section covers it: hiding it would make the phone set it up again
     show(chipsBox, on && !!gl); show(leads, on && !!gl);
     if (!on || document.hidden) { line.style.visibility = 'hidden'; return; }
+    const dev = isDev();
+    const boom = clamp((now - burstAt) / 1700), burst = still ? 0 : (1 - Math.exp(-boom * 26)) * Math.pow(1 - boom, 2.4);
     const scene = y > box.terms.bottom ? 'close' : y >= box.spec.bottom ? 'terms' : 'main';
 
     // the blue line, twice: down through the shop's page, and down again for the recheck
@@ -155,7 +168,7 @@ export function startWorld(): void {
     line.style.visibility = live ? 'visible' : 'hidden';
     if (live) line.style.transform = `translateY(${ly.toFixed(1)}px)`;
     if (scene === 'main') { wipe(viewWipes, vp); wipe(specWipes, pp); }
-    const ends = scene === 'terms' ? ['blue', 'blue'] : scene === 'close' ? ['night', 'night'] : proving ? ['paper', 'night'] : ['night', 'paper'];
+    const ends = scene === 'terms' ? ['blue', 'blue'] : scene === 'close' ? ['night', 'night'] : proving ? ['paper', 'night'] : ['night', dev ? 'night' : 'paper'];
     tone(fields.above!, ends[0]); tone(fields.below!, ends[1]);
     fields.above!.style.transform = `translateY(${(ly >= S + 9 ? 0 : ly - H).toFixed(1)}px)`;
 
@@ -171,10 +184,10 @@ export function startWorld(): void {
     // the rules
     let iris: number | null = null;
     if (scene === 'terms') {
-      const p = clamp((y - box.terms.top) / (box.terms.bottom - box.terms.top - S)), n = Math.min(5, Math.floor(p * 6));
+      const p = clamp((y - box.terms.top) / (box.terms.bottom - box.terms.top - S)), n = Math.min(rules.length - 1, Math.floor(p * rules.length));
       rules.forEach((el, i) => { el.classList.toggle('is-on', i === n); el.classList.toggle('is-past', i < n); });
       if (ruleN && ruleN.textContent !== String(n + 1)) { ruleN.textContent = String(n + 1); tick(10); }
-      iris = still ? 0.3 + n * 0.14 : clamp(p * 0.78 + 0.29);
+      iris = still ? 0.3 + n * 0.22 : clamp(p * 0.78 + 0.29);
       current = pose(W / 2, S / 2, shutterUnit(W, H), 0, 0, still ? 0.3 : 0.15 + p * 0.5);
     } else if (scene === 'close') {
       current = { ...closePose, y: closePose.y - Math.max(0, y - box.close.top) * 0.95, rz: closePose.rz + (still ? 0 : now / 9000), ry: Math.sin(now / 4000) * (still ? 0 : 0.18) };
@@ -189,7 +202,7 @@ export function startWorld(): void {
         // plates fly in once, on load
         if (!born && gl?.ready()) born = now;
         const intro = 1 - smooth(0, 1100, born ? now - born : 0);
-        current.explode += intro * 0.95; current.rz += intro * 0.7;
+        current.explode += intro * 0.95 + burst * 1.25; current.rz += intro * 0.7;
         spin *= 0.94; if (!Number.isFinite(heldUntil)) spin *= 0.6; else yaw += spin;
         yaw *= y > S ? 0.94 : 0.995;
         current.rz += yaw + Math.sin(now / 5200) * 0.07; current.ry += Math.sin(now / 3700) * 0.06;
@@ -219,9 +232,9 @@ export function startWorld(): void {
       let near = null, d = 0.24;
       for (const p of inHero.plates) { const e = Math.hypot(p.x - touch.x, p.y - touch.y); if (p.score && e < d) { d = e; near = p; } }
       if (near) {
-        say(finger, near.score.toFixed(1), near.label);
+        say(finger, near.score.toFixed(1), label(near.label));
         const [px, py] = inHero.project(current, near.x, near.y, near.z + 0.3);
-        finger.el.style.transform = `translate(${clamp(px - finger.w / 2, 12, W - finger.w - 12).toFixed(1)}px,${(py - 62).toFixed(1)}px)`;
+        finger.el.style.transform = `translate(${clamp(px - finger.w / 2, 12, W - finger.w - 12).toFixed(1)}px,${Math.max(wordsEnd - y, py - 62).toFixed(1)}px)`;
       }
       finger.el.classList.toggle('is-on', !!near && touch.on > 0.5);
     } else { touch.on *= 0.85; finger.el.classList.remove('is-on'); }
@@ -237,7 +250,7 @@ export function startWorld(): void {
         const open = current.explode * (1 - clamp(seal * 1.4)), lift = 0.05 + open * 0.55;
         const [px, py] = gl.project(current, p.x * (1 + open * 0.42), p.y * (1 + open * 0.42), p.z + lift);
         const sealed = seal > 0.45, done = sealed && py < pp;
-        say(c, done ? '✓' : p.score.toFixed(1), done ? FIXES[p.label][1] : sealed ? FIXES[p.label][0] : p.label);
+        say(c, done ? '✓' : p.score.toFixed(1), done ? fixed(p.label)[1] : sealed ? fixed(p.label)[0] : label(p.label));
         c.el.classList.toggle('is-sealed', sealed && !done); c.el.classList.toggle('is-done', done);
         const left = p.x < 0, cxp = wide ? (left ? current.x - current.unit * 1.75 - c.w : Math.min(W - c.w - 24, current.x + current.unit * 1.75)) : (left ? 12 : W - c.w - 12);
         const cyp = py + (p.y > 0 ? -34 : 34) * (wide ? 0.4 : 1);
@@ -253,11 +266,11 @@ export function startWorld(): void {
 
       if (scene === 'main') {
         look.line = ly; look.lineOn = live ? 1 : 0; look.tick = proving ? 1 : 0;
-        look.xAbove = 1; look.xBelow = proving ? 1 : 0; look.bgAbove = proving ? 1 : 0; look.bgBelow = proving ? 0 : 1;
+        look.xAbove = 1; look.xBelow = proving || dev ? 1 : 0; look.bgAbove = proving ? 1 : 0; look.bgBelow = proving || dev ? 0 : 1;
       } else Object.assign(look, { line: -99, lineOn: 0, tick: 0, xAbove: 0, xBelow: 0, bgAbove: 0, bgBelow: 0 });
       light[0] = lerp(light[0], aim[0], 0.06); light[1] = lerp(light[1], aim[1], 0.06);
       const drift: [number, number] = still ? light : [light[0] + Math.sin(now / 2600) * 0.22, light[1] + Math.cos(now / 3300) * 0.12];
-      if (gl.ready()) { gl.draw(now / 1000, current, look, touch, drift, iris); canvas.classList.add('is-on'); } else if (still) wake();
+      if (gl.ready()) { gl.draw(now / 1000, current, look, touch, drift, iris, still || scene === 'terms' ? 0 : scene === 'close' ? 0.16 : wide ? 1 : 0.62, burst); canvas.classList.add('is-on'); } else if (still) wake();
       // a phone that can't keep up gets fewer pixels, not fewer frames
       frames += 1; if (frames > 30) slow = slow * 0.95 + dt * 0.05;
       if (frames > 90 && slow > 24 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); frames = 0; slow = 0; gl.resize(W, H, dpr); }
@@ -275,6 +288,7 @@ export function startWorld(): void {
     if (w === lastW && h === lastH) return;
     lastW = w; lastH = h; measure();
   }).observe(document.body);
+  onVoice(() => { measure(); });
   document.fonts?.ready.then(() => { widths.clear(); measure(); });
   // phones drop the graphics context when an app switch needs the memory: the page goes on, and the shell returns
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); shell = null; canvas.classList.remove('is-on'); wake(); });
