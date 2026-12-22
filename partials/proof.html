@@ -1,19 +1,11 @@
 <div class="proof" data-proof>
-  <div class="proof__tabs" role="tablist" aria-label="Sample deliverables" data-proof-tabs hidden>
-    <button role="tab" type="button" id="tab-executive" aria-controls="proof-executive" aria-selected="true"><span>1</span>Executive report</button>
-    <button role="tab" type="button" id="tab-technical" aria-controls="proof-technical" aria-selected="false" tabindex="-1"><span>2</span>Technical report</button>
-    <button role="tab" type="button" id="tab-ledger" aria-controls="proof-ledger" aria-selected="false" tabindex="-1"><span>3</span>Diff and ledger</button>
-    <button role="tab" type="button" id="tab-certificate" aria-controls="proof-certificate" aria-selected="false" tabindex="-1"><span>4</span>Certificate</button>
-  </div>
+  <nav class="deck__index" aria-label="Sample deliverables" data-deck-index hidden>
+    <button type="button" aria-current="true">Executive</button><button type="button">Technical</button><button type="button">Ledger</button><button type="button">Certificate</button>
+  </nav>
 
-  <section class="sheetlet" id="proof-executive" aria-labelledby="tab-executive" data-proof-panel>
-    <div class="sheetlet__copy">
-      <h3>Executive report</h3>
-      <p>Written for the owner. One score, a grade in five areas, and what each problem could cost the business, in plain English.</p>
-      <p>It also shows readiness against five frameworks. That is an indicator from outside checks, not a certification.</p>
-      <a class="link" href="/samples/carapace-sample-executive.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
-      <a class="link" href="/samples/carapace-sample-monthly.pdf">One-page monthly version <span aria-hidden="true">↗</span></a>
-    </div>
+  <div class="deck" tabindex="0" role="group" aria-label="Four sample reports, scroll sideways" data-deck>
+  <section class="slide" id="proof-executive" aria-labelledby="slide-executive" data-slide>
+    <h3 id="slide-executive">Executive report</h3>
     <div class="paper">
       <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
       <div class="grade"><b>F</b><p><strong>33</strong>/100<small>Two holes attackers already use, and three public files with passwords</small></p></div>
@@ -29,16 +21,16 @@
       </table>
       <div class="ready"><p>Readiness</p><ul><li>OWASP Top 10 <b>At risk</b></li><li>India DPDP Act <b>At risk</b></li><li>CERT-In guidelines <b>At risk</b></li><li>PCI DSS v4.0 <b>At risk</b></li><li>ISO/IEC 27001 <b>At risk</b></li></ul></div>
     </div>
+    <div class="slide__copy">
+      <p>Written for the owner. One score, a grade in five areas, and what each problem could cost the business, in plain English.</p>
+      <p>It also shows readiness against five frameworks. That is an indicator from outside checks, not a certification.</p>
+      <a class="link" href="/samples/carapace-sample-executive.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
+      <a class="link" href="/samples/carapace-sample-monthly.pdf">One-page monthly version <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
-  <section class="sheetlet" id="proof-technical" aria-labelledby="tab-technical" data-proof-panel>
-    <div class="sheetlet__copy">
-      <h3>Technical report</h3>
-      <p>Written for whoever maintains the site. Each finding carries its CVSS 3.1 vector, the evidence behind it, and a tag if CISA lists it as exploited.</p>
-      <p>Findings that are worse together are drawn as attack chains. The same data exports as SARIF for your own tools.</p>
-      <a class="link" href="/samples/carapace-sample-technical.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
-      <a class="link" href="/samples/carapace-sample.sarif" download>Download SARIF <span aria-hidden="true">↓</span></a>
-    </div>
+  <section class="slide" id="proof-technical" aria-labelledby="slide-technical" data-slide>
+    <h3 id="slide-technical">Technical report</h3>
     <div class="paper">
       <p class="paper__top"><span>F-01</span><span>Critical, exploited in the wild</span></p>
       <p class="paper__h">File Manager 6.8 has known vulnerabilities <b>9.8</b></p>
@@ -53,17 +45,16 @@
         <ol><li>F-01<small>Vulnerable plugin</small></li><li>F-04<small>Public config copy</small></li><li>F-09<small>Login names listed</small></li><li class="end">Site takeover</li></ol>
       </div>
     </div>
+    <div class="slide__copy">
+      <p>Written for whoever maintains the site. Each finding carries its CVSS 3.1 vector, the evidence behind it, and a tag if CISA lists it as exploited.</p>
+      <p>Findings that are worse together are drawn as attack chains. The same data exports as SARIF for your own tools.</p>
+      <a class="link" href="/samples/carapace-sample-technical.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
+      <a class="link" href="/samples/carapace-sample.sarif" download>Download SARIF <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
 
-  <section class="sheetlet" id="proof-ledger" aria-labelledby="tab-ledger" data-proof-panel>
-    <div class="sheetlet__copy">
-      <h3>Crucible diff and ledger</h3>
-      <p>You approve exact changes before they run. Each run adds one entry to a ledger, and each entry holds the hash of the one before it. Edit any line and the chain breaks.</p>
-      <p>Check it here. Your browser downloads the sample ledger and recomputes both hashes.</p>
-      <div class="actions"><button class="btn btn--ink" type="button" data-verify>Verify the chain</button><button class="btn btn--line" type="button" data-tamper>Edit one entry, then verify</button></div>
-      <p class="verify" role="status" data-verify-out></p>
-      <a class="link" href="/samples/carapace-sample-ledger.json" download>Download ledger JSON <span aria-hidden="true">↓</span></a>
-    </div>
+  <section class="slide" id="proof-ledger" aria-labelledby="slide-ledger" data-slide>
+    <h3 id="slide-ledger">Crucible diff and ledger</h3>
     <div class="paper">
       <p class="paper__top"><span>Plan af1e83b2ed1a8a67</span><span>19 edge changes, 4 shown</span></p>
       <div class="diff" role="group" aria-label="Part of the approved plan">
@@ -78,20 +69,28 @@
       </ol>
       <p class="cmd"><b>$</b> crucible rollback snapshots/snapshot-harborlane-example-20261221T140246.103Z-af1e83b2.json --approved-by "Priya Nair"</p>
     </div>
+    <div class="slide__copy">
+      <p>You approve exact changes before they run. Each run adds one entry to a ledger, and each entry holds the hash of the one before it. Edit any line and the chain breaks.</p>
+      <p>Check it here. Your browser downloads the sample ledger and recomputes both hashes.</p>
+      <div class="actions"><button class="btn btn--ink" type="button" data-verify>Verify the chain</button><button class="btn btn--line" type="button" data-tamper>Edit one entry, then verify</button></div>
+      <p class="verify" role="status" data-verify-out></p>
+      <a class="link" href="/samples/carapace-sample-ledger.json" download>Download ledger JSON <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
 
-  <section class="sheetlet" id="proof-certificate" aria-labelledby="tab-certificate" data-proof-panel>
-    <div class="sheetlet__copy">
-      <h3>Verification certificate</h3>
-      <p>Issued after the recheck. It lists each finding a later scan no longer found, with dates, and names what is still open.</p>
-      <p>The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
-      <a class="link" href="/samples/carapace-sample-certificate.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
-    </div>
+  <section class="slide" id="proof-certificate" aria-labelledby="slide-certificate" data-slide>
+    <h3 id="slide-certificate">Verification certificate</h3>
     <div class="paper">
       <p class="paper__top"><span>harborlane.example</span><span>Fictional sample</span></p>
       <div class="ba"><div class="grade"><b>F</b><p><strong>33</strong>/100<small>Before</small></p></div><span aria-hidden="true">→</span><div class="grade grade--ok"><b>A+</b><p><strong>98</strong>/100<small>After the recheck</small></p></div></div>
       <dl class="tally"><div><dt>Verified fixed</dt><dd>21</dd></div><div><dt>Still open, all low</dt><dd>3</dd></div><div><dt>Critical left</dt><dd>0</dd></div></dl>
       <p class="digest"><small>proof_digest, SHA-256</small>19ed498ddbfc242dde4a6eaff73c687ef5ada7bde66afc9641b7ddeec40615cb</p>
     </div>
+    <div class="slide__copy">
+      <p>Issued after the recheck. It lists each finding a later scan no longer found, with dates, and names what is still open.</p>
+      <p>The digest covers the findings, scores and authorizations. Recompute it from the project file and you get the same value.</p>
+      <a class="link" href="/samples/carapace-sample-certificate.pdf">Download full PDF <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
+  </div>
 </div>

@@ -1,22 +1,21 @@
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" data-nav>
-  <div class="wrap nav__in">
-    <a class="logo" href="/#top" aria-label="Carapace, home">
-      <!-- include mark -->
-      <span>Carapace</span>
-    </a>
-    <nav class="nav__links" aria-label="Main">
-      <!-- include links -->
-    </nav>
-    <a class="btn btn--ink nav__cta" href="/book" data-book>Book a free audit</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" data-menu><span class="sr" data-menu-label>Open menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
-  </div>
+<header class="top">
+  <a class="logo" href="/#top" aria-label="Carapace, home">
+    <!-- include mark -->
+    <span>Carapace</span>
+  </a>
 </header>
 
-<div class="sheet" id="sheet" data-sheet hidden>
-  <nav aria-label="Menu">
+<!-- The menu is the mark, full size: seven bars, seven places. The blue one is where you are -->
+<div class="menu" id="menu" data-menu-panel hidden>
+  <nav aria-label="Main">
     <!-- include links -->
   </nav>
-  <a class="btn btn--ink" href="/book" data-book>Book a free audit</a>
+</div>
+
+<!-- Everything a thumb needs, at the thumb -->
+<div class="dock" data-dock>
+  <button class="dock__mark" type="button" aria-expanded="false" aria-controls="menu" data-menu><span class="sr" data-menu-label>Open menu</span><!-- include mark --><span class="dock__where" aria-hidden="true" data-where>Menu</span></button>
+  <a class="btn btn--paper" href="/book" data-book>Book a free audit</a>
 </div>

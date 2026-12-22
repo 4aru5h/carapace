@@ -3,11 +3,14 @@
 The website for **Carapace**: security audits and fixes for businesses, built on two engines:
 **Caliper** (measure; [source-available](https://github.com/4aru5h/caliper)) and **Crucible** (fix; in-house).
 
-A static site: Vite and plain TypeScript, no framework, one self-hosted family (Host Grotesk) plus the
-system monospace for real terminal output. Set like a Swiss engineering report: white, black and one electric
-blue that marks what is exposed. A lens shows the bot's view under the hero (touch screens get a switch); a
-pinned scroll scene measures, seals and rechecks a sample shop's shell. Everything is HTML and CSS underneath,
-so every page reads in full with scripts off. One serverless function sends booking requests by email.
+A static site: Vite and plain TypeScript, no framework and no 3D library, one self-hosted family (Host Grotesk)
+plus the system monospace for real terminal output. White, black and one electric blue. Written for a phone first.
+
+One idea runs through it: the blue line in the mark is the scanner. Scrolling drives it down the page, and what it
+passes changes sides, from the customer's view to the bot's, and later from open to proven. Behind the page stands
+the shell, drawn live in WebGL2: touch it and its plates lift. The mark is also the menu: press it and its seven
+bars become the seven places; press and slide to pick one in a single movement. Everything is HTML and CSS
+underneath, so every page reads in full with scripts off, and under reduced motion each scene is a still.
 
 ## Run it
 
@@ -61,21 +64,21 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | Path | What |
 |---|---|
 | `index.html`, `book.html`, ... | One file per page. `<!-- include name -->` pulls in a partial |
-| `partials/` | Header, footer, booking form and drawer, the sample explorer, head tags, the two plates |
+| `partials/` | Header, footer, booking form and drawer, the sample explorer, head tags |
 | `vite.config.ts` | Fills the partials, and builds the JSON-LD from the questions on the page |
 | `api/book.ts` | The booking function |
 | `src/styles.css` | Tokens, the grid, every section; reduced-motion rules at the end |
-| `src/ui.ts` | Phone menu, the bar's colour and current link, the rules' highlight, the estimate printing, the closing shell |
-| `src/booking.ts` | The drawer, sending the form, the email fallback |
-| `src/proof.ts` | The sample tabs and the ledger check that runs in the browser |
-| `src/fx/hero.ts` | The lens and the bot's view under it |
-| `src/fx/shell.ts` | The carapace: geometry, findings and the three ways it is drawn |
-| `src/fx/specimen.ts` | The pinned process: measured, sealed, proven, driven by scroll |
-| `src/motion.ts` | Shared helpers: reduced motion, visible-only animation, canvas sizing, colours |
+| `src/ui.ts` | The dock and the menu, the caliper's jaw, "Run both again", the printing estimate and its tear-off stub |
+| `src/booking.ts` | The booking sheet, sending the form, the email fallback |
+| `src/proof.ts` | The sample deck and the ledger check that runs in the browser |
+| `src/shell.ts` | The shell in WebGL2: its plates and findings, the shaders, and the shutter behind "We never" |
+| `src/world.ts` | One loop that turns the scroll position into the blue line, the shell's pose and the labels |
+| `scripts/preview.mjs` | Packs the home page into one file in `preview/`, to try on a phone before deploying |
+| `src/motion.ts` | Shared helpers: reduced motion, easing, the seeded random, the tick under the thumb |
 | `brand/` | The mark: `carapace-mark.svg` (black and blue), `-reversed` (on black), `-mono`, and `-small` (the 4-line cut used for the favicon) |
 | `scripts/mark.mjs` | Draws the mark and writes `brand/` and `public/favicon.svg` |
 | `scripts/raster.mjs` | Renders the PNG icons and `og.png` from the mark and the authorization PDF, with headless Chrome or Edge |
-| `public/samples/` | A fictional audit's real output. Its numbers are quoted in `index.html`, `partials/proof.html`, `src/fx/specimen.ts` and `src/fx/shell.ts`, so change them together |
+| `public/samples/` | A fictional audit's real output. Its numbers are quoted in `index.html`, `partials/proof.html`, `src/world.ts` and `src/shell.ts`, so change them together |
 | `scripts/docs/` | The authorization template; `raster.mjs` prints it to `public/` |
 | `public/` | Favicon, icons, share card (`og.png`), manifest, `security.txt`, `robots.txt`, `sitemap.xml` |
 | `scripts/serve.mjs` | A local server that applies `vercel.json`'s headers |

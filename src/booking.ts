@@ -6,13 +6,28 @@ const TO = 'audit@4aru5h.in';
 
 export function booking(): void {
   drawer();
+  quick();
   document.querySelectorAll<HTMLFormElement>('[data-booking]').forEach(form);
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(copy);
 }
 
+function toForm(site: string): boolean {
+  const form = document.querySelector<HTMLFormElement>('main [data-booking]');
+  const field = form?.querySelector<HTMLInputElement>('[name="website"]');
+  if (!form || !field) return false;
+  if (site) field.value = site;
+  form.scrollIntoView({ block: 'center' });
+  (field.value ? form.querySelector<HTMLInputElement>('[name="email"]') : field)?.focus({ preventScroll: true });
+  return true;
+}
+
 function drawer(): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-drawer]');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
+  if (!dialog || typeof dialog.showModal !== 'function') {
+    // the booking page holds the form itself: go to it, and keep what was typed
+    if (document.querySelector('main [data-booking]')) document.addEventListener('click', e => { if ((e.target as Element).closest('a[data-book]')) { e.preventDefault(); toForm(''); } });
+    return;
+  }
   document.addEventListener('click', e => {
     const link = (e.target as Element).closest('a[data-book]');
     if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -23,8 +38,36 @@ function drawer(): void {
   });
   dialog.addEventListener('close', () => document.documentElement.classList.remove('is-locked'));
   dialog.querySelector('[data-drawer-close]')?.addEventListener('click', () => dialog.close());
+  // pull the sheet down by its grip to put it away
+  const grip = dialog.querySelector<HTMLElement>('[data-grip]');
+  let y0: number | null = null;
+  grip?.addEventListener('pointerdown', e => { y0 = e.clientY; grip.setPointerCapture(e.pointerId); dialog.style.transition = 'none'; });
+  grip?.addEventListener('pointermove', e => { if (y0 !== null) dialog.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const drop = (e: PointerEvent) => {
+    if (y0 === null) return;
+    const far = e.type === 'pointerup' && e.clientY - y0 > 90;
+    y0 = null; dialog.style.transition = ''; dialog.style.transform = '';
+    if (far) dialog.close();
+  };
+  grip?.addEventListener('pointerup', drop); grip?.addEventListener('pointercancel', drop);
   // the backdrop is the dialog itself, outside its inner box
   dialog.addEventListener('pointerdown', e => { if (e.target === dialog) dialog.close(); });
+}
+
+/** The address typed at the foot of the page carries over into the sheet. */
+function quick(): void {
+  document.querySelectorAll<HTMLFormElement>('[data-quick]').forEach(el => el.addEventListener('submit', e => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-drawer]');
+    const site = dialog?.querySelector<HTMLInputElement>('[name="website"]');
+    const typed = el.querySelector('input')?.value ?? '';
+    if (toForm(typed)) { e.preventDefault(); return; }
+    if (!dialog || !site || typeof dialog.showModal !== 'function') return;
+    e.preventDefault();
+    site.value = typed;
+    dialog.showModal();
+    document.documentElement.classList.add('is-locked');
+    (site.value ? dialog.querySelector<HTMLInputElement>('[name="email"]') : site)?.focus();
+  }));
 }
 
 function form(el: HTMLFormElement): void {

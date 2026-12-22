@@ -1,35 +1,45 @@
+import { reduced, tick } from './motion';
+
 /*
-  The sample deliverables: four tabs (arrow keys, Home and End move between them), and a ledger check that runs
-  here in the browser. Without scripts all four panels are simply shown one after another.
+  The sample deliverables: a deck that scrolls sideways under the thumb, with an index above it, and a ledger
+  check that runs here in the browser. Without scripts the deck still scrolls and every report is in the page.
 */
-const LEDGER = '/samples/carapace-sample-ledger.json';
+const LEDGER = `${import.meta.env.BASE_URL}samples/carapace-sample-ledger.json`;
 interface Entry { sequence: number; hash: string; previous_hash: string; steps: { change: string }[] }
 
 export function proof(): void {
-  document.querySelectorAll<HTMLElement>('[data-proof]').forEach(root => { tabs(root); ledger(root); });
+  document.querySelectorAll<HTMLElement>('[data-proof]').forEach(root => { deck(root); ledger(root); });
 }
 
-function tabs(root: HTMLElement): void {
-  const list = root.querySelector<HTMLElement>('[data-proof-tabs]');
-  const all = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-  const panels = [...root.querySelectorAll<HTMLElement>('[data-proof-panel]')];
-  if (!list || !all.length) return;
-  const show = (i: number, focus = false) => {
-    all.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-    panels.forEach((p, k) => { p.hidden = k !== i; });
-    if (focus) all[i].focus();
+function deck(root: HTMLElement): void {
+  const track = root.querySelector<HTMLElement>('[data-deck]'), index = root.querySelector<HTMLElement>('[data-deck-index]');
+  const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  if (!track || !index) return;
+  const buttons = [...index.querySelectorAll('button')];
+  let at = 0;
+  const mark = (i: number) => {
+    if (i === at) return;
+    at = i;
+    buttons.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    tick();
   };
-  panels.forEach(p => p.setAttribute('role', 'tabpanel'));
-  list.hidden = false;
-  all.forEach((t, i) => t.addEventListener('click', () => show(i)));
-  list.addEventListener('keydown', e => {
-    const at = all.indexOf(document.activeElement as HTMLButtonElement);
-    const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[e.key];
-    if (to === undefined || at < 0) return;
-    e.preventDefault();
-    show((to + all.length) % all.length, true);
+  const go = (i: number) => {
+    const s = slides[Math.min(slides.length - 1, Math.max(0, i))];
+    track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduced() ? 'auto' : 'smooth' });
+  };
+  index.hidden = false;
+  buttons.forEach((b, i) => b.addEventListener('click', () => { go(i); mark(i); }));
+  track.addEventListener('keydown', e => {
+    if (e.target !== track || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1));
   });
-  show(0);
+  // the slide nearest the middle of the track is the current one, or the ends when the track rests there
+  track.addEventListener('scroll', () => {
+    const room = track.scrollWidth - track.clientWidth, mid = track.scrollLeft + track.clientWidth * (room > 0 ? track.scrollLeft / room : 0);
+    let best = 0, d = Infinity;
+    slides.forEach((s, i) => { const c = s.offsetLeft - track.offsetLeft + s.offsetWidth / 2, e = Math.abs(c - mid); if (e < d) { d = e; best = i; } });
+    mark(best);
+  }, { passive: true });
 }
 
 /** An entry's hash is the SHA-256 of its compact JSON with `hash` left blank, as Crucible writes it. */

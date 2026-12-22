@@ -1,10 +1,11 @@
-<footer class="close night" aria-labelledby="close-h" data-theme="night">
-  <canvas class="close__shell" data-night aria-hidden="true"></canvas>
+<footer class="close" aria-labelledby="close-h" data-close>
   <div class="wrap close__in">
-    <p class="plate-label">Book your free 15-minute audit</p>
     <h2 id="close-h" class="close__h">See what <em>they</em> see.</h2>
     <p class="close__lead">Send your website address and a time that suits you. We run the audit and walk you through every finding.</p>
-    <a class="btn btn--paper" href="/book" data-book>Book a free audit <span aria-hidden="true">→</span></a>
+    <form class="quick" action="/book" data-quick>
+      <label for="quick-site">Book your free 15-minute audit</label>
+      <div><input id="quick-site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.in" maxlength="200"><button class="btn btn--paper" type="submit">Book a free audit <span aria-hidden="true">→</span></button></div>
+    </form>
     <nav class="close__links" aria-label="Footer">
       <a href="/samples">Samples</a>
       <a href="/security">Security</a>

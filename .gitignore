@@ -6,3 +6,4 @@ dist/
 *.caliper.json
 .DS_Store
 Thumbs.db
+preview/
