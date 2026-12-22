@@ -4,7 +4,7 @@ import { booking } from './booking';
 import { proof } from './proof';
 import { fake } from './fake';
 import { sides } from './sides';
-import { caliper, dock, printer, stub } from './ui';
+import { caliper, dock, printer, stub, vine } from './ui';
 import { voice } from './voice';
 import { startWorld } from './world';
 
@@ -14,6 +14,7 @@ voice();
 fake();
 sides();
 caliper();
+vine();
 printer();
 stub();
 booking();

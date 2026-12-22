@@ -2,7 +2,7 @@
   "name": "carapace-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Carapace: security audits and fixes for businesses, built on Caliper and Crucible.",
+  "description": "Carapace: security audits and fixes for businesses, built on Caliper and Crucible, with Canopy in testing.",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

@@ -1,10 +1,12 @@
 # Carapace
 
-The website for **Carapace**: security audits and fixes for businesses, built on two engines:
-**Caliper** (measure; [source-available](https://github.com/4aru5h/caliper)) and **Crucible** (fix; in-house).
+The website for **Carapace**: security audits and fixes for businesses, built on three engines:
+**Caliper** (measure; [source-available](https://github.com/4aru5h/caliper)), **Crucible** (fix; in-house) and **Canopy** (guard; in-house, v0.1 and still in testing).
+
+The page may say only what Canopy v0.1 does, that it is in testing and that it is not for sale. Update it when Canopy has run on a live site.
 
 A static site: Vite and plain TypeScript, no framework and no 3D library, one self-hosted family (Host Grotesk)
-plus the system monospace for real terminal output. White, black and one electric blue. Written for a phone first.
+plus the system monospace for real terminal output. White, black and one electric blue, with green for Canopy only. Written for a phone first.
 
 It is written for a business owner with no technical knowledge. **Nothing is ever pinned while the page scrolls**: a
 visitor who thinks the page has stopped thinks it has ended, and leaves. Effects run on their own clock, in blocks
@@ -74,7 +76,7 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | `vite.config.ts` | Fills the partials, and builds the JSON-LD from the questions on the page |
 | `api/book.ts` | The booking function |
 | `src/styles.css` | Tokens, the grid, every section; reduced-motion rules at the end |
-| `src/ui.ts` | The dock and the menu, the caliper's jaw |
+| `src/ui.ts` | The dock and the menu, the caliper's jaw, Canopy's vine |
 | `src/sides.ts` | Blocks with two sides and a pair of buttons: they turn over once by themselves, then wait |
 | `src/voice.ts` | The owner and developer voices, and the sweep between them. `/#technical` opens the developer's at the toolkit |
 | `src/fake.ts` | The fake invoice that takes the visitor's business name; nothing typed there leaves the page |
@@ -85,6 +87,7 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | `scripts/preview.mjs` | Packs the home page into one file in `preview/`, to try on a phone before deploying |
 | `src/motion.ts` | Shared helpers: reduced motion, easing, the seeded random, the tick under the thumb |
 | `brand/` | The mark: `carapace-mark.svg` (black and blue), `-reversed` (on black), `-mono`, and `-small` (the 4-line cut used for the favicon) |
+| `scripts/canopy.mjs` | Draws the passage from Crucible to Canopy, drips into vines into leaves, and writes it into `index.html` |
 | `scripts/mark.mjs` | Draws the mark and writes `brand/` and `public/favicon.svg` |
 | `scripts/raster.mjs` | Renders the PNG icons and `og.png` from the mark and the authorization PDF, with headless Chrome or Edge |
 | `public/samples/` | A fictional audit's real output. Its numbers are quoted in `index.html`, `partials/proof.html`, `src/world.ts` and `src/shell.ts`, so change them together |

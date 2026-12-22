@@ -121,6 +121,18 @@ export function caliper(): void {
   update();
 }
 
+/** The passage grows out of Crucible's edge, then Canopy's vine: each leaf opens once, when it is first seen. What it says is there from the start. */
+export function vine(): void {
+  if (reduced()) return;
+  const grow = q<SVGElement>('[data-grow]');
+  if (grow && grow.getBoundingClientRect().top > innerHeight * 0.8) {
+    grow.classList.add('is-bud');
+    new IntersectionObserver(([e], self) => { if (e.isIntersecting) { self.disconnect(); grow.classList.remove('is-bud'); } }, { rootMargin: '0px 0px -25% 0px' }).observe(grow);
+  }
+  const io = new IntersectionObserver(seen => seen.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.remove('is-bud'); } }), { rootMargin: '0px 0px -20% 0px' });
+  all<HTMLElement>('[data-vine] li').forEach(li => { if (li.getBoundingClientRect().top > innerHeight * 0.8) { li.classList.add('is-bud'); io.observe(li); } });
+}
+
 /** The estimate comes out of its slot once, when it is first seen. It never waits for the scroll. */
 export function printer(): void {
   const root = q<HTMLElement>('[data-printer]');
