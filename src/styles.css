@@ -147,6 +147,21 @@ html:not([data-voice="dev"]) .home .deep { display: none; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(31 59 255 / 0.55); } 80%, 100% { box-shadow: 0 0 0 20px rgb(31 59 255 / 0); } }
 .self a { display: inline-block; padding-block: 8px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
+/* ---------- one page, read twice ---------- */
+.planted { padding-bottom: 88px; background: var(--paper); }
+.planted__pair { display: grid; gap: 28px; }
+.planted figcaption { margin-bottom: 10px; font-weight: 600; }
+.planted__page { min-height: 268px; padding: 24px 22px; background: var(--paper); border: 2px solid var(--ink); font-size: 18px; }
+.planted__page p + p { margin-top: 8px; }
+.planted__shop { font-size: 40px; font-weight: 650; line-height: 1; letter-spacing: -0.05em; }
+.planted__page--read { background: var(--night); color: var(--night-text); }
+.planted__page ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.planted__page li { padding: 7px 11px; background: var(--blue); color: #fff; font-weight: 600; font-size: 17px; }
+/* drawn here, so that the page's own text never holds what the check looks for */
+.planted__page li::before { content: attr(data-w); }
+.planted__source { max-width: 38em; margin-top: 24px; color: var(--muted); }
+.planted__source a { text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- the fake invoice ---------- */
 .fake { position: relative; z-index: 4; overflow: clip; background: var(--blue); color: #fff; }
 .fake :focus-visible { outline-color: #fff; }
@@ -471,6 +486,7 @@ html:not([data-voice="dev"]) .home .deep { display: none; }
   .hero { --hs: min(13.6vw, 19.5svh); height: 88svh; }
   .hero__h { top: 10svh; } .hero__say { top: calc(10svh + 3.34 * var(--hs) + 26px); right: auto; width: min(44vw, 27em); font-size: 21px; } .voice { top: 26px; } .voice button { padding: 0 16px; }
   .hero__hint { left: auto; right: var(--gut); top: auto; bottom: 24px; }
+  .planted { padding-bottom: 128px; } .planted__pair { grid-template-columns: 1fr 1fr; gap: 32px; } .planted__page { padding: 32px; font-size: 20px; } .planted__shop { font-size: 60px; }
   .fake__grid { grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; min-height: 100svh; padding-block: 0; } .fake__copy { display: block; padding-block: 96px 128px; } .fake__scene { order: 0; align-self: stretch; margin-inline: -64px calc(-1 * var(--gut)); padding-inline: 64px var(--gut); } .storm { -webkit-mask: linear-gradient(to right, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 24%); } .fake__lead { font-size: 21px; } .mail { width: 440px; } .mail__stamp { font-size: 84px; }
   .storm p { width: 260px; height: 340px; margin: -170px 0 0 -130px; }
   .how { padding-bottom: 128px; } .switch { width: fit-content; } .switch button { padding: 0 28px; }
