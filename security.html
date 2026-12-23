@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- include head title="Security and responsible disclosure · Carapace" description="How Carapace handles authorization, access tokens, snapshots and rollback, and how to report a vulnerability to us." path="/security" -->
+<!-- include head title="Security and responsible disclosure · Carapace" description="How Carapace handles authorization, access tokens, snapshots and rollback, and how to report a vulnerability." path="/security" -->
 </head>
 <body class="sub">
 <!-- include header -->
 
 <main id="main">
   <section class="page wrap">
-    <header class="sec-head"><p class="plate-label">Trust</p><h1>How we handle <em>your systems.</em></h1></header>
+    <header class="sec-head"><p class="plate-label">Trust</p><h1>How your systems <em>are handled.</em></h1></header>
     <div class="page__grid">
       <h2>Authorization</h2>
-      <div class="prose"><p>We scan only what you name, after someone with the authority to do so signs for it. Their name and the reference go into the report.</p><p><a class="link" href="/carapace-authorization-template.pdf" download>Download the authorization template <span aria-hidden="true">↓</span></a></p></div>
+      <div class="prose"><p>Carapace scans only what you name, after someone with the authority to do so signs for it. Their name and the reference go into the report.</p><p><a class="link" href="/carapace-authorization-template.pdf" download>Download the authorization template <span aria-hidden="true">↓</span></a></p></div>
       <h2>What a scan sends</h2>
       <div class="prose"><p>Ordinary, rate-limited requests. No exploit payloads, no password guessing, no form submissions and no denial-of-service tests. Caliper stays on the addresses you authorized. If your site's own code names cloud storage, it asks that storage once whether it is open.</p></div>
       <h2>Tokens and credentials</h2>
       <div class="prose"><p>The free audit needs none. For fixes, you create the narrowest token that works and revoke it afterwards. Crucible reads it from the running terminal only. It is never written to a plan, snapshot, ledger, log or disk.</p><p>If an audit finds one of your secrets in public, the report shows only enough of it to recognise.</p></div>
       <h2>Snapshots and rollback</h2>
       <div class="prose"><ol><li>You approve a plan that lists each change. The plan is hashed, and an edited plan is refused.</li><li>Crucible reads the live settings again. If they moved since the plan was made, it stops.</li><li>It saves a snapshot to disk before the first change.</li><li>It applies the plan and stops at the first failure.</li><li>One command restores the snapshot. If someone changed the same setting since, rollback refuses and shows the difference.</li></ol><p>Replacing a leaked key can't be rolled back, because the old key must stay dead. That is done with you, step by step.</p></div>
-      <h2 id="disclosure">Report a vulnerability to us</h2>
-      <div class="prose"><p>Found a problem in this site or in Caliper? Email <a href="mailto:audit@carapacesystems.com?subject=Vulnerability%20report">audit@carapacesystems.com</a> with the steps to reproduce it. We read every report and reply by email.</p><p>We won't take legal action over good-faith research that avoids other people's data, avoids disruption and gives us reasonable time to fix the problem. There is no paid bounty. Client systems are out of scope.</p><p>Machine-readable version: <a href="/.well-known/security.txt">security.txt</a>. Our last scan of this site: <a href="/self-check.json">self-check.json</a>.</p></div>
+      <h2 id="disclosure">Report a vulnerability</h2>
+      <div class="prose"><p>Found a problem in this site or in Caliper? Email <a href="mailto:audit@carapacesystems.com?subject=Vulnerability%20report">audit@carapacesystems.com</a> with the steps to reproduce it. Carapace reads every report and replies by email.</p><p>Carapace won't take legal action over good-faith research that avoids other people's data, avoids disruption and gives Carapace reasonable time to fix the problem. There is no paid bounty. Client systems are out of scope.</p><p>Machine-readable version: <a href="/.well-known/security.txt">security.txt</a>. Caliper's last scan of this site: <a href="/self-check.json">self-check.json</a>.</p></div>
     </div>
   </section>
 </main>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- include head title="Carapace · Website and email security for businesses" description="I check your website and email for the gaps scammers use, explain them in simple words, and fix them for one fixed price. The first check is free." path="/" -->
+<!-- include head title="Carapace · Website and email security for businesses" description="Carapace finds the gaps scammers use in your website and email, explains them in simple words, and fixes them for one fixed price. The first check is free." path="/" -->
 </head>
 <body class="home">
 <!-- include header -->
@@ -20,7 +20,7 @@
     <!-- the one canvas; src/world.ts moves it to whichever scene is on screen -->
     <div class="gl" aria-hidden="true" data-gl><canvas></canvas><svg class="leads" data-leads></svg><div class="chips" data-chips></div></div>
     <h1 class="hero__h" id="hero-h"><span>Bots</span> <span>already</span> <span>audited</span> <em>you.</em></h1>
-    <p class="hero__say">I find the gaps in your website and email that scammers look for, then fix them. <b>The first check is free.</b></p>
+    <p class="hero__say">Carapace finds the gaps in your website and email that scammers look for, then fixes them. <b>The first check is free.</b></p>
     <div class="voice" role="group" aria-label="Who is reading" data-voice-switch hidden>
       <button type="button" aria-pressed="true" data-voice-set="owner">Owner</button><button type="button" aria-pressed="false" data-voice-set="dev">Developer</button>
     </div>
@@ -93,12 +93,12 @@
     <div class="wrap">
       <header class="head">
         <h2 id="how-h">How it works</h2>
-        <p class="head__lead">I check what scammers and bots can reach on your website, email and office network, explain it in plain English, and fix it for one fixed price. If you take orders, bookings or customer details online, this is for you.</p>
+        <p class="head__lead">Carapace checks what scammers and bots can reach on your website, email and office network, explains it in plain English, and fixes it for one fixed price. If you take orders, bookings or customer details online, this is for you.</p>
       </header>
       <ol class="acts">
         <li class="act tilt">
-          <h3><span class="o">First I look</span><span class="d">Caliper measures</span></h3>
-          <p class="o">I run Caliper, a tool I built. It looks at what anyone on the internet can already see. It doesn't break in and it doesn't change anything. You get a score out of 100 and a list of every problem, with proof.</p>
+          <h3><span class="o">Caliper audits</span><span class="d">Caliper measures</span></h3>
+          <p class="o">Caliper is Carapace's checking tool. It looks at what anyone on the internet can already see. It doesn't break in and it doesn't change anything. You get a score out of 100 and a list of every problem, with proof.</p>
           <p class="d">Caliper sends the same ordinary, low-volume requests bots send. Every finding gets a CVSS 3.1 score and the proof behind it.</p>
           <ol class="term d" aria-label="Sample Caliper output">
             <li><b>$</b> caliper audit harborlane.example</li>
@@ -110,8 +110,8 @@
           <p class="act__cost">Free</p>
         </li>
         <li class="act tilt">
-          <h3><span class="o">Then I fix</span><span class="d">Crucible seals</span></h3>
-          <p class="o">You see the exact list of changes and approve it. Crucible, my second tool, saves a copy of your settings, then makes only those changes. If something needs your side, I write down the steps.</p>
+          <h3><span class="o">Crucible fixes</span><span class="d">Crucible seals</span></h3>
+          <p class="o">You see the exact list of changes and approve it. Crucible, the fixing tool, saves a copy of your settings, then makes only those changes. If something has to be done on your side, you get the steps in writing.</p>
           <p class="d">You approve one sealed plan. Crucible saves a snapshot, then makes only the changes the plan lists. What it can't reach arrives as written steps.</p>
           <ol class="term d" aria-label="Sample Crucible output">
             <li><b>$</b> crucible apply plan.json --approved-by "Priya Nair"</li>
@@ -123,7 +123,7 @@
           <p class="act__cost">Fixed price</p>
         </li>
         <li class="act tilt">
-          <h3><span class="o">Then I prove it</span><span class="d">The recheck proves</span></h3>
+          <h3><span class="o">Caliper proves it</span><span class="d">The recheck proves</span></h3>
           <p class="o">Caliper checks every problem again. It counts as fixed only when your own website shows it is. You get a certificate that says so.</p>
           <p class="d">Caliper visits every finding again. One counts as fixed only when the site's own answer proves it. Here, three low ones stay open and the report says so.</p>
           <ol class="term d" aria-label="Sample recheck output">
@@ -145,8 +145,8 @@
     <div class="engine engine--caliper" data-caliper>
       <header class="wrap head">
         <h2 id="tools-h">A caliper to measure. A crucible to fix. <em>A canopy to guard.</em></h2>
-        <p class="head__lead o"><b>I built this entire toolkit from scratch.</b> Caliper finds the gaps in your website and Crucible fixes them. Canopy, which I'm still testing, will keep watch afterwards. Nothing here is a rented scanner with my name on it.</p>
-        <p class="head__lead d"><b>I built all three from scratch, in Rust.</b> They share one set of types, so what Caliper finds, Crucible can act on and Canopy can map. Canopy is v0.1 and still in testing.</p>
+        <p class="head__lead o"><b>Carapace builds its entire toolkit from scratch.</b> Caliper finds the gaps in your website and Crucible fixes them. Canopy, still in testing, will keep watch afterwards. Nothing here is a rented scanner with a new name on it.</p>
+        <p class="head__lead d"><b>All three are Carapace's own, built from scratch in Rust.</b> They share one set of types, so what Caliper finds, Crucible can act on and Canopy can map. Canopy is v0.1 and still in testing.</p>
       </header>
       <div class="beam">
         <div class="beam__rule" aria-hidden="true"><div class="jaw"><b data-reading>0.0</b></div></div>
@@ -187,8 +187,8 @@
             <div><dt>Config files, for your deploy</dt><dd class="is-quiet"><span>Apache &amp; LiteSpeed</span><span>Nginx</span><span>Vercel</span><span>Netlify</span><span>Cloudflare Pages</span></dd></div>
             <div><dt>Leaked keys</dt><dd class="is-text">You replace the key from a checklist, then Crucible checks that the old one is dead. Stripe, Razorpay, AWS and Supabase.</dd></div>
           </dl>
-        <p class="engine__note o">Not every website can be fixed by a tool. I confirm yours can before I quote, and anything Crucible can't reach comes to you as clear written steps.</p>
-        <p class="engine__note d">If your platform is in the second group, I confirm it works on your setup before I quote. Every run is written to a hash-linked ledger. Your access tokens are never written to disk.</p>
+        <p class="engine__note o">Not every website can be fixed by a tool. Carapace confirms that yours can before quoting, and anything Crucible can't reach comes to you as clear written steps.</p>
+        <p class="engine__note d">If your platform is in the second group, Carapace confirms it works on your setup before quoting. Every run is written to a hash-linked ledger. Your access tokens are never written to disk.</p>
       </div></div>
     </div>
     <!-- Canopy grows down from Crucible's edge. It is v0.1 and in testing, and the page says so: keep it that way until it has run on a live site -->
@@ -197,7 +197,7 @@
       <div class="wrap">
         <h3 class="giant" id="fig-canopy">Canopy</h3>
         <p class="engine__state"><span class="o">In testing, not for sale yet</span><span class="d">v0.1, in testing</span></p>
-        <p class="engine__kind"><span class="o">Keeps watch once the gaps are fixed. A canopy is the cover that trees grow over the ground, and I'm building this one to grow over your website.</span><span class="d">Guard · in-house</span></p>
+        <p class="engine__kind"><span class="o">Keeps watch once the gaps are fixed. A canopy is the cover that trees grow over the ground, and this one is being built to grow over your website.</span><span class="d">Guard · in-house</span></p>
         <ol class="vine" data-vine>
           <li><svg class="leaf" viewBox="0 0 120 64" aria-hidden="true"><path d="M0 32C22 2 74 -8 120 26C84 66 26 66 0 32Z"/><path class="leaf__rib" d="M0 32Q56 30 104 27M30 31L48 14M30 31L50 47M58 30L76 15M58 30L78 43"/></svg><div><b><span class="o">It remembers</span><span class="d">Long memory</span></b> <span class="o">A patient scammer tries one small thing a day, so that nobody notices. Canopy adds those visits up and remembers them for weeks.</span><span class="d">a visitor's score fades over weeks, not minutes, so one probe a day still adds up</span></div></li>
           <li><svg class="leaf" viewBox="0 0 120 64" aria-hidden="true"><path d="M0 32C22 2 74 -8 120 26C84 66 26 66 0 32Z"/><path class="leaf__rib" d="M0 32Q56 30 104 27M30 31L48 14M30 31L50 47M58 30L76 15M58 30L78 43"/></svg><div><b><span class="o">It sets traps</span><span class="d">Canary paths</span></b> <span class="o">It leaves out bait that a customer has no reason to open. Whoever opens it gives themselves away.</span><span class="d">addresses that an ordinary visitor has no reason to request</span></div></li>
@@ -220,12 +220,12 @@
               <li class="dim">what was done, or in observe would have been:</li>
               <li>1 slowed, 0 challenged, 0 refused, 0 blocked</li>
             </ol>
-            <p class="canopy__from">Shortened, from a test on my own computer.</p>
+            <p class="canopy__from">Shortened, from a local test.</p>
           </div>
         </div>
         <p class="engine__note o">If Canopy itself ever fails, it is built to step aside, so customers still reach the website.</p>
-        <p class="canopy__gate">It goes on my own websites first. I'll offer it to clients only after it runs for a month without turning away a real visitor, and catches a slow attack that I stage myself.</p>
-        <p class="links-row"><a class="link" href="https://wa.me/919942246362?text=Hi%20Aarush%2C%20please%20tell%20me%20when%20Canopy%20is%20ready.">Tell me when it's ready <span aria-hidden="true">↗</span></a></p>
+        <p class="canopy__gate">Canopy goes on Carapace's own websites first. Clients will be offered it only after it runs for a month without turning away a real visitor, and catches a slow attack staged to test it.</p>
+        <p class="links-row"><a class="link" href="https://wa.me/919942246362?text=Hi%20Carapace%2C%20please%20send%20word%20when%20Canopy%20is%20ready.">Get notified when it's ready <span aria-hidden="true">↗</span></a></p>
       </div>
     </div>
   </section>
@@ -260,7 +260,7 @@
     <div class="wrap estimate__grid">
       <header class="head">
         <h2 id="price-h">Free to find out. <em>Fixed price to fix.</em></h2>
-        <p class="head__lead">Every website is different, so I look first. You get the full check free, then one fixed quote before I touch anything. No hourly billing and no add-ons.</p>
+        <p class="head__lead">Every website is different, so the check comes first. You get it in full, free, then one fixed quote before anything is touched. No hourly billing and no add-ons.</p>
       </header>
       <div class="printer" data-printer>
         <div class="printer__slot" aria-hidden="true"></div>
@@ -283,8 +283,8 @@
   <!-- The shell again, shut -->
   <section class="promises" id="promises" aria-labelledby="promises-h" data-chapter="5" data-scene="promises">
     <div class="wrap promises__grid">
-      <p class="promises__label">My rules</p>
-      <h2 id="promises-h">I never</h2>
+      <p class="promises__label">The Carapace rules</p>
+      <h2 id="promises-h">Never</h2>
       <div class="promises__room" data-room></div>
       <ol class="promises__list">
         <li>check anything without your written permission.</li>
@@ -295,22 +295,27 @@
     </div>
   </section>
 
-  <!-- Who does the work -->
+  <!-- The company and how to reach it. The founder gets a name and a title, nothing about who does what -->
   <section class="who" id="who" aria-labelledby="who-h" data-chapter="5">
     <div class="wrap">
-      <p class="who__label">Who you'll talk to</p>
-      <h2 id="who-h" class="giant who__h"><span>Aarush</span> <span>Sharma</span></h2>
+      <p class="who__label">About Carapace</p>
+      <h2 id="who-h" class="who__h">Engineered in Mumbai.</h2>
       <div class="who__copy">
-        <div>
-          <p>I built Carapace and all of its tools from scratch in Mumbai, and I run every check myself. The person who picks up your call is the person who reads your results and makes the changes.</p>
-          <p>Not sure if you need this? Send me your website on WhatsApp and ask.</p>
-          <p class="self"><a href="/self-check.json">I check my own website too. It scored {{score}} out of 100 on {{checked}}.</a></p>
+        <div class="who__bio">
+          <p>Carapace is a security company that builds its own tools. Caliper audits, Crucible fixes, and Canopy, now in testing, will keep watch.</p>
+          <p>All of its work is held to one standard: a security gap is closed only when it is fixed, and proven fixed.</p>
+          <p class="who__sign"><b>Aarush Sharma</b><span>Founder</span></p>
+          <p class="self"><a href="/self-check.json">Carapace checks its own website too. It scored {{score}} out of 100 on {{checked}}.</a></p>
         </div>
+        <div class="who__contact">
+        <h3>Contact Carapace</h3>
+        <p>Not sure if your business needs this? Send its website address on WhatsApp and ask.</p>
         <ul class="reach">
           <li><a href="<!-- include wa-href -->"><span>WhatsApp</span><b>+91 99422 46362</b></a></li>
           <li><a href="tel:+919942246362"><span>Call</span><b>+91 99422 46362</b></a></li>
           <li><a href="mailto:audit@carapacesystems.com"><span>Email</span><b>audit@carapacesystems.com</b></a></li>
         </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -319,15 +324,15 @@
   <section class="notes" id="questions" aria-labelledby="notes-h" data-chapter="6">
     <header class="wrap head"><h2 id="notes-h">Before you <em>say yes.</em></h2></header>
     <div class="notes__list">
-        <details name="faq" open><summary>My business is small. Why would anyone attack it?</summary><p>Most attacks are automatic. A program tries thousands of websites and takes whatever is open. It doesn't know or care how big you are.</p></details>
-        <details name="faq"><summary>Will the check slow down or break my website?</summary><p>No. It sends ordinary requests at a gentle pace. It doesn't attack anything, guess passwords or submit forms.</p></details>
-        <details name="faq"><summary>Do you need my passwords?</summary><p>Not for the free check. It looks only at what anyone on the internet can already see, once you give written permission. For fixes I ask for the smallest access that does the job, and you switch it off afterwards.</p></details>
-        <details name="faq"><summary>I already have a web developer. Can you work with them?</summary><p>Yes. There is a separate technical report written for them, with proof of each problem. They can make the fixes, or I can, with your approval.</p></details>
-        <details name="faq"><summary>How much does fixing cost?</summary><p>I don't guess before I've looked. After the free check I walk you through what I found and send one fixed quote. Nothing starts until you approve both the changes and the price.</p></details>
-        <details name="faq"><summary>What if a fix breaks something?</summary><p>I save a copy of your current settings before any automatic change, so it can be put back. Changes that can't be reversed, such as replacing a leaked key, I do with you, one step at a time.</p></details>
-        <details name="faq"><summary>Who sees my results?</summary><p>You do, and nobody else. I can sign a confidentiality agreement (NDA) before the check. I never publish a client's name or results without written permission.</p></details>
-        <details name="faq"><summary>Is this one time, or every month?</summary><p>One time by default: check, fix, second check, certificate. If you want to know when something changes, I can check again each month and send you one page on what is new, fixed and still open.</p></details>
-        <details name="faq"><summary>Can I get Canopy now?</summary><p>Not yet. Canopy is my newest tool, and I'm still testing it. It has to prove itself on my own websites before I put it in front of yours. The check and the fixes don't depend on it, and you can book those today.</p></details>
+        <details name="faq" open><summary>Why would anyone attack a small business?</summary><p>Most attacks are automatic. A program tries thousands of websites and takes whatever is open. It doesn't know or care how big the business is.</p></details>
+        <details name="faq"><summary>Will the check slow down or break a website?</summary><p>No. It sends ordinary requests at a gentle pace. It doesn't attack anything, guess passwords or submit forms.</p></details>
+        <details name="faq"><summary>Does Carapace need any passwords?</summary><p>Not for the free check. It looks only at what anyone on the internet can already see, once you give written permission. Fixes need only the smallest access that does the job, and you switch it off afterwards.</p></details>
+        <details name="faq"><summary>Can Carapace work with an existing web developer?</summary><p>Yes. There is a separate technical report written for them, with proof of each problem. They can make the fixes, or Carapace can, with your approval.</p></details>
+        <details name="faq"><summary>How much does fixing cost?</summary><p>There is no guessing before the check. Afterwards, Carapace walks you through what it found and sends one fixed quote. Nothing starts until you approve both the changes and the price.</p></details>
+        <details name="faq"><summary>What if a fix breaks something?</summary><p>Crucible saves a copy of your current settings before any automatic change, so it can be put back. Changes that can't be reversed, such as replacing a leaked key, are done with you, one step at a time.</p></details>
+        <details name="faq"><summary>Who sees the results?</summary><p>Only you and Carapace. A confidentiality agreement (NDA) can be signed before the check. Carapace never publishes a client's name or results without written permission.</p></details>
+        <details name="faq"><summary>Is this one time, or every month?</summary><p>One time by default: check, fix, second check, certificate. If you want to know when something changes, Caliper can check again each month, and you get one page on what is new, fixed and still open.</p></details>
+        <details name="faq"><summary>Is Canopy available now?</summary><p>Not yet. Canopy is Carapace's newest tool and is still in testing. It has to prove itself on Carapace's own websites before it goes in front of yours. The check and the fixes don't depend on it, and you can book those today.</p></details>
       </div>
   </section>
 

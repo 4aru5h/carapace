@@ -16,6 +16,10 @@ The blue line in the mark is the scanner: it crosses the sample shop from the cu
 shell is drawn live in WebGL2 in three places: touch it in the hero and its plates lift, watch it seal in the before and
 after, and see it whole at the foot. The mark is also the menu: press it and its seven bars become the seven places.
 
+**The site speaks as Carapace, always in the third person.** No "I", "my", "we" or "our": Caliper audits, Crucible fixes, Carapace
+replies. The founder appears by name and title only: the page
+neither says that one person does the work nor claims a team or a headcount. The visitor is "you".
+
 Two voices share the page. `class="o"` is written for an owner, `class="d"` for a developer (`deep` is detail only a
 developer gets), and the switch in the hero sweeps the blue line down to swap them. Keep every claim true in both. Everything is HTML and CSS
 underneath, so every page reads in full with scripts off, and under reduced motion each scene is a still.

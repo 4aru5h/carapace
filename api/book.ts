@@ -8,7 +8,7 @@
 declare const process: { env: Record<string, string | undefined> };
 
 const TO = 'audit@carapacesystems.com';
-const MANAGERS = ['I do', 'Someone on my team', 'An agency or freelancer', 'Not sure'];
+const MANAGERS = ['The owner', 'Someone on the team', 'An agency or freelancer', 'Not sure'];
 const MAX_BYTES = 10_000;
 
 interface Booking { name: string; website: string; email: string; phone: string; manager: string; notes: string }
@@ -24,7 +24,7 @@ export function parse(input: Record<string, unknown>): Booking | string {
   try { url = new URL(/^https?:\/\//i.test(typed) ? typed : `https://${typed}`); } catch { return 'Enter a website address, such as yourcompany.in.'; }
   if (!/^[^\s.]+(\.[^\s.]+)+$/.test(url.hostname) || url.username) return 'Enter a website address, such as yourcompany.in.';
   const email = line(input.email, 200);
-  if (!/^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/.test(email)) return 'Enter an email address I can reply to.';
+  if (!/^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/.test(email)) return 'Enter a valid email address for the reply.';
   const phone = line(input.phone, 30);
   if (phone && !/^[+\d][\d\s().-]{6,}$/.test(phone)) return 'Check the phone number, or leave it empty.';
   const manager = line(input.manager, 40);
