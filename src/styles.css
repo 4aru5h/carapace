@@ -398,8 +398,9 @@ html:not([data-voice="dev"]) .home .deep { display: none; }
 .who__sign { display: grid; gap: 2px; padding-left: 16px; border-left: 4px solid var(--blue); } .who__sign b { font-weight: 600; } .who__sign span { font-size: 17px; }
 .who__contact h3 { font-size: 28px; line-height: 1.05; letter-spacing: -0.035em; } .who__contact > p { max-width: 34em; margin: 10px 0 24px; font-size: 18px; line-height: 1.45; }
 .reach li { border-top: 2px solid var(--ink); } .reach li:last-child { border-bottom: 2px solid var(--ink); }
-.reach a { display: grid; gap: 4px; padding: 16px 0 18px; transition: background-color 0.2s, color 0.2s, padding 0.35s var(--ease); } .reach span { font-weight: 500; } .reach b { font-size: clamp(21px, 6.1vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; overflow-wrap: anywhere; }
-.reach a:hover { padding-inline: 18px; background: var(--blue); color: #fff; }
+.reach a:not(.btn), .reach__phone p { display: grid; gap: 4px; padding: 16px 0 18px; transition: background-color 0.2s, color 0.2s, padding 0.35s var(--ease); } .reach span { font-weight: 500; } .reach b { font-size: clamp(21px, 6.1vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.reach__phone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; } .reach__phone > div { display: flex; gap: 8px; padding-bottom: 18px; }
+.reach a:not(.btn):hover { padding-inline: 18px; background: var(--blue); color: #fff; }
 
 /* ---------- the close ---------- */
 .close { position: relative; background: var(--night); color: var(--night-text); }
@@ -497,7 +498,7 @@ html:not([data-voice="dev"]) .home .deep { display: none; }
   .deck { grid-template-columns: 1fr 1fr; gap: 80px 64px; }
   .estimate__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; padding-block: 64px 32px; }
   .notes__list summary { font-size: 32px; padding-block: 26px; } .notes__list p { font-size: 22px; padding-bottom: 44px; }
-  .who { padding-block: 120px 176px; } .who__h { margin-bottom: 48px; padding-bottom: 48px; font-size: clamp(64px, 9vw, 160px); } .who__copy { grid-template-columns: 1fr 1fr; gap: 80px; } .who__bio { max-width: 24em; font-size: 26px; gap: 26px; } .who__bio .self { font-size: 19px; } .who__contact h3 { font-size: 36px; }
+  .who { padding-block: 120px 176px; } .reach__phone > div { padding-block: 16px; } .who__h { margin-bottom: 48px; padding-bottom: 48px; font-size: clamp(64px, 9vw, 160px); } .who__copy { grid-template-columns: 1fr 1fr; gap: 80px; } .who__bio { max-width: 24em; font-size: 26px; gap: 26px; } .who__bio .self { font-size: 19px; } .who__contact h3 { font-size: 36px; }
   .close__scene { height: 100%; } .close__room { width: 50%; height: 76%; margin-left: auto; } .close__in { padding-top: 144px; } .close__h { max-width: 7em; } .colophon { display: flex; flex-wrap: wrap; gap: 8px 32px; }
   .page__split { grid-template-columns: 1fr 1fr; gap: 96px; } .page__grid { grid-template-columns: 1fr 2fr; gap: 0 64px; } .page__grid > * { padding-block: 28px 48px; border-top: 2px solid var(--ink); } .page__grid > h2:not(:first-child) { margin: 0; }
 }
