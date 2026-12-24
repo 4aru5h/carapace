@@ -20,11 +20,11 @@
     <!-- the one canvas; src/world.ts moves it to whichever scene is on screen -->
     <div class="gl" aria-hidden="true" data-gl><canvas></canvas><svg class="leads" data-leads></svg><div class="chips" data-chips></div></div>
     <h1 class="hero__h" id="hero-h"><span>Bots</span> <span>already</span> <span>audited</span> <em>you.</em></h1>
-    <p class="hero__say">Carapace finds the gaps in your website and email that scammers look for, then fixes them. <b>The first check is free.</b></p>
+    <p class="hero__say">Carapace finds the gaps in your website and email that scammers look for, then fixes them. <b>The first check is free.</b> <a class="btn btn--blue hero__cta" href="/book" data-book data-hero-cta draggable="false">Book a free check <span aria-hidden="true">→</span></a></p>
     <div class="voice" role="group" aria-label="Who is reading" data-voice-switch hidden>
       <button type="button" aria-pressed="true" data-voice-set="owner">Owner</button><button type="button" aria-pressed="false" data-voice-set="dev">Developer</button>
     </div>
-    <p class="hero__hint" aria-hidden="true"><i></i><span>Tap the shell to see inside.</span></p>
+    <p class="hero__hint" aria-hidden="true"><i></i><span class="by-touch">Tap the shell to see inside.</span><span class="by-mouse">Hover over the shell to look inside. <span class="hero__burst">Click to burst it open.</span></span></p>
   </section>
 
   <!-- The scam an owner knows. Type a name and it is on the invoice; turn protection on and the pile is refused -->
@@ -298,7 +298,7 @@
           <li><span>Monthly check<small>Only if you ask for it</small></span><b>Optional</b></li>
         </ol>
         <p class="receipt__due"><span>To pay today</span><b>₹0</b></p>
-        <a class="stub" href="/book" data-book data-stub draggable="false"><span>Book a free check <span aria-hidden="true">→</span></span><small aria-hidden="true">Tap, or swipe to tear it off</small></a>
+        <a class="stub" href="/book" data-book data-stub draggable="false"><span>Book a free check <span aria-hidden="true">→</span></span><small aria-hidden="true"><span class="by-touch">Tap, or swipe to tear it off</span><span class="by-mouse">Click, or drag to tear it off</span></small></a>
         </div></div>
       </div>
     </div>

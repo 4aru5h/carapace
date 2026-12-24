@@ -26,6 +26,10 @@ export function dock(): void {
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
     spy();
   }
+  // on a wide screen the hero has its own booking button, so the dock keeps its copy back until that one is gone
+  const cta = q('[data-hero-cta]'), bar = btn.closest('.dock');
+  let seen = false;
+  if (cta && bar) new IntersectionObserver(([e]) => { bar.classList.toggle('is-eased', seen); bar.classList.toggle('is-short', e.isIntersecting); seen = true; }).observe(cta);
 
   const fly = (out: boolean) => {
     const from = bars.map(b => b.getBoundingClientRect()), to = links.map(a => a.getBoundingClientRect());
