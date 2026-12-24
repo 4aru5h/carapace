@@ -26,7 +26,7 @@ export function parse(input: Record<string, unknown>): Booking | string {
   const email = line(input.email, 200);
   if (!/^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]{2,}$/.test(email)) return 'Enter a valid email address for the reply.';
   const phone = line(input.phone, 30);
-  if (phone && !/^[+\d][\d\s().-]{6,}$/.test(phone)) return 'Check the phone number, or leave it empty.';
+  if (phone && !/^[+(\d][\d\s().-]{6,}$/.test(phone)) return 'Check the phone number, or leave it empty.';
   const manager = line(input.manager, 40);
   const notes = (typeof input.notes === 'string' ? input.notes : '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 1500);
   return { name, website: url.origin + (url.pathname === '/' ? '' : url.pathname), email, phone, manager: MANAGERS.includes(manager) ? manager : '', notes };
@@ -67,9 +67,9 @@ async function send(b: Booking): Promise<boolean> {
 
 export async function POST(request: Request): Promise<Response> {
   const form = !(request.headers.get('content-type') ?? '').includes('application/json');
-  // a page without scripts posts the form itself and gets sent back to /book
+  // a page without scripts posts the form itself and gets sent on to /thanks, or back to /book
   const answer = (status: number, error?: string) => (form
-    ? new Response(null, { status: 303, headers: { Location: error ? '/book#not-sent' : '/book#sent' } })
+    ? new Response(null, { status: 303, headers: { Location: error ? '/book#not-sent' : '/thanks' } })
     : Response.json(error ? { ok: false, error } : { ok: true }, { status, headers: { 'Cache-Control': 'no-store' } }));
 
   const origin = request.headers.get('origin');

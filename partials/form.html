@@ -13,7 +13,7 @@
   </p>
   <p class="field">
     <label for="{{id}}-phone">Phone or WhatsApp <small>optional</small></label>
-    <input id="{{id}}-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+    <input id="{{id}}-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" pattern="\s*[+\(\d][\d\s\(\).\-]{6,}" title="A phone number, such as +91 98765 43210">
   </p>
   <p class="field">
     <label for="{{id}}-manager">Who looks after your website? <small>optional</small></label>
@@ -37,8 +37,4 @@
   <button class="btn btn--ink" type="submit"><b data-submit-label>Send the request</b> <span aria-hidden="true">→</span></button>
   <p class="book__status" role="status" data-status></p>
 </form>
-<div class="book__done" data-done tabindex="-1" hidden>
-  <h3>Request received.</h3>
-  <p>Carapace replies from <b>audit@carapacesystems.com</b> with a time and the permission form. Nothing is checked before you sign it.</p>
-</div>
 <p class="book__mail">Rather talk? <a href="<!-- include wa-href -->">WhatsApp Carapace</a> or email <a href="mailto:audit@carapacesystems.com?subject=Free%20security%20check" data-mailto>audit@carapacesystems.com</a> <button class="copy" type="button" data-copy="audit@carapacesystems.com">Copy email</button></p>

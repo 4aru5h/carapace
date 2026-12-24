@@ -21,12 +21,12 @@ const dir = mkdtempSync(join(tmpdir(), 'carapace-raster-'));
 const head = `<meta charset="utf-8"><style>@font-face{font-family:H;src:url(${font}) format("woff2");font-weight:300 800}
 *{margin:0;box-sizing:border-box}html,body{width:100%;height:100%;background:#fff;color:#0a0a0a;font-family:H,Helvetica,Arial,sans-serif;overflow:hidden}</style>`;
 
-function shoot(name, w, h, body) {
+function shoot(name, w, h, body, to = resolve('public', name)) {
   const file = join(dir, `${name}.html`);
   writeFileSync(file, `<!doctype html><html><head>${head}</head><body>${body}</body></html>`);
   execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    `--window-size=${w},${h}`, `--screenshot=${resolve('public', name)}`, '--virtual-time-budget=2000', pathToFileURL(file).href], { stdio: 'ignore' });
-  console.log(`public/${name}  ${w}x${h}`);
+    `--window-size=${w},${h}`, `--screenshot=${to}`, '--virtual-time-budget=2000', pathToFileURL(file).href], { stdio: 'ignore' });
+  console.log(`${to}  ${w}x${h}`);
 }
 
 // a fixed box at the top left: headless Chrome keeps a minimum window width, and the screenshot is cropped from it
@@ -34,6 +34,24 @@ const icon = (box, s) => `<div style="position:absolute;left:0;top:0;width:${box
 shoot('icon-512.png', 512, 512, icon(512, 300));
 shoot('icon-192.png', 192, 192, icon(192, 112));
 shoot('apple-touch-icon.png', 180, 180, icon(180, 104));
+
+// favicon.ico, for whatever asks for that address without reading the page: PNGs behind an ICO directory
+const small = readFileSync('brand/carapace-mark-small.svg', 'utf8').replace('<svg ', '<svg width="100%" height="100%" ');
+const sizes = [16, 32, 48].map(s => {
+  const to = join(dir, `ico-${s}.png`);
+  shoot(`ico-${s}.png`, s, s, `<div style="position:absolute;left:0;top:0;width:${s}px;height:${s}px">${small}</div>`, to);
+  return { s, png: readFileSync(to) };
+});
+const top = Buffer.alloc(6 + 16 * sizes.length);
+top.writeUInt16LE(1, 2); top.writeUInt16LE(sizes.length, 4);
+let at = top.length;
+sizes.forEach(({ s, png }, i) => {
+  const o = 6 + 16 * i;
+  top[o] = s; top[o + 1] = s;
+  top.writeUInt16LE(1, o + 4); top.writeUInt16LE(32, o + 6); top.writeUInt32LE(png.length, o + 8); top.writeUInt32LE(at, o + 12);
+  at += png.length;
+});
+writeFileSync('public/favicon.ico', Buffer.concat([top, ...sizes.map(x => x.png)]));
 
 const blue = '#1f3bff';
 shoot('og.png', 1200, 630, `

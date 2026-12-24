@@ -1,6 +1,6 @@
 /*
   Booking. Every "Book a free check" link goes to /book; with scripts on it opens the same form in a drawer.
-  The form posts to /api/book. If that fails, what was typed stays put and goes into an email draft instead.
+  The form posts to /api/book and then goes to /thanks. A field that needs fixing says so underneath. If sending fails, what was typed stays put and goes into an email draft instead.
 */
 const TO = 'audit@carapacesystems.com';
 
@@ -75,17 +75,20 @@ function form(el: HTMLFormElement): void {
   const status = el.querySelector<HTMLElement>('[data-status]');
   const label = el.querySelector<HTMLElement>('[data-submit-label]');
   const button = el.querySelector<HTMLButtonElement>('[type="submit"]');
-  const done = box?.querySelector<HTMLElement>('[data-done]');
   const mail = box?.querySelector<HTMLAnchorElement>('[data-mailto]');
-  if (!status || !label || !button || !done) return;
+  if (!status || !label || !button) return;
   const idle = label.textContent;
+  const busy = (on: boolean) => { button.disabled = on; label.textContent = on ? 'Sending' : idle; el.setAttribute('aria-busy', String(on)); };
+  // the browser's back button can bring this page back as it was left
+  addEventListener('pageshow', e => { if (e.persisted && button.disabled) { el.reset(); busy(false); } });
+  const valid = checks(el);
   el.addEventListener('submit', async e => {
     e.preventDefault();
     if (button.disabled) return;
-    const data = Object.fromEntries(new FormData(el)) as Record<string, string>;
-    button.disabled = true;
-    label.textContent = 'Sending';
     status.textContent = '';
+    if (!valid()) return;
+    const data = Object.fromEntries(new FormData(el)) as Record<string, string>;
+    busy(true);
     let problem = '';
     try {
       const res = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) });
@@ -94,14 +97,8 @@ function form(el: HTMLFormElement): void {
         problem = body?.error && body.error !== 'unavailable' ? body.error : 'down';
       }
     } catch { problem = 'down'; }
-    button.disabled = false;
-    label.textContent = idle;
-    if (!problem) {
-      el.hidden = true;
-      done.hidden = false;
-      done.focus();
-      return;
-    }
+    if (!problem) { location.assign('/thanks'); return; }
+    busy(false);
     if (problem !== 'down') { status.textContent = problem; return; }
     const text = `Name: ${data.name}\nWebsite: ${data.website}\nPhone: ${data.phone || 'not given'}\nWebsite looked after by: ${data.manager || 'not given'}\n\n${data.notes ?? ''}`;
     const href = `mailto:${TO}?subject=${encodeURIComponent('Free security check')}&body=${encodeURIComponent(text)}`;
@@ -111,6 +108,42 @@ function form(el: HTMLFormElement): void {
     link.textContent = 'Open it as an email';
     status.replaceChildren("That didn't send. What you typed is still here. ", link, ` or write to ${TO}.`);
   });
+}
+
+/** What to say under each field that needs fixing, in the words /api/book uses. */
+const FIXES: Record<string, string> = {
+  name: 'Enter your name.',
+  website: 'Enter a website address, such as yourcompany.in.',
+  email: 'Enter a valid email address for the reply.',
+  phone: 'Check the phone number, or leave it empty.',
+};
+
+/** Replaces the browser's own bubbles with a line under the field. Returns the check to run before sending. */
+function checks(el: HTMLFormElement): () => boolean {
+  el.noValidate = true;
+  const fields = Object.keys(FIXES).flatMap(name => el.querySelector<HTMLInputElement>(`[name="${name}"]`) ?? []);
+  const show = (input: HTMLInputElement) => {
+    const error = document.getElementById(`${input.id}-error`);
+    const ok = input.validity.valid && !(input.required && !input.value.trim());
+    if (error) error.textContent = ok ? '' : FIXES[input.name];
+    if (ok) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid', 'true');
+    return ok;
+  };
+  for (const input of fields) {
+    const error = document.createElement('span');
+    error.className = 'field__error';
+    error.id = `${input.id}-error`;
+    input.after(error);
+    input.setAttribute('aria-describedby', error.id);
+    // checked on leaving a filled field, then on every key once it is wrong
+    input.addEventListener('change', () => { if (input.value) show(input); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid')) show(input); });
+  }
+  return () => {
+    const wrong = fields.filter(input => !show(input));
+    wrong[0]?.focus();
+    return !wrong.length;
+  };
 }
 
 function copy(button: HTMLButtonElement): void {

@@ -7,7 +7,7 @@ import { defineConfig, type Plugin } from 'vite';
   No inline scripts or styles end up in the HTML, so the strict CSP in vercel.json holds
   (the JSON-LD blocks are data, which a CSP does not cover).
 */
-const PAGES = ['index', 'book', 'samples', 'security', 'privacy', 'terms', '404'];
+const PAGES = ['index', 'book', 'samples', 'security', 'privacy', 'terms', 'thanks', '404'];
 const read = (path: string) => readFileSync(resolve(import.meta.dirname, path), 'utf8');
 
 /** Fills `<!-- include name key="value" -->` from partials/, and `{{key}}` from those values. */

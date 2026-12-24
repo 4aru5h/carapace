@@ -84,7 +84,7 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | `src/sides.ts` | Blocks with two sides and a pair of buttons: they turn over once by themselves, then wait |
 | `src/voice.ts` | The owner and developer voices, and the sweep between them. `/#technical` opens the developer's at the toolkit |
 | `src/fake.ts` | The fake invoice that takes the visitor's business name; nothing typed there leaves the page |
-| `src/booking.ts` | The booking sheet, sending the form, the email fallback |
+| `src/booking.ts` | The booking sheet, the errors under each field, sending the form (then `/thanks`), the email fallback |
 | `src/proof.ts` | The ledger check that runs in the browser |
 | `src/shell.ts` | The shell in WebGL2: its plates and findings (and their plain-English names), the shaders and the swarm of bots |
 | `src/world.ts` | Moves the one canvas to the scene on screen, and draws the shell and its labels there |
@@ -93,7 +93,7 @@ node scripts/self-check.mjs self.caliper.json <path to caliper>
 | `brand/` | The mark: `carapace-mark.svg` (black and blue), `-reversed` (on black), `-mono`, and `-small` (the 4-line cut used for the favicon) |
 | `scripts/canopy.mjs` | Draws the passage from Crucible to Canopy, drips into vines into leaves, and writes it into `index.html` |
 | `scripts/mark.mjs` | Draws the mark and writes `brand/` and `public/favicon.svg` |
-| `scripts/raster.mjs` | Renders the PNG icons and `og.png` from the mark and the authorization PDF, with headless Chrome or Edge |
+| `scripts/raster.mjs` | Renders the PNG icons, `favicon.ico` and `og.png` from the mark and the authorization PDF, with headless Chrome or Edge |
 | `public/samples/` | A fictional audit's real output. Its numbers are quoted in `index.html`, `partials/proof.html`, `src/world.ts` and `src/shell.ts`, so change them together |
 | `scripts/docs/` | The authorization template; `raster.mjs` prints it to `public/` |
 | `public/` | Favicon, icons, share card (`og.png`), manifest, `security.txt`, `robots.txt`, `sitemap.xml` |
