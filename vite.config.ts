@@ -32,7 +32,7 @@ function structured(html: string): string {
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${site}#org`, name: 'Carapace', url: site, logo: `${site}icon-512.png`, email: 'audit@carapacesystems.com', founder: { '@type': 'Person', name: 'Aarush Sharma', url: 'https://4aru5h.in' }, sameAs: ['https://github.com/4aru5h/caliper'] },
+      { '@type': 'Organization', '@id': `${site}#org`, name: 'Carapace', url: site, logo: `${site}icon-512.png`, email: 'audit@carapacesystems.com', founder: { '@type': 'Person', name: 'Aarush Sharma', url: 'https://4aru5h.in' }, sameAs: ['https://github.com/4aru5h/caliper-lite'] },
       { '@type': 'ProfessionalService', '@id': `${site}#service`, name: 'Carapace', telephone: '+91-9942246362', url: site, image: `${site}og.png`, email: 'audit@carapacesystems.com', parentOrganization: { '@id': `${site}#org` }, address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, areaServed: 'IN', description: 'Security checks and fixes for websites, email domains and office networks.' },
       { '@type': 'FAQPage', '@id': `${site}#faq`, mainEntity: faq },
     ],

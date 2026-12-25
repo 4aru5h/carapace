@@ -1,7 +1,7 @@
 # Carapace
 
 The website for **Carapace**: security audits and fixes for businesses, built on three engines:
-**Caliper** (measure; [source-available](https://github.com/4aru5h/caliper)), **Crucible** (fix; in-house) and **Canopy** (guard; in-house, v0.1 and still in testing).
+**Caliper** (measure; [source-available](https://github.com/4aru5h/caliper-lite)), **Crucible** (fix; in-house) and **Canopy** (guard; in-house, v0.1 and still in testing).
 
 The page may say only what Canopy v0.1 does, that it is in testing and that it is not for sale. Update it when Canopy has run on a live site.
 
