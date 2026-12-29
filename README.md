@@ -1,28 +1,19 @@
 # Carapace
 
-The website for **Carapace**: security audits and fixes for businesses, built on three engines:
-**Caliper** (measure; [source-available](https://github.com/4aru5h/caliper-lite)), **Crucible** (fix; in-house) and **Canopy** (guard; in-house, v0.1 and still in testing).
+The website of [Carapace](https://www.carapacesystems.com), which audits the security of a business's website, email and network, fixes what it finds, and checks that the fix held. It is built on three engines:
 
-The page may say only what Canopy v0.1 does, that it is in testing and that it is not for sale. Update it when Canopy has run on a live site.
+- **Caliper** measures. Its [public edition](https://github.com/4aru5h/caliper-lite) is source-available.
+- **Crucible** fixes. In-house.
+- **Canopy** guards. In-house, and still in testing.
 
-A static site: Vite and plain TypeScript, no framework and no 3D library, one self-hosted family (Host Grotesk)
-plus the system monospace for real terminal output. White, black and one electric blue, with green for Canopy only. Written for a phone first.
+## What's interesting here
 
-It is written for a business owner with no technical knowledge. **Nothing is ever pinned while the page scrolls**: a
-visitor who thinks the page has stopped thinks it has ended, and leaves. Effects run on their own clock, in blocks
-that scroll normally, and the first block ends short of the screen so the next one shows.
+- **Written for two readers.** A switch in the hero changes the page between a version for a business owner and one for a developer.
+- **A live 3D shell with no 3D library.** It is drawn in plain WebGL2 and TypeScript. The page still reads in full with scripts off, and under reduced motion each scene is a still.
+- **Strict security headers.** The Content-Security-Policy allows no inline scripts or styles.
+- **It is audited by its own product.** The page quotes a Caliper scan of the live site.
 
-The blue line in the mark is the scanner: it crosses the sample shop from the customer's view to the scammer's. The
-shell is drawn live in WebGL2 in three places: touch it in the hero and its plates lift, watch it seal in the before and
-after, and see it whole at the foot. The mark is also the menu: press it and its seven bars become the seven places.
-
-**The site speaks as Carapace, always in the third person.** No "I", "my", "we" or "our": Caliper audits, Crucible fixes, Carapace
-replies. The founder appears by name and title only: the page
-neither says that one person does the work nor claims a team or a headcount. The visitor is "you".
-
-Two voices share the page. `class="o"` is written for an owner, `class="d"` for a developer (`deep` is detail only a
-developer gets), and the switch in the hero sweeps the blue line down to swap them. Keep every claim true in both. Everything is HTML and CSS
-underneath, so every page reads in full with scripts off, and under reduced motion each scene is a still.
+Built with Vite and plain TypeScript, with no framework.
 
 ## Run it
 
