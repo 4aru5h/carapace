@@ -1,5 +1,5 @@
 /*
-  Booking. Every "Book a free check" link goes to /book; with scripts on it opens the same form in a drawer.
+  Booking. Every "Book a check" link goes to /book; with scripts on it opens the same form in a drawer.
   The form posts to /api/book and then goes to /thanks. A field that needs fixing says so underneath. If sending fails, what was typed stays put and goes into an email draft instead.
 */
 const TO = 'audit@carapacesystems.com';
@@ -101,7 +101,7 @@ function form(el: HTMLFormElement): void {
     busy(false);
     if (problem !== 'down') { status.textContent = problem; return; }
     const text = `Name: ${data.name}\nWebsite: ${data.website}\nPhone: ${data.phone || 'not given'}\nWebsite looked after by: ${data.manager || 'not given'}\n\n${data.notes ?? ''}`;
-    const href = `mailto:${TO}?subject=${encodeURIComponent('Free security check')}&body=${encodeURIComponent(text)}`;
+    const href = `mailto:${TO}?subject=${encodeURIComponent('Security check')}&body=${encodeURIComponent(text)}`;
     if (mail) mail.href = href;
     const link = document.createElement('a');
     link.href = href;

@@ -390,8 +390,6 @@ html:not([data-voice="dev"]) .home .deep { display: none; }
 .receipt__for { margin: 6px 0 18px; }
 .receipt__items li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px dashed var(--ink); font-weight: 500; line-height: 1.25; }
 .receipt__items small { display: block; margin-top: 3px; color: var(--muted); font-size: 16px; font-weight: 400; } .receipt__items b { font-weight: 600; white-space: nowrap; }
-.receipt__due { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 22px; border-top: 2px solid var(--ink); font-weight: 600; }
-.receipt__due b { font-size: 84px; font-weight: 650; line-height: 0.78; letter-spacing: -0.08em; }
 .stub { display: grid; justify-items: center; gap: 6px; margin-inline: -20px; padding: 24px 20px 22px; border-top: 3px dashed var(--paper); background: var(--blue); color: #fff; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; transform-origin: 0 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; will-change: transform; }
 .stub small { font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .stub.is-loose { transition: transform 0.45s var(--ease); }
